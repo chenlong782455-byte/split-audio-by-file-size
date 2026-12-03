@@ -39,7 +39,6 @@ export default function PricingPage({ route, content, config }: PageProps) {
                   <div className="plan-grid">
                     {items.map((item, index) => {
                       const label = page.ctas?.[index]?.label ?? item.title ?? "Plan";
-                      const yearly = /year/i.test(item.body ?? "");
                       return (
                         <article className="plan-card" key={`${item.title}-${index}`}>
                           <h3>{item.title}</h3>
@@ -47,7 +46,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                           {item.title === "Free" ? (
                             <a className="button secondary" href="/#splitter">{label}</a>
                           ) : (
-                            <p className="soon">{label}. Checkout is not connected yet, so this {yearly ? "yearly" : "monthly"} plan cannot be bought today.</p>
+                            <p className="soon">{label}</p>
                           )}
                         </article>
                       );
