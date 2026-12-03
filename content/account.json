@@ -1,0 +1,30 @@
+{
+  "title": "Account | Split Audio By File Size",
+  "description": "Review your subscription and batch usage, or open billing management.",
+  "h1": "Account",
+  "heroText": "This is where you check your plan and see how much of your monthly batch processing allowance you’ve used.",
+  "ctas": [
+    {
+      "label": "Split another recording",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "subscription",
+      "title": "Subscription and usage",
+      "body": "Check whether your subscription is active. If you need different allowances, [compare plans](/pricing/)."
+    },
+    {
+      "id": "billing",
+      "title": "Manage billing",
+      "body": "Open billing management to review or change your subscription. If the subscription is missing, check that you used the account linked to the purchase."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://site.example/account/"
+  }
+}

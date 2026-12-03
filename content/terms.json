@@ -1,0 +1,30 @@
+{
+  "title": "Terms of Use | Split Audio By File Size",
+  "description": "Read the terms for using the recording splitter and managing a paid subscription.",
+  "h1": "Terms of Use",
+  "heroText": "These terms apply when you split a recording or use a paid plan on this site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "recording-rights",
+      "title": "Use recordings you can process",
+      "body": "Only use recordings you have the right to process and share. Keep a copy of the original recording if you need it later."
+    },
+    {
+      "id": "output",
+      "title": "Check the destination limit",
+      "body": "Use the actual bytes shown for each part to check its file size against your destination’s limit. The site prepares files for transcription but does not produce a transcript."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Paid subscriptions",
+      "body": "Review the charge and billing period on [Pricing](/pricing/) before buying. To manage or cancel a subscription, open billing management from [Account](/account/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://site.example/terms/"
+  }
+}

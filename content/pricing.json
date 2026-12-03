@@ -1,0 +1,225 @@
+{
+  "title": "Split Audio By File Size Pricing",
+  "description": "Split Audio By File Size pricing: compare Free, Batch, and Studio for recurring recording deliveries and see what you pay now.",
+  "h1": "Pricing",
+  "heroText": "Prepare an occasional recording or choose a plan for regular interview deliveries.",
+  "ctas": [
+    {
+      "label": "Split a recording free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Choose Batch monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "batch",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Batch yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "batch-year",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Studio monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-year",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a plan",
+      "body": "",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. No account or watermark. Get all verified MP3 parts, individually or together in a ZIP."
+        },
+        {
+          "title": "Batch",
+          "body": "$3 a month. For weekly interview deliveries."
+        },
+        {
+          "title": "Batch",
+          "body": "$2.50 per month. Pay $30 today, billed yearly. Save about 17%."
+        },
+        {
+          "title": "Studio",
+          "body": "$5 a month. For frequent deliveries when recordings pile up between handoffs."
+        },
+        {
+          "title": "Studio",
+          "body": "About $4.17 per month. Pay $50 today, billed yearly. Save about 17%."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare what changes",
+      "body": "Each paid plan changes how much recurring delivery work you can set up, not the quality of a finished recording.",
+      "table": {
+        "caption": "Limits by plan",
+        "columns": [
+          "Feature",
+          "Free",
+          "Batch",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Recordings per run",
+              "1",
+              "5",
+              "20"
+            ],
+            "recordKey": "recordings-per-run",
+            "observedAt": "2026-12-03T12:45:49.827Z"
+          },
+          {
+            "cells": [
+              "Batch files per month",
+              "Not included",
+              "40",
+              "160"
+            ],
+            "recordKey": "batch-files-per-month",
+            "observedAt": "2026-12-03T12:45:49.827Z"
+          },
+          {
+            "cells": [
+              "Saved presets",
+              "Not included",
+              "5",
+              "20"
+            ],
+            "recordKey": "saved-presets",
+            "observedAt": "2026-12-03T12:45:49.827Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03T12:45:49.827Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Review renewal and refund terms before choosing a paid plan."
+    },
+    {
+      "id": "checkout",
+      "title": "Checkout",
+      "body": "Secure checkout through Stripe."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When will I be charged?",
+      "answer": "You pay at checkout. Your subscription renews at the displayed rate on the same billing schedule until you cancel. Any applicable tax is shown before you pay."
+    },
+    {
+      "question": "How do I stop renewal?",
+      "answer": "Cancel from billing management in [your account](/account/). Your paid access continues through the end of the period you've already paid for."
+    },
+    {
+      "question": "Does cancellation give me a refund?",
+      "answer": "Canceling stops future charges; it doesn't automatically refund a payment. See the [refund terms](/terms/) or use the [contact form](/contact/) for a billing request. Your statutory rights still apply."
+    },
+    {
+      "question": "What happens if I reach my monthly batch limit?",
+      "answer": "You can keep splitting individual recordings for free. The batch allowance resets each month, including on yearly plans."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Split Audio By File Size",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Batch monthly",
+            "price": 3,
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Batch yearly",
+            "price": 30,
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio monthly",
+            "price": 5,
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": 50,
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When will I be charged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You pay at checkout. Your subscription renews at the displayed rate on the same billing schedule until you cancel. Any applicable tax is shown before you pay."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from billing management in your account. Your paid access continues through the end of the period you've already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does cancellation give me a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Canceling stops future charges; it doesn't automatically refund a payment. See the refund terms or use the contact form for a billing request. Your statutory rights still apply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I reach my monthly batch limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can keep splitting individual recordings for free. The batch allowance resets each month, including on yearly plans."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

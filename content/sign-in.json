@@ -1,0 +1,31 @@
+{
+  "title": "Sign In | Split Audio By File Size",
+  "description": "Sign in with Google to continue a purchase or open your account.",
+  "h1": "Sign In",
+  "heroText": "If you already subscribe, use the Google account linked to your subscription.",
+  "ctas": [
+    {
+      "label": "Continue with Google",
+      "href": "/sign-in/",
+      "primary": true,
+      "action": "google_login"
+    }
+  ],
+  "sections": [
+    {
+      "id": "after-sign-in",
+      "title": "After you sign in",
+      "body": "If you started a purchase, you can continue it after verification. Otherwise, you’ll go to [Account](/account/)."
+    },
+    {
+      "id": "without-sign-in",
+      "title": "Just need to split a recording?",
+      "body": "You can [split a single recording](/) without signing in."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://site.example/sign-in/"
+  }
+}

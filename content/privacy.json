@@ -1,0 +1,49 @@
+{
+  "title": "Split Audio By File Size Privacy Policy",
+  "description": "See what stays in your browser and what information is used for accounts, billing, and support.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains how we handle your recordings and the information you share when you use an account or contact us.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "recordings",
+      "title": "Recordings stay on your device",
+      "body": "With local processing, your browser reads the recording and creates the MP3 parts. The site does not upload your recording or the exported parts."
+    },
+    {
+      "id": "account-data",
+      "title": "Account and billing data",
+      "body": "We use sign-in information to identify your account and subscription and usage records to apply your plan allowances.",
+      "items": [
+        {
+          "title": "Payments",
+          "body": "The payment provider handles your payment details. Use your [account page](/account/) to reach billing management."
+        },
+        {
+          "title": "Messages",
+          "body": "We use your message and reply address to handle your request."
+        }
+      ]
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Your privacy requests",
+      "body": "Use the [contact form](/contact/) to ask about access to or deletion of your personal information."
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs the site",
+      "body": "Split Audio By File Size is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "url": "https://site.example/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Split Audio By File Size"
+    }
+  }
+}
