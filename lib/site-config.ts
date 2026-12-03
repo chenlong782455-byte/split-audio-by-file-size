@@ -187,8 +187,8 @@ export type SiteConfig = {
     authE2E: boolean;
     billingE2E: boolean;
     /** WORKER_REQUIRED sites run the generated backend Worker and exchange the
-     *  platform session against their own /api/auth/session; absent/STATIC_ONLY
-     *  sites keep every runtime action (login, checkout) on the platform. */
+     *  platform session on their own Worker; absent/STATIC_ONLY
+     *  sites keep every runtime action on the platform. */
     backendMode?: "STATIC_ONLY" | "WORKER_REQUIRED";
   };
   fontLinks?: string[];

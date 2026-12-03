@@ -17,7 +17,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; route?
       <a className="brand" href="/" aria-label={`${config.brandName} home`} onClick={() => setOpen(false)}>{config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={34} height={34} /> : <BrandMark />}<span>{config.brandName}</span></a>
       <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>{open ? en.closeMenu : en.menu}</button>
       <nav id="site-navigation" className={`site-nav${open ? ' open' : ''}`} aria-label="Main navigation">
-        {config.nav.map(item => <a key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</a>)}
+        {config.nav.filter(item => item.href !== '/sign-in/' && item.href !== '/account/').map(item => <a key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</a>)}
       </nav>
       <a className="header-action" href="/pricing/">{en.pricing}</a>
     </div></header>
@@ -27,6 +27,6 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; route?
 export function SiteFooter({ config }: { config: SiteConfig }) {
   return <footer className="site-footer"><div className="footer-inner">
     <div className="footer-brand"><a className="brand" href="/"><BrandMark /><span>{config.brandName}</span></a><p>{config.footerNote}</p></div>
-    <div className="footer-groups">{(config.footerGroups ?? []).map(group => <div key={group.title}><h2>{group.title}</h2>{group.links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</div>)}</div>
+    <div className="footer-groups">{(config.footerGroups ?? []).map(group => <div key={group.title}><h2>{group.title}</h2>{group.links.filter(link => link.href !== '/sign-in/' && link.href !== '/account/').map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</div>)}</div>
   </div><div className="footer-small"><span>© {new Date().getFullYear()} {config.brandName}</span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="https://shipsite.ai" rel="noopener">Built with ShipSite</a></span></div></footer>;
 }

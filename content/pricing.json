@@ -13,33 +13,25 @@
       "label": "Choose Batch monthly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
-      "product": "batch",
-      "provider": "stripe"
+      "action": "link"
     },
     {
       "label": "Choose Batch yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
-      "product": "batch-year",
-      "provider": "stripe"
+      "action": "link"
     },
     {
       "label": "Choose Studio monthly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "action": "link"
     },
     {
       "label": "Choose Studio yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
-      "product": "studio-year",
-      "provider": "stripe"
+      "action": "link"
     }
   ],
   "sections": [

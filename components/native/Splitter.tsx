@@ -304,15 +304,21 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           {ui.estimated}: {ui.about} {estimateCount} {ui.parts}, {ui.about} {Math.round(estimateSeconds)} {ui.seconds} {ui.each}. {ui.estimateNote}
         </p>
       )}
-      <button
-        className="primary-action"
-        type="button"
-        data-tool-primary
-        aria-disabled={!ready}
-        onClick={() => { if (ready) void run(); else inputRef.current?.focus(); }}
-      >
-        {label}
-      </button>
+      <div className="capability-actions">
+        <button
+          className="primary-action primary"
+          type="button"
+          data-tool-primary
+          aria-disabled={!ready}
+          onClick={() => {
+            if (ready) { void run(); return; }
+            if (file && phase === "reading") { startRef.current = true; return; }
+            inputRef.current?.focus();
+          }}
+        >
+          {label}
+        </button>
+      </div>
       <div className="tool-notes">
       <button id="load-sample" className="text-link sample-action" type="button" disabled={busy || sampleBusy} onClick={() => void sample()}>
         {ui.sample}
@@ -348,7 +354,10 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       {phase === 'done' && parts.length > 0 && (
         <section className="receipt" data-tool-output data-state="success" data-result="split-recording">
           <div className="receipt-head">
-            <p className="receipt-summary">{formatMessage(ui.partsVerified, { n: parts.filter((part) => part.fits).length })}</p>
+            <p className="receipt-summary">
+              {formatMessage(ui.partsVerified, { n: parts.filter((part) => part.fits).length })}
+              <span className="receipt-limit"> · {ui.limitLabel}: {formatNumber(bytes, "en")} {ui.bytes}</span>
+            </p>
             {zipUrl && <a className="button primary" data-zip-download href={zipUrl} download="split-recording.zip">{ui.downloadZip}</a>}
           </div>
           <p className="zip-note">{ui.zipNote}</p>
