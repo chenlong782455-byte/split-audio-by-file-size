@@ -266,7 +266,8 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         <button className="file-button" type="button" onClick={() => inputRef.current?.click()}>{ui.chooseFile}</button>
         <input
           ref={inputRef}
-          id="recording-file"
+          id="recording"
+          data-tool-input="recording"
           data-recording-input
           type="file"
           accept="audio/*,.mp3,.wav,.m4a,.aac"
@@ -275,10 +276,11 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         />
       </div>
       <div className="size-controls">
-        <label htmlFor="max-limit-mb">{ui.limitLabel}</label>
+        <label htmlFor="cap">{ui.limitLabel}</label>
         <div className="size-input-row">
           <input
-            id="max-limit-mb"
+            id="cap"
+            data-tool-input="cap"
             data-limit-input
             type="number"
             min="0.01"
@@ -287,8 +289,8 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
             value={cap}
             onChange={(event) => setCap(event.target.value)}
           />
-          <label className="unit-label" htmlFor="size-unit">{ui.unitLabel}
-            <select id="size-unit" data-unit-select value={unit} onChange={(event) => setUnit(event.target.value as Unit)}>
+          <label className="unit-label" htmlFor="unit">{ui.unitLabel}
+            <select id="unit" data-tool-input="unit" data-unit-select value={unit} onChange={(event) => setUnit(event.target.value as Unit)}>
               <option value="MB">MB</option>
               <option value="MiB">MiB</option>
             </select>

@@ -31,7 +31,7 @@ export default function HomePage({ route, content, config }: PageProps) {
     <>
       <SiteHeader route={route} config={config} />
       <main>
-        <section className="home-hero" aria-labelledby="home-title">
+        <section className="home-hero" aria-labelledby="home-title" style={{ position: "relative", zIndex: 1 }}>
           <div className="wrap home-grid">
             <div className="home-copy">
               <h1 id="home-title">{page.h1}</h1>

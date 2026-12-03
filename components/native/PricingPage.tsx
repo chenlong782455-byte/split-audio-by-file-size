@@ -1,63 +1,103 @@
-'use client';
-import { useState } from 'react';
-import { SiteHeader, SiteFooter } from '../site/SiteChrome';
-import { uiStringsFor } from '../../lib/ui-strings';
-import type { PageProps } from './HomePage';
-import { PageSections, renderCopy, sectionItems } from './PageBody';
+import type { Route, SiteConfig } from "@/lib/site-config";
+import type { PageContent, PageSection } from "@/lib/content";
+import { renderCopy } from "./PageBody";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 
+export type PageProps = {
+  route: Route;
+  content: PageContent;
+  config: SiteConfig;
+};
 
-const PLANS = [
-  { id: 'batch', month: 'batch', year: 'batch-year', name: 'Batch', monthPrice: '$3', yearPrice: '$2.50', monthNote: '/month', yearNote: 'a month, billed $30 a year', yearSave: 'Save 17%', benefit: 'A month of repeated batches without rebuilding the limit each time.', includes: ['40 recordings a month', '5 recordings in one batch', '5 saved presets', 'Cancel anytime'] },
-  { id: 'studio', month: 'studio', year: 'studio-year', name: 'Studio', monthPrice: '$5', yearPrice: '$4.17', monthNote: '/month', yearNote: 'a month, billed $50 a year', yearSave: 'Save 17%', benefit: 'A larger monthly allowance for a regular recording workflow.', includes: ['160 recordings a month', '20 recordings in one batch', '20 saved presets', 'Cancel anytime'] },
-];
+type CopyItem = { title?: string; body?: string; label?: string; value?: string };
+type CopyFaq = { question: string; answer: string };
+type CopyRow = { cells?: string[] };
+type CopyTable = { caption?: string; columns?: string[]; rows?: CopyRow[]; lastCheckedAt?: string };
 
 export default function PricingPage({ route, content, config }: PageProps) {
-  const s = uiStringsFor('en');
-  const [period, setPeriod] = useState<'month' | 'year'>('month');
-  const byId = new Map(content.sections.map((section) => [section.id, section]));
-  const plans = byId.get('plans');
-  const table = byId.get('comparison');
-  const rows = (table ? sectionItems(table) : []) as { feature?: string; free?: string; batch?: string; studio?: string }[];
-  const ordered = (content.sections ?? []).filter((section) => section.id !== 'plans' && section.id !== 'comparison');
+  const page = content as PageContent & { sections?: PageSection[]; faq?: CopyFaq[]; ctas?: { label: string }[] };
+  const sections = page.sections ?? [];
+  const faq = page.faq ?? [];
+
   return (
     <>
       <SiteHeader route={route} config={config} />
-      <main id="main">
+      <main>
         <article className="page-article pricing-page">
-          <header className="page-intro"><div className="wrap reading"><h1>{content.h1}</h1>{content.heroText && <p className="lede">{renderCopy(content.heroText)}</p>}</div></header>
-          {plans ? <section className="copy-section" id="plans"><div className="wrap">
-            <h2>{plans.title}</h2>
-            <div className="billing-toggle" role="group" aria-label={s.billing}>
-              <button type="button" aria-pressed={period === 'month'} onClick={() => setPeriod('month')}>{s.monthly}</button>
-              <button type="button" aria-pressed={period === 'year'} onClick={() => setPeriod('year')}>{s.yearly}</button>
-            </div>
-            <div className="price-grid">
-              <article className="price-card">
-                <h3>{s.free}</h3>
-                <p className="price-figure"><strong>$0</strong></p>
-                <p>{s.freeBenefit}</p>
-                <ul>{s.freeIncludes.map((item) => <li key={item}>{item}</li>)}</ul>
-                <a className="button secondary" href="/#splitter">{s.splitRecording}</a>
-              </article>
-              {PLANS.map((plan) => (
-                <article className={`price-card${plan.id === 'batch' ? ' featured' : ''}`} key={plan.id}>
-                  <h3>{plan.name}</h3>
-                  <p className="price-figure"><strong>{period === 'month' ? plan.monthPrice : plan.yearPrice}</strong> <span>{period === 'month' ? plan.monthNote : plan.yearNote}</span></p>
-                  {period === 'year' && <p className="save-line">{plan.yearSave}</p>}
-                  <p>{plan.benefit}</p>
-                  <ul>{plan.includes.map((item) => <li key={item}>{item}</li>)}</ul>
-                  <p className="soon">Coming soon. Paid plans are not open yet.</p>
-                </article>
-              ))}
-            </div>
-          </div></section> : null}
-          {table ? <section className="copy-section" id="comparison"><div className="wrap">
-            <h2>{table.title}</h2>
-            <div className="table-scroll"><table><thead><tr><th scope="col">{s.feature}</th><th scope="col">{s.free}</th><th scope="col">Batch</th><th scope="col">Studio</th></tr></thead>
-              <tbody>{rows.map((row) => <tr key={row.feature}><th scope="row">{row.feature}</th><td>{row.free}</td><td>{row.batch}</td><td>{row.studio}</td></tr>)}</tbody>
-            </table></div>
-          </div></section> : null}
-          <PageSections content={{ ...content, sections: ordered }} />
+          <header className="page-intro">
+            <h1>{page.h1}</h1>
+            {page.heroText ? <p className="lede reading">{renderCopy(page.heroText)}</p> : null}
+          </header>
+          {sections.map((section) => {
+            const items = (section.items ?? []) as CopyItem[];
+            const table = section.table as CopyTable | undefined;
+            return (
+              <section className="copy-section" id={section.id} key={section.id}>
+                <h2>{section.title}</h2>
+                {section.body ? <p className="reading">{renderCopy(section.body)}</p> : null}
+                {section.id === "plans" ? (
+                  <div className="plan-grid">
+                    {items.map((item, index) => {
+                      const label = page.ctas?.[index]?.label ?? item.title ?? "Plan";
+                      const yearly = /year/i.test(item.body ?? "");
+                      return (
+                        <article className="plan-card" key={`${item.title}-${index}`}>
+                          <h3>{item.title}</h3>
+                          {item.body ? <p>{renderCopy(item.body)}</p> : null}
+                          {item.title === "Free" ? (
+                            <a className="button secondary" href="/#splitter">{label}</a>
+                          ) : (
+                            <p className="soon">{label}. Checkout is not connected yet, so this {yearly ? "yearly" : "monthly"} plan cannot be bought today.</p>
+                          )}
+                        </article>
+                      );
+                    })}
+                  </div>
+                ) : items.length > 0 ? (
+                  <ul className="fact-list">
+                    {items.map((item, index) => (
+                      <li key={`${section.id}-${index}`}>
+                        {item.title ? <strong>{item.title}</strong> : null}
+                        {item.label ? <strong>{item.label}</strong> : null}
+                        {item.value ? <span> {item.value}</span> : null}
+                        {item.body ? <p>{renderCopy(item.body)}</p> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {table?.columns && table.rows ? (
+                  <div className="table-scroll">
+                    <table>
+                      {table.caption ? <caption>{table.caption}</caption> : null}
+                      <thead>
+                        <tr>{table.columns.map((column) => <th key={column}>{column}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {table.rows.map((row, index) => (
+                          <tr key={index}>{(row.cells ?? []).map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    {table.lastCheckedAt ? <p className="checked">Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt.slice(0, 10)}</time>.</p> : null}
+                  </div>
+                ) : null}
+              </section>
+            );
+          })}
+          {faq.length > 0 ? (
+            <section className="copy-section" id="questions">
+              <h2>Questions</h2>
+              <div className="faq-list">
+                {faq.map((item) => (
+                  <details key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p>{renderCopy(item.answer)}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : null}
+          <p className="return-line"><a className="return-link" href="/#splitter">Split a recording</a></p>
         </article>
       </main>
       <SiteFooter config={config} />

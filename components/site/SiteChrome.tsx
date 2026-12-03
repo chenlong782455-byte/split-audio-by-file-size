@@ -14,7 +14,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; route?
   return <>
     <a className="skip-link" href="#main">{en.skipToContent}</a>
     <header className="site-header"><div className="header-inner">
-      <a className="brand" href="/" aria-label={`${config.brandName} home`} onClick={() => setOpen(false)}>{config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" /> : <BrandMark />}<span>{config.brandName}</span></a>
+      <a className="brand" href="/" aria-label={`${config.brandName} home`} onClick={() => setOpen(false)}>{config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={34} height={34} /> : <BrandMark />}<span>{config.brandName}</span></a>
       <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>{open ? en.closeMenu : en.menu}</button>
       <nav id="site-navigation" className={`site-nav${open ? ' open' : ''}`} aria-label="Main navigation">
         {config.nav.map(item => <a key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</a>)}
