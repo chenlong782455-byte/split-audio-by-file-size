@@ -32,12 +32,12 @@ export default function HomePage({ route, content, config }: PageProps) {
       <SiteHeader route={route} config={config} />
       <main>
         <section className="home-hero" aria-labelledby="home-title" style={{ position: "relative", zIndex: 1 }}>
-          <div className="wrap home-grid">
-            <div className="home-copy">
+          <div className="wrap hero-grid">
+            <div className="hero-copy">
               <h1 id="home-title">{page.h1}</h1>
               <p className="lede">{page.heroText}</p>
             </div>
-            <div className="home-tool">
+            <div className="hero-tool">
               <Splitter language={language} ui={ui} />
               <figure className="signature-strip">
                 <svg viewBox="0 0 640 72" role="img" aria-label="An interviewer putting away the recording after the conversation">
