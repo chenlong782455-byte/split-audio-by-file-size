@@ -1,54 +1,189 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Visitor-facing words written by the site's own components.
+export const en = {
+  brandTagline: "Whole recording. Sendable parts.",
+  menu: "Menu",
+  closeMenu: "Close menu",
+  signIn: "Sign in",
+  signInSoon: "Sign-in is not connected yet. You can split a recording without an account.",
+  pricing: "Pricing",
+  account: "Account",
+  skipToContent: "Skip to content",
+  shortLede: "Split one recording into MP3 parts that stay under a byte limit.",
+  chooseFile: "Choose a recording",
+  chooseRecording: "Choose recording",
+  dropHint: "or drop an MP3, WAV, or M4A here",
+  dropRecording: "Drop a recording here, or choose a file.",
+  recordingLabel: "Recording",
+  capLabel: "Part size limit",
+  sizeLimit: "Size limit",
+  unitLabel: "Size unit",
+  unitMb: "MB (1,000,000 bytes)",
+  unitMib: "MiB (1,048,576 bytes)",
+  megabytes: "Megabytes (1,000,000 bytes)",
+  mebibytes: "Mebibytes (1,048,576 bytes)",
+  byteLimit: "Byte limit",
+  estimate: "Estimate before encoding",
+  estimateHint: "Estimate from the file size. Measured part length and count appear after splitting.",
+  estimatedParts: "about {n} parts",
+  estimatedLength: "about {s} seconds each",
+  estimateNote: "An estimate, not a measured result. A nearby pause can add a part.",
+  addRecording: "Add a recording to split",
+  split: "Split recording",
+  splitRecording: "Split recording",
+  splitting: "Splitting…",
+  cancel: "Cancel",
+  cancelled: "Split cancelled. Your settings are still here.",
+  reading: "Reading the recording",
+  encoding: "Encoding MP3 parts",
+  verifying: "Verifying part sizes",
+  packing: "Packing the ZIP",
+  remainingTime: "About {s} seconds left",
+  remainingLabel: "remaining",
+  remaining: "Remaining",
+  partsDone: "{n} parts encoded",
+  verifiedCount: "{n} parts verified",
+  partsReady: "parts verified",
+  fits: "Fits your limit",
+  fitsLimit: "Fits your limit",
+  overLimit: "Over the limit",
+  over: "Over the limit",
+  ordinaryCut: "Ordinary cut: no pause before the limit",
+  pauseCut: "Cut at a pause.",
+  play: "Play",
+  pause: "Pause",
+  download: "Download",
+  downloadPart: "Download",
+  downloadZip: "Download ZIP",
+  partOf: "Part {index} of {count}",
+  of: "of",
+  zipNote: "The ZIP can be larger than one part's limit.",
+  onDevice: "Your recording stays on this device.",
+  staysOnDevice: "Your recording stays on this device.",
+  unsupported: "This file is not an MP3, WAV, or M4A the splitter can read.",
+  unreadable: "This file is not an MP3, WAV, or M4A the splitter can read.",
+  decodeFailed: "The recording could not be read. Try another file.",
+  tooLarge: "This recording is larger than the browser can hold. Try a shorter file.",
+  encodeFailed: "Encoding stopped before every part was verified.",
+  nothingToSplit: "The recording is already under the limit. Lower the limit or choose a longer recording.",
+  retry: "Try again",
+  reset: "Choose another recording",
+  sample: "Try the sample speech",
+  sampleCredit: "Gettysburg Address, public domain, read aloud.",
+  sampleLoading: "Loading the sample recording…",
+  analyzing: "Reading the recording. Splitting starts as soon as that finishes.",
+  waitingToStart: "Waiting to start after the recording is read.",
+  moreOptions: "More options",
+  pauseSeek: "Prefer a pause before the limit",
+  pauseSearch: "Look for a pause before each cut",
+  bitrate: "MP3 bitrate",
+  outputBitrate: "Output bitrate",
+  outputLossy: "Each part is a lossy MP3.",
+  progress: "Split progress",
+  bytes: "bytes",
+  seconds: "seconds",
+  about: "about",
+  parts: "parts",
+  each: "each",
+  measured: "Measured",
+  estimated: "Estimated",
+  batchOffer: "See batch plans",
+  batchOfferBody: "Batch plans save a size preset and split more than one recording in one visit.",
+  email: "Email",
+  message: "Message",
+  send: "Send message",
+  sending: "Sending…",
+  sent: "Message sent. We will reply to the address you gave.",
+  sendFailed: "The message was not stored. Try again.",
+  signInLead: "Sign in to save a size preset and run more than one recording at a time.",
+  continueGoogle: "Continue with Google",
+  signInUnavailable: "Sign-in is not connected yet. The free splitter still works without an account.",
+  signingOut: "Signing out…",
+  signOut: "Sign out",
+  manageBilling: "Manage billing",
+  openingBilling: "Opening billing…",
+  backToSplitter: "Back to the audio splitter",
+  checkStatus: "Refresh status",
+  loading: "Loading…",
+  notSignedIn: "Sign in to view your plan and saved settings.",
+  noSubscription: "No paid subscription is linked to this account.",
+  monthly: "Monthly",
+  yearly: "Yearly",
+  subscribe: "Subscribe",
+  freeAction: "Use the free splitter",
+  currentPlan: "Current plan",
+  freePlan: "Free",
+  free: "Free",
+  billingNote: "Paid billing is separate from the anonymous, in-browser audio tool.",
+  loadingAccount: "Checking your account…",
+  accountError: "Your account could not be loaded. Try again.",
+  accountSession: "Signed-in account",
+  plan: "Plan",
+  status: "Status",
+  waiting: "Checking…",
+  confirmEmail: "Confirm your email",
+  confirmEmailBody: "Check your inbox for the secure link, then return here.",
+  backToSignIn: "Back to sign in",
+  checkingPayment: "Checking your payment…",
+  checkingPlan: "Checking your payment…",
+  checkoutConfirmed: "Your subscription is active.",
+  checkoutPending: "Your payment is still being confirmed. You can check again shortly.",
+  checkoutFailed: "We could not confirm this checkout. No subscription was activated.",
+  checkAgain: "Check again",
+  batchLimit: "Batch jobs remaining this month",
+  savedPresets: "Saved presets",
+  perMonth: "per month",
+  billedYearly: "billed yearly",
+  savePercent: "Save",
+  recommended: "Recommended",
+  freePrice: "$0",
+  included: "Included",
+  notIncluded: "Not included",
+  comparison: "Plan comparison",
+  feature: "Feature",
+  thenPrice: "then",
+  contactLead: "Send a message and we will reply to the address you give.",
+  yourEmail: "Email",
+  yourName: "Name",
+  yourMessage: "Message",
+  sendMessage: "Send message",
+  messageStored: "Message sent. We will reply to the address you gave.",
+  messageFailed: "The message was not stored. Try again.",
+  billing: "Billing period",
+  freeBenefit: "Split one recording at a time in this browser, and download every verified MP3.",
+  done: "Done",
+  error: "Could not finish",
+  cap: "Size limit",
+  unit: "Unit",
+  timeRange: "Time range",
+  order: "Order",
+  fitsMark: "Fits",
+  startAfterAnalysis: "Start after analysis",
+  fileHint: "MP3, WAV, or M4A",
+  checkingPart: "Checking part {n}",
+  partsVerified: "{n} parts verified",
+  working: "Working",
+  limitLabel: "Part size limit",
+  questions: "Questions",
+  backToSplit: "Split a recording",
+  verifiedLabel: "Verified",
+} as const;
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+const freeIncludes = ["One recording at a time", "Verified MP3 parts", "No account"] as const;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+export type UiStrings = { [K in keyof typeof en]: string } & { freeIncludes: readonly string[] };
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
-
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+export function uiStringsFor(_language: string): UiStrings {
+  return { ...en, freeIncludes };
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
+export function formatNumber(value: number, language: string): string {
+  return new Intl.NumberFormat(language || "en").format(value);
 }
 
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

@@ -1,49 +1,40 @@
 {
-  "title": "Split Audio By File Size Privacy Policy",
-  "description": "See what stays in your browser and what information is used for accounts, billing, and support.",
+  "title": "Privacy Policy — Split Audio By File Size",
+  "description": "Privacy Policy for Split Audio By File Size: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "This policy explains how we handle your recordings and the information you share when you use an account or contact us.",
+  "heroText": "This page states the privacy policy for Split Audio By File Size. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "recordings",
-      "title": "Recordings stay on your device",
-      "body": "With local processing, your browser reads the recording and creates the MP3 parts. The site does not upload your recording or the exported parts."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site does not actively collect personal data; browsing requires no account and no identifying information."
     },
     {
-      "id": "account-data",
-      "title": "Account and billing data",
-      "body": "We use sign-in information to identify your account and subscription and usage records to apply your plan allowances.",
-      "items": [
-        {
-          "title": "Payments",
-          "body": "The payment provider handles your payment details. Use your [account page](/account/) to reach billing management."
-        },
-        {
-          "title": "Messages",
-          "body": "We use your message and reply address to handle your request."
-        }
-      ]
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
     },
     {
-      "id": "privacy-requests",
-      "title": "Your privacy requests",
-      "body": "Use the [contact form](/contact/) to ask about access to or deletion of your personal information."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "ownership",
-      "title": "Who runs the site",
-      "body": "Split Audio By File Size is an independent site run by its owner."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
-    "url": "https://site.example/privacy/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Split Audio By File Size"
-    }
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-03"
   }
 }
