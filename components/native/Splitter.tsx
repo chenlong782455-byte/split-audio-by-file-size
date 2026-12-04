@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { UiStrings } from '../../lib/ui-strings';
 import { formatMessage, formatNumber } from '../../lib/ui-strings';
+import { track } from '../../lib/analytics';
 
 type Unit = 'MB' | 'MiB';
 type Phase = 'idle' | 'reading' | 'encoding' | 'verifying' | 'packing' | 'done' | 'error';
@@ -22,6 +23,17 @@ const MIB = 1_048_576;
 
 function capBytes(value: number, unit: Unit) {
   return Math.max(1, Math.round(value * (unit === 'MiB' ? MIB : MB)));
+}
+
+function JobLeave({ onLeave }: { onLeave: () => void }) {
+  const leaveRef = useRef(onLeave);
+  leaveRef.current = onLeave;
+  useEffect(() => {
+    const send = () => leaveRef.current();
+    window.addEventListener('pagehide', send);
+    return () => window.removeEventListener('pagehide', send);
+  }, []);
+  return null;
 }
 
 function clock(seconds: number) {
@@ -55,6 +67,8 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const workerRef = useRef<Worker | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const startRef = useRef(false);
+  const jobRef = useRef<{ outcome: 'done' | 'failed'; reason: string; ms: number; kbps: number; cap: number } | null>(null);
+  const jobSentRef = useRef(false);
   const [file, setFile] = useState<File | null>(null);
   const [buffer, setBuffer] = useState<AudioBuffer | null>(null);
   const [drag, setDrag] = useState(false);
@@ -110,11 +124,14 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         setPhase('idle');
       }
       return true;
-    } catch {
+    } catch (cause) {
       setBuffer(null);
       setPhase('error');
       if (failureMessage) setError(failureMessage);
       startRef.current = false;
+      track('task_error', { reason: 'unreadable' });
+      jobRef.current = { outcome: 'failed', reason: 'unreadable', ms: startedAt ? Date.now() - startedAt : 0, kbps, cap: requestedBytes };
+      jobSentRef.current = false;
       return false;
     }
   }
@@ -214,11 +231,17 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     if (result === 'failed' || result === 'cancelled') {
       setPhase('error');
       setError(result === 'cancelled' ? ui.cancelled : ui.encodeFailed);
+      track('task_error', { reason: result === 'cancelled' ? 'cancelled' : 'encode_failed' });
+      jobRef.current = { outcome: 'failed', reason: result === 'cancelled' ? 'cancelled' : 'encode_failed', ms: startedAt ? Date.now() - startedAt : 0, kbps, cap: requestedBytes };
+      jobSentRef.current = false;
       return;
     }
     if (!result.length) {
       setPhase('error');
       setError(ui.nothingToSplit);
+      track('task_error', { reason: 'empty' });
+      jobRef.current = { outcome: 'failed', reason: 'empty', ms: startedAt ? Date.now() - startedAt : 0, kbps, cap: requestedBytes };
+      jobSentRef.current = false;
       return;
     }
     setPhase('verifying');
@@ -239,6 +262,32 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     }
     setProgress(100);
     setPhase('done');
+    jobRef.current = {
+      outcome: 'done',
+      reason: verified.every((part) => part.fits) ? 'verified' : 'over_limit',
+      ms: startedAt ? Date.now() - startedAt : 0,
+      kbps,
+      cap: requestedBytes,
+    };
+    jobSentRef.current = false;
+  }
+
+  function reportJob(next: 'play' | 'download' | 'adjust' | 'retry' | 'another' | 'leave') {
+    const job = jobRef.current;
+    if (!job || jobSentRef.current) return;
+    jobSentRef.current = true;
+    track('tool_job', {
+      outcome: job.outcome,
+      reason: job.reason,
+      ms: job.ms,
+      lane: 'browser',
+      dur_s: buffer ? Math.round(buffer.duration) : 0,
+      fmt: 'mp3',
+      kbps: job.kbps,
+      next,
+      parts: parts.length,
+      cap_bytes: job.cap,
+    });
   }
 
   function cancel() {
@@ -247,9 +296,13 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     setPhase('error');
     setError(ui.cancelled);
     setProgress(0);
+    track('task_error', { reason: 'cancelled' });
+    jobRef.current = { outcome: 'failed', reason: 'cancelled', ms: startedAt ? Date.now() - startedAt : 0, kbps, cap: bytes };
+    jobSentRef.current = false;
   }
 
   function reset() {
+    reportJob('another');
     setFile(null);
     setBuffer(null);
     setParts([]);
@@ -269,15 +322,18 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     if (playing === part.name) {
       audio.pause();
       setPlaying('');
+      reportJob('play');
       return;
     }
+    reportJob('play');
     audio.pause();
     audio.src = part.url;
     audio.currentTime = 0;
     setPlaying(part.name);
-    void audio.play().catch(() => {
+    void audio.play().catch((cause) => {
       setPlaying('');
       setError(ui.decodeFailed);
+      track('task_error', { reason: 'playback_failed' });
     });
   }
 
@@ -363,12 +419,12 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       {more && (
         <div className="more-options">
           <label htmlFor="output-bitrate">{ui.outputBitrate}</label>
-          <select id="output-bitrate" value={kbps} onChange={(event) => setKbps(Number(event.target.value))}>
+          <select id="output-bitrate" value={kbps} onChange={(event) => { setKbps(Number(event.target.value)); reportJob('adjust'); }}>
             <option value="96">96 kbps</option>
             <option value="128">128 kbps</option>
             <option value="192">192 kbps</option>
           </select>
-          <label className="check-label"><input type="checkbox" checked={pause} onChange={(event) => setPause(event.target.checked)} /> {ui.pauseSearch}</label>
+          <label className="check-label"><input type="checkbox" checked={pause} onChange={(event) => { setPause(event.target.checked); reportJob('adjust'); }} /> {ui.pauseSearch}</label>
         </div>
       )}
       {busy && (
@@ -385,7 +441,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       {phase === 'error' && error && (
         <div className="tool-error" role="alert">
           <p>{error}</p>
-          <button className="button secondary" type="button" onClick={() => void run()}>{ui.retry}</button>
+          <button className="button secondary" type="button" onClick={() => { reportJob('retry'); void run(); }}>{ui.retry}</button>
           <button className="text-link" type="button" onClick={reset}>{ui.reset}</button>
         </div>
       )}
@@ -396,7 +452,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
               {formatMessage(ui.partsVerified, { n: parts.filter((part) => part.fits).length })}
               <span className="receipt-limit"> · {ui.limitLabel}: {formatNumber(bytes, "en")} {ui.bytes}</span>
             </p>
-            {zipUrl && <a className="button primary" data-zip-download href={zipUrl} download="split-recording.zip">{ui.downloadZip}</a>}
+            {zipUrl && <a className="button primary" data-zip-download href={zipUrl} download="split-recording.zip" onClick={() => reportJob('download')}>{ui.downloadZip}</a>}
           </div>
           <p className="zip-note">{ui.zipNote}</p>
           <ul className="receipt-list" data-output-list>
@@ -409,13 +465,14 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
                 <button className="play-button" type="button" data-part-play aria-pressed={playing === part.name} aria-label={playing === part.name ? ui.pause : ui.play} onClick={() => toggle(part)}>
                   {playing === part.name ? ui.pause : ui.play}
                 </button>
-                <a className="download-link" data-part-download href={part.url} download={part.name}>{ui.download}</a>
+                <a className="download-link" data-part-download href={part.url} download={part.name} onClick={() => reportJob('download')}>{ui.download}</a>
               </li>
             ))}
           </ul>
         </section>
       )}
       <audio ref={audioRef} hidden onEnded={() => setPlaying('')} />
+      <JobLeave onLeave={() => reportJob('leave')} />
       </div>
   );
 }

@@ -39,15 +39,53 @@ export async function handleApi(request, env) {
     }
     const email = String(payload.email || "").trim();
     const message = String(payload.message || "").trim();
+    const name = String(payload.name || "").trim();
     if (!email || !message || !email.includes("@")) return json({ error: "invalid_contact" }, 400);
     if (!env.DB) return json({ error: "storage_unavailable" }, 503);
-    const id = crypto.randomUUID();
-    await env.DB.prepare("INSERT INTO contacts (id, email, message, created_at) VALUES (?, ?, ?, ?)").bind(id, email, message, new Date().toISOString()).run();
+    const id = `msg_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    const pagePath = String(payload.path || "/contact/").slice(0, 240);
+    const createdAt = new Date().toISOString();
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)").bind(
+      id,
+      pagePath,
+      JSON.stringify({ name, email, message }),
+      createdAt,
+    ).run();
     return json({ ok: true, id });
   }
 
   if (path === "/api/_site/events" && request.method === "POST") {
-    return json({ ok: true });
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "invalid_body" }, 400);
+    }
+    const events = Array.isArray(body.events) && body.events.length
+      ? body.events
+      : [body];
+    const refused = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+    if (events.some((event) => refused.has(String(event?.name || "")))) {
+      return json({ error: "server_only_event" }, 400);
+    }
+    if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+    const createdAt = new Date().toISOString();
+    const statements = [];
+    for (const event of events) {
+      const name = String(event?.name || "").trim();
+      if (!name) continue;
+      const eventPath = String(event?.path || event?.route || url.pathname).slice(0, 240);
+      const props = event?.props && typeof event.props === "object" && !Array.isArray(event.props)
+        ? event.props
+        : {};
+      const id = `evs_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+      statements.push(
+        env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?, ?, ?, ?, ?)")
+          .bind(id, name, eventPath, JSON.stringify(props), createdAt),
+      );
+    }
+    if (statements.length) await env.DB.batch(statements);
+    return json({ ok: true, stored: statements.length });
   }
 
   return json({ error: "not_found" }, 404);

@@ -25,6 +25,7 @@ export default function ContactPage({ route, content, config }: PageProps) {
           email: String(data.get('email') ?? ''),
           message: String(data.get('message') ?? ''),
           name: String(data.get('name') ?? ''),
+          path: '/contact/',
         }),
       });
       setStatus(response.ok ? s.messageStored : s.messageFailed);

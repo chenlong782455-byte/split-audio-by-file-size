@@ -16,6 +16,16 @@ type AnalyticsTags = {
 // The platform owns the tag IDs. The site's own event stream is always sent.
 const analyticsTags = (rawSiteConfig as { analyticsTags?: AnalyticsTags }).analyticsTags ?? {};
 
+function sessionId() {
+  const key = 'shipsite_sid';
+  let sid = sessionStorage.getItem(key);
+  if (!sid) {
+    sid = crypto.randomUUID().replace(/-/g, '').slice(0, 16);
+    sessionStorage.setItem(key, sid);
+  }
+  return sid;
+}
+
 function post(event: Record<string, unknown>) {
   const envelope = {
     event_id: globalThis.crypto.randomUUID(),
@@ -39,14 +49,14 @@ function post(event: Record<string, unknown>) {
 
 export function track(name: string, props: EventProps = {}) {
   if (typeof window === 'undefined') return;
-  const route = window.location.pathname;
-  const event = { ...props, name, route };
+  const path = window.location.pathname;
+  const event = { name, path, props, sid: sessionId() };
   if (analyticsTags.googleAnalyticsId && typeof window.gtag === 'function') {
     window.gtag('event', name, props);
   }
   if (analyticsTags.googleTagManagerId) {
     window.dataLayer = window.dataLayer ?? [];
-    window.dataLayer.push(event);
+    window.dataLayer.push({ ...props, name, path });
   }
   post(event);
 }
