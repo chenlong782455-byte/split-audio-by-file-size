@@ -2,7 +2,7 @@
   "title": "Split Audio by File Size Pricing: What’s Free?",
   "description": "Split one recording at a time for free, without an account. Download the MP3 parts separately or as a ZIP. Transcription is separate; paid plans are not on sale.",
   "h1": "Split Audio by File Size Pricing",
-  "heroText": "Splitting one recording at a time is free. For example, if your transcription service accepts files up to 25 MB, set 25 MB as the maximum size per part. Check each part’s size, then download the MP3s individually or as a ZIP. Upload the individual MP3s to your transcription service; any transcription fees are separate. The paid plans below are not on sale.",
+  "heroText": "Splitting one recording at a time is free, at whatever byte cap the recipient accepts. For example, if your transcription service accepts files up to 25 MB, set 25 MB as the maximum size per part. Check each part’s size, then download the MP3s individually or as a ZIP. The price does not rise with the recording’s length or the number of parts. Upload the individual MP3s to your transcription service; any transcription fees are separate. The paid plans below are not on sale.",
   "ctas": [
     {
       "label": "Split a recording free",

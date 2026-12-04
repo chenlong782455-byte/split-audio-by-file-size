@@ -110,6 +110,26 @@ export default function PricingPage({ route, content, config }: PageProps) {
             </div>
           </section>
 
+          <section className="page-section" id="by-file-size" aria-labelledby="size-title">
+            <h2 id="size-title">Price by the file-size cap, not by minutes</h2>
+            <p className="reading">The tool splits one recording into ordered MP3 parts that each fit the byte limit you type. A 25 MB transcription cap on a two-hour interview is the same job as a 10 MB email cap on a short memo: the price does not change with the recording’s length or with how many parts come out.</p>
+            <div className="size-grid">
+              <article className="size-card">
+                <h3>Free, one recording</h3>
+                <p>Type any cap the splitter accepts, from a few kilobytes up to the largest limit on the tool. You get every verified part, one by one or in a ZIP. No account, no watermark, no charge for a bigger file.</p>
+              </article>
+              <article className="size-card">
+                <h3>Batch, five at one cap</h3>
+                <p>Reuse the same byte limit across five recordings in a run, with 40 batch files a month and five saved presets. The $3 monthly or $30 yearly charge is for that capacity, not a rate per megabyte.</p>
+              </article>
+              <article className="size-card">
+                <h3>Studio, twenty at one cap</h3>
+                <p>The same per-file size check, for weeks when interviews pile up: 20 recordings a run, 160 batch files a month, 20 saved presets. $5 a month, or $50 a year.</p>
+              </article>
+            </div>
+            <p className="reading">A worked case: a 90-minute WAV against a 25 MB cap might become four MP3s. On Free you split that one recording and download the parts. Batch and Studio do not make those parts smaller or cleaner. They let you keep the 25 MB cap as a preset and run the next interviews without retyping it.</p>
+          </section>
+
           {table ? (
             <section className="page-section" id="comparison" aria-labelledby="comparison-title">
               <h2 id="comparison-title">{comparison?.title}</h2>
