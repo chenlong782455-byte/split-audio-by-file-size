@@ -84,7 +84,16 @@ export async function handleApi(request, env) {
           .bind(id, name, eventPath, JSON.stringify(props), createdAt),
       );
     }
-    if (statements.length) await env.DB.batch(statements);
+    if (statements.length) {
+      try {
+        await env.DB.batch(statements);
+      } catch (error) {
+        if (!String(error).includes('no such table: shipsite_events')) throw error;
+        // Fresh database: initialize the event store before retrying the atomic batch.
+        await env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT NOT NULL, created_at TEXT NOT NULL)').run();
+        await env.DB.batch(statements);
+      }
+    }
     return json({ ok: true, stored: statements.length });
   }
 
