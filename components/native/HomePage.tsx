@@ -17,6 +17,7 @@ type CopyFaq = { question: string; answer: string };
 type HomeContent = {
   h1?: string;
   heroText?: string;
+  ctas: PageContent["ctas"];
   sections?: PageSection[];
   faq?: CopyFaq[];
 };
@@ -30,12 +31,13 @@ export default function HomePage({ route, content, config }: PageProps) {
   return (
     <>
       <SiteHeader route={route} config={config} />
-      <main>
+      <main id="main" tabIndex={-1}>
         <section className="home-hero" aria-labelledby="home-title" style={{ position: "relative", zIndex: 1 }}>
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <h1 id="home-title">{page.h1}</h1>
               <p className="lede">{page.heroText}</p>
+              <a className="hero-cta text-link" href={page.ctas[0].href}>{page.ctas[0].label}</a>
             </div>
             <div className="hero-tool">
               <Splitter language={language} ui={ui} />

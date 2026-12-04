@@ -105,10 +105,16 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .preset-row button:hover { background: var(--pink-soft); border-color: var(--accent); }
 .preset-row button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: white; }
 .estimate-line { margin: 0; color: var(--muted); font-size: 15px; }
-.primary-action { margin-top: 18px; width: 100%; max-width: 240px; min-height: 56px; border: 2px solid var(--accent); border-radius: 11px; background: var(--accent); color: white; padding: 12px 20px; font-size: 19px; font-weight: 800; transition: background .12s, transform .12s; }
+.primary-action { margin-top: 18px; width: fit-content; min-width: 240px; max-width: 100%; min-height: 56px; border: 2px solid var(--accent); border-radius: 11px; background: var(--accent); color: white; padding: 12px 20px; font-size: 19px; font-weight: 800; transition: background .12s, transform .12s; }
 .primary-action:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
 .primary-action:active { background: #4e0b23; transform: translateY(2px); }
-.primary-action[aria-disabled='true'] { background: var(--accent); border-color: var(--accent); color: white; }
+.cap-answer { margin: 0; color: var(--ink); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cap-range-hint, .cap-error { margin: 0; font-size: 14px; }
+.cap-range-hint { color: var(--muted); }
+.cap-error { color: var(--danger); }
+.capability-actions { display: grid; justify-items: start; gap: 10px; margin-top: 18px; }
+.capability-actions .primary-action { margin-top: 0; }
+.primary-action[aria-disabled='true'] { background: var(--accent); border-color: var(--accent); color: white; opacity: 1; cursor: pointer; }
 .primary-action[aria-disabled='true']:hover { background: #b67b91; }
 .tool-notes { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 13px; color: var(--muted); font-size: 14px; }
 .text-link, .text-action { min-height: 30px; padding: 2px 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
