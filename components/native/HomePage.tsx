@@ -62,51 +62,53 @@ export default function HomePage({ route, content, config }: PageProps) {
             </div>
           </div>
         </section>
-        {sections.map((section) => {
-          const items = (section.items ?? []) as CopyItem[];
-          const steps = (section.steps ?? []) as CopyStep[];
-          return (
-            <section className="copy-section" id={section.id} key={section.id}>
+        <div className="content-sections">
+          {sections.map((section) => {
+            const items = (section.items ?? []) as CopyItem[];
+            const steps = (section.steps ?? []) as CopyStep[];
+            return (
+              <section className="copy-section" id={section.id} key={section.id}>
+                <div className="wrap reading">
+                  <h2>{section.title}</h2>
+                  {section.body ? <p>{renderCopy(section.body)}</p> : null}
+                  {steps.length ? (
+                    <ol className="step-list">
+                      {steps.map((step) => (
+                        <li key={step.title}>
+                          <strong>{step.title}.</strong> {step.body ? renderCopy(step.body) : null}
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
+                  {items.length ? (
+                    <ul className="fact-list">
+                      {items.map((item) => (
+                        <li key={item.title}>
+                          <details><summary>{item.title}</summary><p>{item.body ? renderCopy(item.body) : item.value}</p></details>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              </section>
+            );
+          })}
+          {page.faq?.length ? (
+            <section className="copy-section faq-section" id="questions">
               <div className="wrap reading">
-                <h2>{section.title}</h2>
-                {section.body ? <p>{renderCopy(section.body)}</p> : null}
-                {steps.length ? (
-                  <ol className="step-list">
-                    {steps.map((step) => (
-                      <li key={step.title}>
-                        <strong>{step.title}.</strong> {step.body ? renderCopy(step.body) : null}
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-                {items.length ? (
-                  <ul className="fact-list">
-                    {items.map((item) => (
-                      <li key={item.title}>
-                        <details><summary>{item.title}</summary><p>{item.body ? renderCopy(item.body) : item.value}</p></details>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                <h2>{ui.questions}</h2>
+                <dl className="faq-list">
+                  {page.faq.map((item) => (
+                    <div key={item.question}>
+                      <dt>{item.question}</dt>
+                      <dd>{renderCopy(item.answer)}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </section>
-          );
-        })}
-        {page.faq?.length ? (
-          <section className="copy-section faq-section" id="questions">
-            <div className="wrap reading">
-              <h2>{ui.questions}</h2>
-              <dl className="faq-list">
-                {page.faq.map((item) => (
-                  <div key={item.question}>
-                    <dt>{item.question}</dt>
-                    <dd>{renderCopy(item.answer)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </section>
-        ) : null}
+          ) : null}
+        </div>
         <section className="close-section">
           <div className="wrap reading">
             <a className="close-link" href="#splitter">{ui.backToSplit}</a>
