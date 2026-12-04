@@ -2,8 +2,13 @@
   "title": "Split Audio By File Size — Free MP3 Splitter",
   "description": "Split audio by file size for free. Keep the whole recording in playable MP3 parts and check each download against your upload limit.",
   "h1": "Split Audio By File Size",
-  "heroText": "Split MP3, WAV, M4A or AAC recordings into ready-to-send MP3 attachments under your exact byte cap.",
-  "ctas": [],
+  "heroText": "Split MP3, WAV, M4A or AAC into MP3 attachments under your exact byte cap.",
+  "ctas": [
+    {
+      "label": "Split a recording now",
+      "href": "#tool"
+    }
+  ],
   "sections": [
     {
       "id": "tool",

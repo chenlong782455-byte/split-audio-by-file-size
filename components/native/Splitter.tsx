@@ -90,6 +90,11 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const busy = phase === 'reading' || phase === 'encoding' || phase === 'verifying' || phase === 'packing';
   const bytes = capBytes(Number(cap) || 0, unit);
   const validCap = Number(cap) > 0 && bytes >= 1000 && bytes <= 50 * MB;
+  const capError = bytes > 50 * MB
+    ? "The maximum is 50 MB (50,000,000 bytes). Lower the limit to continue."
+    : bytes < 1000
+      ? "Enter at least 0.001 MB (1,000 bytes) to continue."
+      : "";
   const ready = Boolean(file) && validCap && !busy;
   const estimateCount = buffer ? Math.max(1, Math.ceil((buffer.duration * kbps * 1000) / 8 / bytes)) : 0;
   const estimateSeconds = buffer && estimateCount ? buffer.duration / estimateCount : 0;
@@ -371,10 +376,12 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
             data-tool-input="cap"
             data-limit-input
             type="number"
-            min="0.01"
+            min="0.001"
             max="50"
-            step="0.01"
+            step="0.001"
             value={cap}
+            aria-invalid={!validCap}
+            aria-describedby="cap-range cap-error"
             onChange={(event) => setCap(event.target.value)}
           />
           <label className="unit-label" htmlFor="unit">{ui.unitLabel}
@@ -385,15 +392,18 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           </label>
         </div>
         <p className="byte-readout" data-byte-readout>{formatNumber(bytes, "en")} {ui.bytes}</p>
+        <p id="cap-range" className="cap-range-hint">0.001–50 MB (1,000–50,000,000 bytes).</p>
+        <p id="cap-error" className="cap-error" role={capError ? "alert" : undefined}>{capError}</p>
       </div>
       </div>
       {sampleError && <p className="sample-error tool-error" role="alert">{sampleError}</p>}
-      {buffer && (
+      {buffer && validCap && (
         <p className="estimate-line" data-estimate>
           {ui.estimated}: {ui.about} {estimateCount} {ui.parts}, {ui.about} {Math.round(estimateSeconds)} {ui.seconds} {ui.each}. {ui.estimateNote}
         </p>
       )}
       <div className="capability-actions">
+        {!file && <p className="cap-answer" data-tool-output data-state="ready">{formatNumber(bytes, "en")} {ui.bytes} per part</p>}
         <button
           className="primary-action primary"
           type="button"
@@ -412,7 +422,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       <button id="load-sample" className="text-link sample-action" type="button" data-shipsite-example disabled={busy || sampleBusy} onClick={() => void sample()}>
         {sampleBusy ? ui.sampleLoading : ui.sample}
       </button>
-      <p className="sample-credit" data-shipsite-example-credit>{ui.sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox recording source</a>.</p>
+      <p className="sample-credit" data-shipsite-example-credit>{ui.sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox</a>.</p>
       <button className="text-link" type="button" aria-expanded={more} onClick={() => setMore((value) => !value)}>{ui.moreOptions}</button>
       <p className="privacy-line">{ui.staysOnDevice}</p>
       </div>
