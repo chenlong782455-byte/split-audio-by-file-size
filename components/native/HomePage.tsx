@@ -83,7 +83,7 @@ export default function HomePage({ route, content, config }: PageProps) {
                   <ul className="fact-list">
                     {items.map((item) => (
                       <li key={item.title}>
-                        <strong>{item.title}.</strong> {item.body ? renderCopy(item.body) : item.value}
+                        <details><summary>{item.title}</summary><p>{item.body ? renderCopy(item.body) : item.value}</p></details>
                       </li>
                     ))}
                   </ul>
