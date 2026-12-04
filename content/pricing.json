@@ -82,8 +82,7 @@
               "5",
               "20"
             ],
-            "recordKey": "recordings-per-run",
-            "observedAt": "2026-12-03T12:45:49.827Z"
+            "recordKey": "recordings-per-run"
           },
           {
             "cells": [
@@ -92,8 +91,7 @@
               "40",
               "160"
             ],
-            "recordKey": "batch-files-per-month",
-            "observedAt": "2026-12-03T12:45:49.827Z"
+            "recordKey": "batch-files-per-month"
           },
           {
             "cells": [
@@ -102,11 +100,9 @@
               "5",
               "20"
             ],
-            "recordKey": "saved-presets",
-            "observedAt": "2026-12-03T12:45:49.827Z"
+            "recordKey": "saved-presets"
           }
-        ],
-        "lastCheckedAt": "2026-12-03T12:45:49.827Z"
+        ]
       }
     },
     {

@@ -29,7 +29,6 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
       <nav id="site-navigation" className={`site-nav${open ? ' open' : ''}`} aria-label="Main navigation">
         {config.nav.map(item => <a key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</a>)}
       </nav>
-      {pathname === "/pricing/" ? null : <a className="header-action" href="/pricing/">{en.pricing}</a>}
     </div></header>
   </>;
 }
