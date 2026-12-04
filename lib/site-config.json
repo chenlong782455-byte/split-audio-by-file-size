@@ -47,8 +47,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Split Audio By File Size Pricing",
-      "description": "Split Audio By File Size pricing: compare Free, Batch, and Studio for recurring recording deliveries and see what you pay now.",
+      "title": "Split Audio by File Size Pricing: What’s Free?",
+      "description": "Split one recording at a time for free, without an account. Download the MP3 parts separately or as a ZIP. Transcription is separate; paid plans are not on sale.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -71,7 +71,7 @@
       "copyContractRef": "copy:d7cb017418a174bb76bee1c0b85f9867cbf3218237f6ed039528f0115e21da3a",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-03"
+      "lastModified": "2026-12-04"
     },
     {
       "path": "/privacy/",
@@ -721,5 +721,6 @@
       "own_domain",
       "google_sign_in"
     ]
-  }
+  },
+  "attribution": false
 }
