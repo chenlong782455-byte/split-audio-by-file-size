@@ -10,25 +10,25 @@
       "primary": false
     },
     {
-      "label": "Choose Batch monthly",
+      "label": "Coming soon",
       "href": "/pricing/",
       "primary": false,
       "action": "link"
     },
     {
-      "label": "Choose Batch yearly",
+      "label": "Coming soon",
       "href": "/pricing/",
       "primary": false,
       "action": "link"
     },
     {
-      "label": "Choose Studio monthly",
+      "label": "Coming soon",
       "href": "/pricing/",
       "primary": false,
       "action": "link"
     },
     {
-      "label": "Choose Studio yearly",
+      "label": "Coming soon",
       "href": "/pricing/",
       "primary": false,
       "action": "link"
@@ -46,19 +46,19 @@
         },
         {
           "title": "Batch",
-          "body": "$3 a month. For weekly interview deliveries."
+          "body": "$3 a month. For weekly interview deliveries. Coming soon."
         },
         {
           "title": "Batch",
-          "body": "$2.50 per month. Pay $30 today, billed yearly. Save about 17%."
+          "body": "$2.50 per month, billed yearly at $30. Save about 17%. Coming soon."
         },
         {
           "title": "Studio",
-          "body": "$5 a month. For frequent deliveries when recordings pile up between handoffs."
+          "body": "$5 a month. For frequent deliveries when recordings pile up between handoffs. Coming soon."
         },
         {
           "title": "Studio",
-          "body": "About $4.17 per month. Pay $50 today, billed yearly. Save about 17%."
+          "body": "About $4.17 per month, billed yearly at $50. Save about 17%. Coming soon."
         }
       ]
     },
@@ -115,19 +115,19 @@
       "body": "Review renewal and refund terms before choosing a paid plan."
     },
     {
-      "id": "checkout",
-      "title": "Checkout",
-      "body": "Secure checkout through Stripe."
+      "id": "coming-soon",
+      "title": "Coming soon",
+      "body": "Paid plans are not on sale yet. The free splitter needs no account."
     }
   ],
   "faq": [
     {
       "question": "When will I be charged?",
-      "answer": "You pay at checkout. Your subscription renews at the displayed rate on the same billing schedule until you cancel. Any applicable tax is shown before you pay."
+      "answer": "Paid plans are not on sale yet, so there is no charge today. Pricing and renewal terms will be shown before paid plans become available."
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "Cancel from billing management in [your account](/account/). Your paid access continues through the end of the period you've already paid for."
+      "answer": "Paid plans are not on sale yet, so there is nothing to cancel. When billing is available, cancellation terms will be on this page and in the [terms](/terms/)."
     },
     {
       "question": "Does cancellation give me a refund?",
@@ -183,7 +183,7 @@
             "name": "When will I be charged?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You pay at checkout. Your subscription renews at the displayed rate on the same billing schedule until you cancel. Any applicable tax is shown before you pay."
+              "text": "Paid plans are not on sale yet, so there is no charge today. Pricing and renewal terms will be shown before paid plans become available."
             }
           },
           {
@@ -191,7 +191,7 @@
             "name": "How do I stop renewal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from billing management in your account. Your paid access continues through the end of the period you've already paid for."
+              "text": "Paid plans are not on sale yet, so there is nothing to cancel. When billing is available, cancellation terms will be on this page and in the terms."
             }
           },
           {

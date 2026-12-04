@@ -97,7 +97,7 @@ function split(left, right, rate, cap, kbps, pause) {
       pause: moved,
       mp3,
     });
-    self.postMessage({ type: 'part', index: parts.length, bytes: mp3.length, fits: mp3.length <= cap });
+    self.postMessage({ type: 'part', index: parts.length, bytes: mp3.length, fits: mp3.length <= cap, end: cut / rate, duration: total / rate });
     cursor = cut;
   }
   return parts;

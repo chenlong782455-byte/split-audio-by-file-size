@@ -71,6 +71,8 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const [zipUrl, setZipUrl] = useState('');
   const [playing, setPlaying] = useState('');
   const [sampleBusy, setSampleBusy] = useState(false);
+  const [sampleError, setSampleError] = useState('');
+  const [startedAt, setStartedAt] = useState(0);
   const busy = phase === 'reading' || phase === 'encoding' || phase === 'verifying' || phase === 'packing';
   const bytes = capBytes(Number(cap) || 0, unit);
   const validCap = Number(cap) > 0 && bytes >= 1000 && bytes <= 50 * MB;
@@ -89,8 +91,9 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     return workerRef.current;
   }
 
-  async function take(next: File) {
+  async function take(next: File, startAfter = false, requestedBytes = bytes, failureMessage: string | null = ui.unreadable): Promise<boolean> {
     setError('');
+    setSampleError('');
     setParts([]);
     setZipUrl('');
     setPhase('reading');
@@ -99,17 +102,20 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     try {
       const decoded = await readAudio(next);
       setBuffer(decoded);
-      setPhase('idle');
       setProgress(0);
-      if (startRef.current) {
+      if (startRef.current || startAfter) {
         startRef.current = false;
-        void run(decoded, next);
+        void run(decoded, next, requestedBytes);
+      } else {
+        setPhase('idle');
       }
+      return true;
     } catch {
       setBuffer(null);
       setPhase('error');
-      setError(ui.unreadable);
+      if (failureMessage) setError(failureMessage);
       startRef.current = false;
+      return false;
     }
   }
 
@@ -121,31 +127,44 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   async function sample() {
     setSampleBusy(true);
     setError('');
+    setSampleError('');
+    setCap('0.25');
+    setUnit('MB');
     try {
       const response = await fetch('/samples/gettysburg-address.mp3');
-      if (!response.ok) throw new Error('sample');
+      if (!response.ok) throw new Error(`Sample download returned HTTP ${response.status}`);
       const blob = await response.blob();
-      await take(new File([blob], 'gettysburg-address.mp3', { type: 'audio/mpeg' }));
-    } catch {
-      setError(ui.unreadable);
+      if (!blob.size) throw new Error('Sample download was empty');
+      const loaded = await take(
+        new File([blob], 'gettysburg-address.mp3', { type: 'audio/mpeg' }),
+        true,
+        250_000,
+        null,
+      );
+      if (!loaded) setSampleError(ui.sampleDecodeFailed);
+    } catch (cause) {
+      setPhase('idle');
+      const reason = cause instanceof Error ? cause.message : 'network error';
+      setSampleError(formatMessage(ui.sampleDownloadFailed, { reason }));
     } finally {
       setSampleBusy(false);
     }
   }
 
-  async function run(decoded = buffer, source = file) {
+  async function run(decoded = buffer, source = file, requestedBytes = bytes) {
     if (!decoded || !source) {
       startRef.current = true;
       inputRef.current?.focus();
       return;
     }
-    if (!validCap) return;
+    if (requestedBytes < 1000 || requestedBytes > 50 * MB) return;
     setError('');
     setParts([]);
     setZipUrl('');
     setPhase('encoding');
     setProgress(12);
     setCount(0);
+    setStartedAt(Date.now());
     const active = worker();
     const left = decoded.getChannelData(0);
     const right = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : null;
@@ -157,7 +176,12 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         const data = event.data || {};
         if (data.type === 'part') {
           setCount(data.index);
-          setProgress(Math.min(88, 12 + data.index * 8));
+          setProgress(data.duration > 0
+            ? Math.min(88, 12 + (data.end / data.duration) * 76)
+            : Math.min(88, 12 + data.index * 8));
+        }
+        if (data.type === 'failed') {
+          resolve('failed');
         }
         if (data.type === 'done') {
           (data.parts as Array<{ start: number; end: number; bytes: number; fits: boolean; pause: boolean; mp3: ArrayBuffer }>).forEach((part, index) => {
@@ -167,7 +191,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
               start: part.start,
               end: part.end,
               bytes: part.bytes,
-              fits: part.fits && part.bytes <= bytes,
+              fits: part.fits && part.bytes <= requestedBytes,
               pause: part.pause,
               url: URL.createObjectURL(blob),
               blob,
@@ -182,7 +206,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         left: leftCopy,
         right: rightCopy,
         rate: decoded.sampleRate,
-        capBytes: bytes,
+        capBytes: requestedBytes,
         kbps,
         pause,
       }, rightCopy ? [leftCopy.buffer, rightCopy.buffer] : [leftCopy.buffer]);
@@ -199,7 +223,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     }
     setPhase('verifying');
     setProgress(92);
-    const verified = result.map((part) => ({ ...part, fits: part.bytes <= bytes }));
+    const verified = result.map((part) => ({ ...part, fits: part.fits && part.bytes <= requestedBytes }));
     setParts(verified);
     setPhase('packing');
     setProgress(96);
@@ -230,8 +254,11 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     setBuffer(null);
     setParts([]);
     setZipUrl('');
+    setPlaying('');
+    audioRef.current?.pause();
     setPhase('idle');
     setError('');
+    setSampleError('');
     setProgress(0);
     inputRef.current?.focus();
   }
@@ -239,14 +266,19 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   function toggle(part: Part) {
     const audio = audioRef.current;
     if (!audio) return;
-    if (playing === part.name && !audio.paused) {
+    if (playing === part.name) {
       audio.pause();
       setPlaying('');
       return;
     }
+    audio.pause();
     audio.src = part.url;
-    void audio.play();
+    audio.currentTime = 0;
     setPlaying(part.name);
+    void audio.play().catch(() => {
+      setPlaying('');
+      setError(ui.decodeFailed);
+    });
   }
 
   const label = !file ? ui.addRecording : busy ? ui.working : ui.splitRecording;
@@ -299,6 +331,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         <p className="byte-readout" data-byte-readout>{formatNumber(bytes, "en")} {ui.bytes}</p>
       </div>
       </div>
+      {sampleError && <p className="sample-error tool-error" role="alert">{sampleError}</p>}
       {buffer && (
         <p className="estimate-line" data-estimate>
           {ui.estimated}: {ui.about} {estimateCount} {ui.parts}, {ui.about} {Math.round(estimateSeconds)} {ui.seconds} {ui.each}. {ui.estimateNote}
@@ -320,9 +353,10 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         </button>
       </div>
       <div className="tool-notes">
-      <button id="load-sample" className="text-link sample-action" type="button" disabled={busy || sampleBusy} onClick={() => void sample()}>
-        {ui.sample}
+      <button id="load-sample" className="text-link sample-action" type="button" data-shipsite-example disabled={busy || sampleBusy} onClick={() => void sample()}>
+        {sampleBusy ? ui.sampleLoading : ui.sample}
       </button>
+      <p className="sample-credit" data-shipsite-example-credit>{ui.sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox recording source</a>.</p>
       <button className="text-link" type="button" aria-expanded={more} onClick={() => setMore((value) => !value)}>{ui.moreOptions}</button>
       <p className="privacy-line">{ui.staysOnDevice}</p>
       </div>
@@ -339,12 +373,16 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       )}
       {busy && (
         <div className="progress-panel" role="status">
-          <p>{stage}{count ? ` · ${formatMessage(ui.checkingPart, { n: count })}` : ''}</p>
+          <p>
+            {stage}
+            {count ? ` · ${formatMessage(ui.partsDone, { n: count })}` : ''}
+            {startedAt > 0 && progress > 0 ? ` · ${formatMessage(ui.remainingTime, { s: Math.max(1, Math.ceil(((Date.now() - startedAt) / progress) * (100 - progress) / 1000)) })}` : ''}
+          </p>
           <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${progress}%` }} /></div>
           <button className="button secondary" type="button" onClick={cancel}>{ui.cancel}</button>
         </div>
       )}
-      {phase === 'error' && (
+      {phase === 'error' && error && (
         <div className="tool-error" role="alert">
           <p>{error}</p>
           <button className="button secondary" type="button" onClick={() => void run()}>{ui.retry}</button>
@@ -364,7 +402,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           <ul className="receipt-list" data-output-list>
             {parts.map((part, index) => (
               <li className="receipt-row" key={part.name} data-output={part.name} data-verified-part={part.fits ? 'true' : 'false'}>
-                <span className="part-name">{ui.partOf} {index + 1} {ui.of} {parts.length}</span>
+                <span className="part-name">{formatMessage(ui.partOf, { index: index + 1, count: parts.length })}</span>
                 <span className="part-range">{clock(part.start)}–{clock(part.end)}</span>
                 <span className="part-bytes">{formatNumber(part.bytes, "en")} {ui.bytes}</span>
                 <span className={part.fits ? 'fit yes' : 'fit no'}>{part.fits ? ui.fits : ui.overLimit}</span>
