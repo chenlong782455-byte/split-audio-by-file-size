@@ -25,4 +25,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-05 · Visit is page_view with props.entrance true (boolean) on the first view in a tab. task_start, task_complete, and export must be posted to /api/_site/events at encode start, verified publish, and download click. The Worke — why: Preview re-check saw only page_view and tool_job after a visitor split and downloaded, because those four names were never sent. (from run_5250fcc8-027)

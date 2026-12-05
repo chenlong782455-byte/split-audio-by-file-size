@@ -271,8 +271,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .content-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
 .content-sections .copy-section .wrap { width: 100%; max-width: none; padding-inline: 0; }
 .content-sections .faq-section { grid-column: 1 / -1; }
-.content-sections section { border-top: 1px solid var(--line); }
-.content-sections section + section { border-top: 1px solid var(--line); }
 @media(max-width:760px){.content-sections{grid-template-columns:1fr;padding:0 16px}.content-sections .faq-section{grid-column:auto}}
 @media(max-width:600px){.hero{padding:26px 0 36px}.hero-copy{margin-bottom:18px}.results-summary{align-items:flex-start;flex-direction:column}.results-summary .button{width:100%}.part-list li{grid-template-columns:30px minmax(0,1fr) auto;gap:8px}.part-list .receipt{grid-column:2}.part-list .play-toggle{grid-column:2}.part-list .part-download{grid-column:3;grid-row:2 / span 2}.part-range{font-size:13px}}
 
