@@ -25,4 +25,6 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-05 · Conversion brief visits count only shipsite_events rows with id evt_ plus 16 hex, name page_view, and props.entrance as a real boolean. Environment and project_id are written from wrangler vars, never the browser. A cust — why: Preview brief stayed at 0 after a real home page_view because backend/api.mjs wrote id/name/path/props/created_at only. The contract reader ignores those rows. (from run_62101bbc-b8e)
+- 2026-12-05 · The ten 592px home hairlines were `.content-sections section` and `section + section` border-top rules in app/globals.css, not recipe-styles or the section elements' computed border on an older build. — why: QA named section#tool and three siblings at 592px. Those rules painted a 1px line on every copy-section. Table and form borders stay. (from run_4adcf999-2e8)
 - 2026-12-05 · Visit is page_view with props.entrance true (boolean) on the first view in a tab. task_start, task_complete, and export must be posted to /api/_site/events at encode start, verified publish, and download click. The Worke — why: Preview re-check saw only page_view and tool_job after a visitor split and downloaded, because those four names were never sent. (from run_5250fcc8-027)
