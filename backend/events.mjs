@@ -6,11 +6,13 @@
 // props.entrance === true. Environment and project come from the Worker's own
 // vars, never the body, so a preview visit cannot be written as production.
 //
-// Privacy follows runtimePrivacy: aggregate keeps path and props and drops
-// sid, ip, user agent, visitor and email. Consent required means the envelope
-// must say consent: "yes". Duplicate event_id is stored once. Names that only
-// the server may emit (purchase, refund, checkout_started, checkout_completed)
-// are refused from the browser and stored under an evs_ id by the Worker.
+// Privacy follows runtimePrivacy. Aggregate stores no sid, ip, user agent,
+// visitor or email: the page still sends sid, and storage drops it. Session
+// mode keeps that 16-hex sid and nothing else about the browser. Consent
+// required means the envelope must say consent: "yes".
+// Duplicate event_id is stored once. Names that only the server may emit
+// (purchase, refund, checkout_started, checkout_completed) are refused from
+// the browser and stored under an evs_ id by the Worker.
 
 import { json } from "./http.mjs";
 
@@ -44,15 +46,20 @@ function projectOf(env) {
   return /^prj_[A-Za-z0-9-]{4,80}$/.test(id) ? id : "";
 }
 
+// The brief counts only "evt_" plus 16 lowercase hex. The page sends a UUID
+// (event_id); keep its first 16 hex digits so the same id is stored once.
 function eventIdOf(raw) {
   const given = typeof raw === "string" ? raw.trim().toLowerCase() : "";
   if (/^evt_[0-9a-f]{16}$/.test(given)) return given;
-  const hex = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
-  return `evt_${hex}`;
+  const hex = given.replace(/-/g, "");
+  if (/^[0-9a-f]{16,32}$/.test(hex)) return `evt_${hex.slice(0, 16)}`;
+  return `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
 }
 
-function sidOf(raw, env, consented) {
-  if (privacyMode(env) !== "session" || !consented) return "";
+// Session mode stores the visit id the page sent (16 lowercase hex). Aggregate
+// stores none. IP, user agent and email are never stored.
+function sidOf(raw, env) {
+  if (privacyMode(env) !== "session") return "";
   if (typeof raw !== "string") return "";
   const sid = raw.trim().toLowerCase();
   return /^[0-9a-f]{16}$/.test(sid) ? sid : "";
@@ -104,7 +111,7 @@ function oneEvent(raw, env, now) {
       props: JSON.stringify(props),
       occurred_at: now,
       created_at: now,
-      sid: sidOf(raw.sid, env, consented),
+      sid: sidOf(raw.sid, env),
       environment: environmentOf(env),
       project_id: projectOf(env),
     },

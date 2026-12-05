@@ -50,6 +50,7 @@ function post(event: Record<string, unknown>) {
 export function track(name: string, props: EventProps = {}) {
   if (typeof window === 'undefined') return;
   const path = window.location.pathname;
+  // The contract envelope is {name, path, props, sid}. Aggregate storage drops sid.
   const event = { name, path, props, sid: sessionId() };
   if (analyticsTags.googleAnalyticsId && typeof window.gtag === 'function') {
     window.gtag('event', name, props);
