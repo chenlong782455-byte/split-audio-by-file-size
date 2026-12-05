@@ -60,7 +60,8 @@ export function track(name: string, props: EventProps = {}) {
       window.clarity('set', 'funnel_step', name);
     }
   }
-  // Aggregate privacy sends no sid and keeps nothing in the browser. Session mode
+  if (ANALYTICS_MODE === 'none') return;
+  // Aggregate sends no sid and keeps nothing in the browser. Session mode
   // would send a 16-hex sid only after consent; this site is aggregate.
   const event: Record<string, unknown> = {
     event_id: globalThis.crypto.randomUUID(),
@@ -68,11 +69,10 @@ export function track(name: string, props: EventProps = {}) {
     path,
     props,
   };
-  if (ANALYTICS_MODE === 'session') event.sid = '';
   post(event);
 }
 
 export function flushEvents() {
-  if (typeof window === 'undefined') return;
-  post({ events: [], route: window.location.pathname });
+  // sendBeacon already leaves with the page. An empty envelope is not an event
+  // and must not be posted on pagehide, or it can race the visit just sent.
 }
