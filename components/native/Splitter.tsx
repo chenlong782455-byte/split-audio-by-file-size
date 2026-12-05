@@ -187,6 +187,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     setProgress(12);
     setCount(0);
     setStartedAt(Date.now());
+    track('task_start', { cap_bytes: requestedBytes, kbps, fmt: 'mp3' });
     const active = worker();
     const left = decoded.getChannelData(0);
     const right = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : null;
@@ -275,9 +276,18 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       cap: requestedBytes,
     };
     jobSentRef.current = false;
+    track('task_complete', {
+      outcome: 'done',
+      parts: verified.length,
+      fits: verified.every((part) => part.fits),
+      cap_bytes: requestedBytes,
+    });
   }
 
   function reportJob(next: 'play' | 'download' | 'adjust' | 'retry' | 'another' | 'leave') {
+    if (next === 'download') {
+      track('export', { fmt: 'mp3', parts: parts.length, cap_bytes: bytes });
+    }
     const job = jobRef.current;
     if (!job || jobSentRef.current) return;
     jobSentRef.current = true;

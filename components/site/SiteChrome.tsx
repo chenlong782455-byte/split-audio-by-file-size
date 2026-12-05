@@ -14,8 +14,10 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
   const pathname = currentPath || route?.path || usePathname();
   useEffect(() => {
     setOpen(false);
+    const firstInTab = sessionStorage.getItem('shipsite_entered') !== '1';
+    if (firstInTab) sessionStorage.setItem('shipsite_entered', '1');
     track('page_view', {
-      entrance: document.referrer.startsWith(location.origin) ? 'internal' : 'external',
+      entrance: firstInTab,
       location_hash: location.hash || 'none',
     });
     window.addEventListener('pagehide', flushEvents);
