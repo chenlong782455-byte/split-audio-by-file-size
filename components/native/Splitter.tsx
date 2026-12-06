@@ -71,6 +71,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const jobSentRef = useRef(false);
   const [file, setFile] = useState<File | null>(null);
   const [buffer, setBuffer] = useState<AudioBuffer | null>(null);
+  const [dropped, setDropped] = useState<File[]>([]);
   const [drag, setDrag] = useState(false);
   const [cap, setCap] = useState('25');
   const [unit, setUnit] = useState<Unit>('MB');
@@ -111,6 +112,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   }
 
   async function take(next: File, startAfter = false, requestedBytes = bytes, failureMessage: string | null = ui.unreadable): Promise<boolean> {
+    setDropped([]);
     setError('');
     setSampleError('');
     setParts([]);
@@ -362,11 +364,32 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         className={`drop-zone${drag ? ' drag-over' : ''}`}
         onDragOver={(event) => { event.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
-        onDrop={(event) => { event.preventDefault(); setDrag(false); choose(event.dataTransfer.files); }}
+        onDrop={(event) => { event.preventDefault(); setDrag(false);
+          const files = Array.from(event.dataTransfer.files);
+          if (files.length > 1) {
+            setDropped(files);
+            if (inputRef.current) inputRef.current.value = '';
+          } else choose(event.dataTransfer.files); }}
       >
+        {dropped.length > 1 ? (
+          <div className="multi-drop" data-experiment="multi-drop-limit-20261206">
+            <strong role="status">{ui.multiDropLimit}</strong>
+            <label htmlFor="dropped-recording">{ui.multiDropChoice}</label>
+            <select id="dropped-recording" defaultValue="" onChange={event => {
+              const selected = dropped[Number(event.target.value)];
+              if (selected) void take(selected, validCap);
+            }}>
+              <option value="" disabled>{ui.multiDropPlaceholder}</option>
+              {dropped.map((item, index) => <option key={index} value={index}>{item.name}</option>)}
+            </select>
+            <button className="text-link" type="button" onClick={() => inputRef.current?.click()}>{ui.multiDropReselect}</button>
+            <a href="/pricing/">{ui.multiDropPlans}</a>
+          </div>
+        ) : (<>
         <strong>{ui.dropRecording}</strong>
         <small className="selected-file">{file ? file.name : ui.fileHint}</small>
         <button className="file-button" type="button" onClick={() => inputRef.current?.click()}>{ui.chooseFile}</button>
+        </>)}
         <input
           ref={inputRef}
           id="recording"

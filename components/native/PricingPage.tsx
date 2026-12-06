@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { track } from '../../lib/analytics';
 import type { PageProps } from './HomePage';
 import { SiteFooter, SiteHeader } from '../site/SiteChrome';
 import { renderCopy } from './PageBody';
@@ -53,6 +54,7 @@ function monthlyEquivalent(yearly: number) {
 }
 
 export default function PricingPage({ route, content, config }: PageProps) {
+  useEffect(() => { track('price_view', { where: 'pricing' }); }, []);
   const [billing, setBilling] = useState<Billing>('monthly');
   const comparison = content.sections.find((section) => section.id === 'comparison');
   const table = comparison?.table;

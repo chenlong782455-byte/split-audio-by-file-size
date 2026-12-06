@@ -326,3 +326,7 @@ main.pricing-page { max-width: none; }
   .billing-toggle { width: 100%; }
   .billing-toggle button { flex: 1; }
 }
+
+.multi-drop { display: grid; gap: .4rem; justify-items: start; min-width: 0; max-width: 100%; }
+.multi-drop select { width: 100%; min-width: 0; max-width: 100%; }
+.multi-drop a { display: inline-flex; align-items: center; min-height: 24px; font-size: .9rem; text-decoration: underline; }
