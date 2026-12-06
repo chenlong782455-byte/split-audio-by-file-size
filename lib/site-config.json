@@ -77,8 +77,8 @@
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Split Audio By File Size Privacy Policy",
-      "description": "See what stays in your browser and what information is used for accounts, billing, and support.",
-      "index": false,
+      "description": "How Split Audio By File Size handles your recordings: files are split on your device and never uploaded. No account, no cookies, no ad tracking.",
+      "index": true,
       "canonical": "/privacy/",
       "navLabel": "Privacy Policy",
       "role": "legal",
@@ -99,7 +99,7 @@
       "copyContractRef": "copy:58875741736ddb30ee9526016d2e1414aa1bab13ae3afd5c45296d1dc8be38e9",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-03"
+      "lastModified": "2026-12-06"
     },
     {
       "path": "/terms/",

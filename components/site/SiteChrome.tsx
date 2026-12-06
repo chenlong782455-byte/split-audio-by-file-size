@@ -14,12 +14,13 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
   const pathname = currentPath || route?.path || usePathname();
   useEffect(() => {
     setOpen(false);
-    const firstInTab = sessionStorage.getItem('shipsite_entered') !== '1';
-    if (firstInTab) sessionStorage.setItem('shipsite_entered', '1');
-    track('page_view', {
-      entrance: firstInTab,
-      location_hash: location.hash || 'none',
-    });
+    const referrerHost = (() => {
+      if (!document.referrer) return '';
+      try { return new URL(document.referrer).host; } catch { return ''; }
+    })();
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const entrance = (referrerHost === '' || referrerHost !== location.host) && navigation?.type !== 'reload';
+    track('page_view', { entrance });
     window.addEventListener('pagehide', flushEvents);
     return () => window.removeEventListener('pagehide', flushEvents);
   }, [pathname]);

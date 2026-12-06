@@ -20,7 +20,10 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8a98d1bf-d40-split-audio-by.shipsite-preview.dev"
-SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_8a98d1bf-d40"
+SHIPSITE_ANALYTICS_PRIVACY = "aggregate"
+SHIPSITE_ANALYTICS_CONSENT = "false"
 
 [env.preview]
 name = "shipsite-site-prj-8a98d1bf-d40-split-audio-by-preview"
@@ -46,6 +49,9 @@ database_id = "d6b3935d-e840-4d96-a916-01155ad22ffd"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8a98d1bf-d40-split-audio-by.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_8a98d1bf-d40"
+SHIPSITE_ANALYTICS_PRIVACY = "aggregate"
+SHIPSITE_ANALYTICS_CONSENT = "false"
 
 [env.production]
 name = "shipsite-site-prj-8a98d1bf-d40-split-audio-by"
@@ -71,3 +77,6 @@ database_id = "e804127b-3290-477c-8b0a-570a0c713ae8"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8a98d1bf-d40-split-audio-by.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_8a98d1bf-d40"
+SHIPSITE_ANALYTICS_PRIVACY = "aggregate"
+SHIPSITE_ANALYTICS_CONSENT = "false"
