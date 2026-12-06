@@ -156,12 +156,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/split-audio-for-transcription/",
+      "contentKey": "split-audio-for-transcription",
+      "role": "guide",
+      "title": "Split a Large Audio File for Transcription (25 MB Cap)",
+      "description": "Cut a large audio file into under-limit parts for Whisper or Google transcription — cut at pauses, numbered 001/002, byte-checked, free and on-device.",
+      "index": true,
+      "navLabel": "Split for transcription",
+      "lastModified": "2026-12-06",
+      "canonical": "/split-audio-for-transcription/"
     }
   ],
   "nav": [
     {
       "label": "Audio Splitter",
       "href": "/"
+    },
+    {
+      "label": "Split for transcription",
+      "href": "/split-audio-for-transcription/"
     },
     {
       "label": "Pricing",
@@ -691,6 +706,10 @@
           "href": "/"
         },
         {
+          "label": "Split for transcription",
+          "href": "/split-audio-for-transcription/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         }
@@ -720,7 +739,8 @@
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in"
+      "google_sign_in",
+      "live_payment_keys"
     ]
   }
 }

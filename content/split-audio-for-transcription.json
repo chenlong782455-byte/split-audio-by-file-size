@@ -1,0 +1,78 @@
+{
+  "title": "Split a Large Audio File for Transcription (25 MB Cap)",
+  "description": "Cut a large audio file into under-limit parts for Whisper or Google transcription — cut at pauses, numbered 001/002, byte-checked, free and on-device.",
+  "h1": "Split a Large Audio File for Transcription",
+  "heroText": "When a transcription service rejects your recording for being too large, the fix is to split it into parts that each fit under the cap — cut at pauses, numbered so the order survives, and checked against real bytes before you upload. This guide walks through each step, and the free splitter at the end of it does the cutting for you, entirely in your browser.",
+  "ctas": [
+    {
+      "label": "Split a recording free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "upload-limits",
+      "title": "Start from the cap that actually bites",
+      "body": "Before cutting anything, find out the file size limit of the service that will transcribe the recording. The limits differ, and they are stricter than most people expect.",
+      "items": [
+        {
+          "title": "Whisper and the OpenAI API: 25 MB",
+          "body": "One file per request, capped at 25 MB. A recording longer than a typical interview usually exceeds this."
+        },
+        {
+          "title": "Google's synchronous request: around 10 MB",
+          "body": "Google's synchronous speech request accepts roughly 10 MB per file, so it needs smaller parts than Whisper does."
+        },
+        {
+          "title": "Set the limit in the unit your receiver means",
+          "body": "25 MB and 25 MiB are different byte counts. If your receiver's documentation says MiB, set the cap in MiB; matching the wrong unit is how an apparently safe part still gets rejected."
+        }
+      ]
+    },
+    {
+      "id": "cut-at-pauses",
+      "title": "Cut at pauses, not at a byte count",
+      "body": "A size-only cut lands wherever the byte limit happens to fall — often mid-sentence or mid-word. The transcript then breaks around the seam: a word split in half comes back as garbage, and a sentence cut in two loses its thread at exactly the point you need to rejoin it. Cutting at a natural pause keeps every word whole inside one part. When two pauses are available, prefer the earlier one that still sits under the limit — the part ends cleanly and nothing is squeezed."
+    },
+    {
+      "id": "order-the-parts",
+      "title": "Number the parts 001, 002, 003",
+      "body": "Upload queues rarely preserve the order you choose files in. Names like interview-001.mp3, interview-002.mp3, interview-003.mp3 sort correctly wherever they land, so the sequence of the recording survives the upload and the transcripts come back in the order you can rejoin them."
+    },
+    {
+      "id": "check-real-bytes",
+      "title": "Check each part's byte count before uploading",
+      "body": "A rounded size label can hide an over-limit file: something displayed as \"25 MB\" may be a few kilobytes past the cap as the receiver counts it. Trust the actual byte count, not an estimate. The splitter shows each finished part's real byte size and re-cuts anything over the limit before you can download it, so what reaches the upload form is what has already passed the check."
+    },
+    {
+      "id": "stays-on-your-device",
+      "title": "The recording never leaves your device",
+      "body": "Splitting runs in the browser with local processing. The recording is never uploaded — not to this site, not anywhere — so a long or confidential interview stays on your own device throughout. Local processing also means the work completes even with limited browser memory, on the machine you already have."
+    },
+    {
+      "id": "mp3-parts",
+      "title": "Take away playable MP3 parts, in order",
+      "body": "The finished parts are MP3 files that stay playable on their own, so email attachments and upload forms accept them without a conversion step. Download the parts individually, or take all of them at once as one ordered set — numbered, sized and ready to upload."
+    },
+    {
+      "id": "rejoin-the-transcript",
+      "title": "Transcribe in order, then paste the sections together",
+      "body": "Upload the parts to your transcription service one after another, in their numbered order. When the transcripts come back, paste the sections together — the numbering you gave the parts is what keeps the sequence straight, so the rejoined text reads as one continuous document."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the splitter also transcribe the audio?",
+      "answer": "No. The tool prepares the parts; transcription happens at the service you upload them to. Splitting and transcribing stay separate steps."
+    },
+    {
+      "question": "How many recordings can I split?",
+      "answer": "Free, you can split one recording per run, as many runs as you like, with no account. For weekly interview deliveries, the paid plans on the [pricing page](/pricing/) add local batch processing and reusable presets."
+    },
+    {
+      "question": "What if I don't know my service's file size limit?",
+      "answer": "Look in the service's own upload documentation before splitting — the limit is a property of the receiver, not of the file. Once you know the number and the unit, set it as the cap and the parts will be sized to it."
+    }
+  ]
+}

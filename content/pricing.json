@@ -132,6 +132,10 @@
     {
       "question": "What happens if I reach my monthly batch limit?",
       "answer": "You can keep splitting individual recordings for free. The batch allowance resets each month, including on yearly plans."
+    },
+    {
+      "question": "How do I prepare a recording for a transcription service?",
+      "answer": "Set the split at the byte cap the service accepts, then upload the numbered MP3 parts. The [guide to splitting a large audio file for transcription](/split-audio-for-transcription/) covers reading the cap, cutting at pauses, numbering the parts and checking real bytes."
     }
   ],
   "schema": {
@@ -204,6 +208,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "You can keep splitting individual recordings for free. The batch allowance resets each month, including on yearly plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I prepare a recording for a transcription service?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Set the split at the byte cap the service accepts, then upload the numbered MP3 parts. The guide to splitting a large audio file for transcription covers reading the cap, cutting at pauses, numbering the parts and checking real bytes."
             }
           }
         ]
