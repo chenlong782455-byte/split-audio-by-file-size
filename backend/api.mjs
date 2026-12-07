@@ -1,4 +1,6 @@
-import { handleEvents } from "./events.mjs";
+import { handleEvents, recordCheckoutCompleted } from "./events.mjs";
+
+export { recordCheckoutCompleted };
 import { json } from "./http.mjs";
 
 export { json };

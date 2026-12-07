@@ -197,7 +197,37 @@ async function pruneOld(db, now) {
   await db.prepare("DELETE FROM shipsite_events WHERE occurred_at IS NOT NULL AND occurred_at < ?").bind(cutoff).run();
 }
 
+// Server-only funnel step. The browser cannot emit this name (SERVER_ONLY).
+// Call it only after a future webhook or success return has verified a paid
+// session. Payments are closed, so nothing calls this yet. Do not invent a payment.
+export async function recordCheckoutCompleted(env, { reason, tier, amountUsd, sessionId, path }) {
+  if (!env?.DB) return { stored: false, reason: "no-store" };
+  const now = new Date().toISOString();
+  const props = {
+    reason: typeof reason === "string" && reason ? reason : "paid",
+    server: true,
+  };
+  if (typeof tier === "string" && /^[a-z][a-z0-9_-]{0,40}$/.test(tier)) props.tier = tier;
+  if (typeof amountUsd === "number" && Number.isFinite(amountUsd)) props.amount_usd = amountUsd;
+  if (typeof sessionId === "string" && /^[A-Za-z0-9._:-]{1,80}$/.test(sessionId)) props.session_id = sessionId;
+  const row = {
+    id: `evs_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`,
+    name: "checkout_completed",
+    path: pathOf(path) || "/",
+    props: JSON.stringify(props),
+    created_at: now,
+    occurred_at: now,
+    sid: "",
+    environment: environmentOf(env),
+    project_id: projectOf(env),
+  };
+  await ensureContract(env.DB);
+  const result = await insertRow(env.DB, row);
+  return { stored: result === "stored", id: row.id, result };
+}
+
 // POST /api/_site/events. Returns the response, or null when the route is not ours.
+
 export async function handleEvents(request, env) {
   const url = new URL(request.url);
   if (url.pathname !== "/api/_site/events") return null;

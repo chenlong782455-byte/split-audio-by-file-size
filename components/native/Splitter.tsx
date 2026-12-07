@@ -5,6 +5,48 @@ import type { UiStrings } from '../../lib/ui-strings';
 import { formatMessage, formatNumber } from '../../lib/ui-strings';
 import { track } from '../../lib/analytics';
 
+// Free-tier facts from the site's own records (site-truth). Batch numbers are
+// what the prompt names, never a checkout.
+const FREE_LIMITS = {
+  files_per_run: { free: 1, batch: 5 },
+  batch_files_per_month: { free: 0, batch: 40 },
+  saved_presets: { free: 0, batch: 5 },
+  metered_units_per_month: { free: 0, batch: "the paid allowance" },
+} as const;
+
+type LimitId = keyof typeof FREE_LIMITS;
+
+const LIMIT_COPY: Record<LimitId, { title: string; body: string }> = {
+  files_per_run: {
+    title: "Free splits one recording at a time",
+    body: "You added more than one file. Free handles 1 file per run. Batch handles 5. Paid plans are coming soon.",
+  },
+  batch_files_per_month: {
+    title: "Free has no monthly batch",
+    body: "A monthly batch is not on the free split. Free is 0 batch files per month. Batch is 40. Paid plans are coming soon.",
+  },
+  saved_presets: {
+    title: "Free does not save presets",
+    body: "Saving this cap is not on the free split. Free keeps 0 saved presets. Batch keeps 5. Paid plans are coming soon.",
+  },
+  metered_units_per_month: {
+    title: "Free has no metered allowance",
+    body: "A metered run is not on the free split. Free is 0 metered units per month. Batch has the paid allowance. Paid plans are coming soon.",
+  },
+};
+
+function hitLimit(id: LimitId) {
+  const key = `limit-hits:${id}`;
+  let count = 1;
+  try {
+    count = Number(localStorage.getItem(key) || "0") + 1;
+    localStorage.setItem(key, String(count));
+  } catch { /* private mode still shows the prompt */ }
+  const facts = FREE_LIMITS[id];
+  track("limit_hit", { reason: id, limit: id, count, free: facts.free, batch: facts.batch });
+  return { id, count, ...LIMIT_COPY[id] };
+}
+
 type Unit = 'MB' | 'MiB';
 type Phase = 'idle' | 'reading' | 'encoding' | 'verifying' | 'packing' | 'done' | 'error';
 type Part = {
@@ -87,6 +129,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const [playing, setPlaying] = useState('');
   const [sampleBusy, setSampleBusy] = useState(false);
   const [sampleError, setSampleError] = useState('');
+  const [limitPrompt, setLimitPrompt] = useState<{ id: LimitId; title: string; body: string; count: number } | null>(null);
   const [startedAt, setStartedAt] = useState(0);
   const busy = phase === 'reading' || phase === 'encoding' || phase === 'verifying' || phase === 'packing';
   const bytes = capBytes(Number(cap) || 0, unit);
@@ -144,8 +187,18 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   }
 
   function choose(list: FileList | null) {
-    const next = list?.[0];
-    if (next) void take(next);
+    const picked = Array.from(list ?? []);
+    if (picked.length > FREE_LIMITS.files_per_run.free) {
+      setDropped(picked.slice(0, 5));
+      setLimitPrompt(hitLimit("files_per_run"));
+      if (inputRef.current) inputRef.current.value = "";
+      return;
+    }
+    const next = picked[0];
+    if (next) {
+      setLimitPrompt(null);
+      void take(next);
+    }
   }
 
   async function sample() {
@@ -366,8 +419,9 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         onDragLeave={() => setDrag(false)}
         onDrop={(event) => { event.preventDefault(); setDrag(false);
           const files = Array.from(event.dataTransfer.files);
-          if (files.length > 1) {
-            setDropped(files);
+          if (files.length > FREE_LIMITS.files_per_run.free) {
+            setDropped(files.slice(0, 5));
+            setLimitPrompt(hitLimit("files_per_run"));
             if (inputRef.current) inputRef.current.value = '';
           } else choose(event.dataTransfer.files); }}
       >
@@ -383,7 +437,6 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
               {dropped.map((item, index) => <option key={index} value={index}>{item.name}</option>)}
             </select>
             <button className="text-link" type="button" onClick={() => inputRef.current?.click()}>{ui.multiDropReselect}</button>
-            <a href="/pricing/">{ui.multiDropPlans}</a>
           </div>
         ) : (<>
         <strong>{ui.dropRecording}</strong>
@@ -468,6 +521,21 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
             <option value="192">192 kbps</option>
           </select>
           <label className="check-label"><input type="checkbox" checked={pause} onChange={(event) => { setPause(event.target.checked); reportJob('adjust'); }} /> {ui.pauseSearch}</label>
+        </div>
+      )}
+      {limitPrompt && (
+        <div
+          className="upgrade-prompt"
+          role="status"
+          data-shipsite-paywall="limit"
+          data-shipsite-moment="limit"
+          data-shipsite-offer="batch"
+          data-shipsite-reason={limitPrompt.id}
+          data-limit={limitPrompt.id}
+        >
+          <strong>{limitPrompt.title}</strong>
+          <p>{limitPrompt.body}</p>
+          <a className="upgrade-link" href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="batch" data-shipsite-reason={limitPrompt.id}>See plans</a>
         </div>
       )}
       {busy && (

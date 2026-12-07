@@ -347,3 +347,8 @@ main.pricing-page { max-width: none; }
 .multi-drop { display: grid; gap: .4rem; justify-items: start; min-width: 0; max-width: 100%; }
 .multi-drop select { width: 100%; min-width: 0; max-width: 100%; }
 .multi-drop a { display: inline-flex; align-items: center; min-height: 24px; font-size: .9rem; text-decoration: underline; }
+.upgrade-prompt { display: grid; gap: 6px; justify-items: start; width: 100%; margin-top: 8px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--pink-soft); color: var(--ink); }
+.upgrade-prompt strong { font-size: 15px; }
+.upgrade-prompt p { margin: 0; font-size: 14px; line-height: 1.45; }
+.upgrade-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 10px; background: var(--ink); color: var(--white); font-weight: 700; text-decoration: none; }
+

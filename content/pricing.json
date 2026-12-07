@@ -30,7 +30,7 @@
         },
         {
           "title": "Studio monthly",
-          "body": "Twenty recordings in one sitting, each held to the same byte cap. Save twenty size presets, including a shared team list. $5 a month. Transcription stays a separate service."
+          "body": "A shared team list of twenty size presets, plus a higher monthly batch allowance than Batch. $5 a month. Transcription stays a separate service."
         },
         {
           "title": "Studio yearly",
@@ -72,7 +72,7 @@
   "faq": [
     {
       "question": "Is splitting by file size free?",
-      "answer": "Yes. One recording at a time is free in your browser, with no account. You set the byte cap, and each MP3 part is checked against it before you download."
+      "answer": "Yes. One recording at a time is free in your browser, with no account. You set the byte cap before you download the numbered MP3 parts."
     },
     {
       "question": "Do I pay per megabyte or per part?",
@@ -144,7 +144,7 @@
             "name": "Is splitting by file size free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. One recording at a time is free in your browser, with no account. You set the byte cap, and each MP3 part is checked against it before you download."
+              "text": "Yes. One recording at a time is free in your browser, with no account. You set the byte cap before you download the numbered MP3 parts."
             }
           },
           {
