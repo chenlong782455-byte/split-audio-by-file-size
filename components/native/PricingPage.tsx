@@ -17,7 +17,7 @@ const PLANS = [
     yearly: 0,
     monthIndex: 0,
     yearIndex: 0,
-    note: 'No account or watermark. Get all verified MP3 parts, individually or together in a ZIP.',
+    note: 'One recording at a time. You set the byte cap; every MP3 part is checked against it before download.',
     action: 'split',
   },
   {
@@ -28,7 +28,7 @@ const PLANS = [
     yearly: 30,
     monthIndex: 1,
     yearIndex: 2,
-    note: 'For weekly interview deliveries. Five recordings per run, 40 batch files a month, five saved presets.',
+    note: 'Five recordings in one run, each split to the byte cap you set. Save five size presets.',
     action: 'soon',
   },
   {
@@ -39,7 +39,7 @@ const PLANS = [
     yearly: 50,
     monthIndex: 3,
     yearIndex: 4,
-    note: 'For frequent deliveries when recordings pile up. Twenty recordings per run, 160 batch files a month, twenty saved presets.',
+    note: 'Twenty recordings in one run, each split to the byte cap you set. Save twenty size presets.',
     action: 'soon',
   },
 ] as const;
@@ -74,19 +74,20 @@ export default function PricingPage({ route, content, config }: PageProps) {
 
           <section className="plans-section" id="plans" aria-labelledby="plans-title">
             <div className="plans-head">
-              <h2 id="plans-title">Choose a plan</h2>
+              <h2 id="plans-title">{plans?.title ?? 'Price the file-size split'}</h2>
               <div className="billing-toggle" role="group" aria-label="Billing period">
                 <button type="button" aria-pressed={!yearly} onClick={() => setBilling('monthly')}>Monthly</button>
                 <button type="button" aria-pressed={yearly} onClick={() => setBilling('yearly')}>Yearly</button>
               </div>
             </div>
             <p className="billing-note">
+              {plans?.body ? renderCopy(plans.body) : null}{' '}
               {yearly
-                ? 'Yearly is billed once a year. Batch is $30 a year and Studio is $50 a year, about 17% less than twelve monthly charges.'
+                ? 'Yearly is billed once a year, about 17% less than twelve monthly charges.'
                 : 'Monthly prices are what you would pay each month. Switch to yearly to see the annual charge.'}
             </p>
             <div className="plan-grid">
-              {PLANS.map((plan, index) => {
+              {PLANS.map((plan) => {
                 const amount = yearly && plan.yearly > 0 ? Number(monthlyEquivalent(plan.yearly)) : plan.monthly;
                 const billed = yearly && plan.yearly > 0 ? `Billed yearly at ${money(plan.yearly)}` : plan.monthly === 0 ? 'Free, no account' : 'Billed monthly';
                 return (
@@ -100,7 +101,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                       <span className="plan-period">{plan.monthly === 0 ? '' : '/ month'}</span>
                     </p>
                     <p className="plan-billed">{billed}</p>
-                    <p className="plan-note">{plans?.items?.[yearly ? plan.yearIndex : plan.monthIndex]?.body ?? plan.note}</p>
+                    <p className="plan-note">{plan.note}</p>
                     {plan.action === 'split' ? (
                       <a className="button primary plan-cta" href="/">{content.ctas[0]?.label ?? 'Split a recording free'}</a>
                     ) : (
@@ -110,26 +111,6 @@ export default function PricingPage({ route, content, config }: PageProps) {
                 );
               })}
             </div>
-          </section>
-
-          <section className="page-section" id="by-file-size" aria-labelledby="size-title">
-            <h2 id="size-title">Price by the file-size cap, not by minutes</h2>
-            <p className="reading">The tool splits one recording into ordered MP3 parts that each fit the byte limit you type. A 25 MB transcription cap on a two-hour interview is the same job as a 10 MB email cap on a short memo: the price does not change with the recording’s length or with how many parts come out.</p>
-            <div className="size-grid">
-              <article className="size-card">
-                <h3>Free, one recording</h3>
-                <p>Type any cap the splitter accepts, from a few kilobytes up to the largest limit on the tool. You get every verified part, one by one or in a ZIP. No account, no watermark, no charge for a bigger file.</p>
-              </article>
-              <article className="size-card">
-                <h3>Batch, five at one cap</h3>
-                <p>Reuse the same byte limit across five recordings in a run, with 40 batch files a month and five saved presets. The $3 monthly or $30 yearly charge is for that capacity, not a rate per megabyte.</p>
-              </article>
-              <article className="size-card">
-                <h3>Studio, twenty at one cap</h3>
-                <p>The same per-file size check, for weeks when interviews pile up: 20 recordings a run, 160 batch files a month, 20 saved presets. $5 a month, or $50 a year.</p>
-              </article>
-            </div>
-            <p className="reading">A worked case: a 90-minute WAV against a 25 MB cap might become four MP3s. On Free you split that one recording and download the parts. Batch and Studio do not make those parts smaller or cleaner. They let you keep the 25 MB cap as a preset and run the next interviews without retyping it.</p>
           </section>
 
           {table ? (
@@ -150,7 +131,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                         {row.cells.map((cell, index) => (
                           index === 0
                             ? <th key={cell} scope="row">{cell}</th>
-                            : <td key={`${row.cells[0]}-${index}`}>{cell}</td>
+                            : <td key={`${row.cells[0]}-${index}`} data-plan={table.columns[index]}>{cell}</td>
                         ))}
                       </tr>
                     ))}
@@ -162,7 +143,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
 
           {content.faq?.length ? (
             <section className="page-section" id="faq" aria-labelledby="faq-title">
-              <h2 id="faq-title">Billing questions</h2>
+              <h2 id="faq-title">{content.sections.find((section) => section.id === 'faq')?.title || 'Pricing questions'}</h2>
               <div className="faq-list">
                 {content.faq.map((item) => (
                   <details key={item.question}>
