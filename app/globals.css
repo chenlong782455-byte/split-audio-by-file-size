@@ -280,7 +280,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .sample-action { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border: 2px solid var(--accent); border-radius: 10px; background: var(--white); color: var(--accent); font-weight: 700; text-decoration: none; }
 .sample-action:disabled { opacity: .65; }
 .table-scroll { display: block; width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
-.limits-table { width: 100%; min-width: 560px; border-collapse: separate; border-spacing: 0; background: var(--white); border: 1px solid #c98aa3; border-radius: 12px; overflow: hidden; }
+.limits-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--white); border: 1px solid #c98aa3; border-radius: 12px; overflow: hidden; }
 .pricing-page .page-section > p { margin-left: 0; margin-right: 0; text-align: left; }
 .limits-table caption { caption-side: top; text-align: left; font-weight: 700; padding: 0 0 10px; }
 .limits-table th, .limits-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid #e7c4d2; vertical-align: top; }
@@ -293,8 +293,11 @@ main.pricing-page { max-width: none; }
 .pricing-page .page-intro { max-width: 760px; }
 .pricing-page h1 { font-size: clamp(36px, 4.4vw, 56px); margin-bottom: 10px; }
 .pricing-page .lede { max-width: 62ch; margin: 0 0 8px; font-size: 18px; }
-.pricing-page .plans-section { padding-block: var(--section-inset); }
-.pricing-page .page-section p { max-width: 66ch; }
+.pricing-page .plans-section,
+.pricing-page .page-section { margin-top: 0; padding-block: 48px; }
+.pricing-page .plans-section { padding-bottom: 12px; }
+.pricing-page .page-section p,
+.pricing-page .billing-note { max-width: 66ch; }
 @media (min-width: 1200px) { .pricing-page .pricing-article { max-width: 1380px; } }
 .pricing-header .header-action { display: none; }
 .plans-section { padding-bottom: 12px; }
@@ -325,4 +328,27 @@ main.pricing-page { max-width: none; }
   .plan-grid, .size-grid { grid-template-columns: 1fr; }
   .billing-toggle { width: 100%; }
   .billing-toggle button { flex: 1; }
+  .pricing-page .limits-table { min-width: 0; }
+  .pricing-page .table-scroll { overflow-x: visible; }
+  .pricing-page .limits-table caption { display: block; width: auto; max-width: 100%; white-space: normal; overflow-wrap: normal; word-break: normal; }
+  .pricing-page .limits-table thead { display: none; }
+  .pricing-page .limits-table,
+  .pricing-page .limits-table tbody,
+  .pricing-page .limits-table tr,
+  .pricing-page .limits-table th,
+  .pricing-page .limits-table td { display: block; width: 100%; }
+  .pricing-page .limits-table tr { border-bottom: 1px solid #e7c4d2; padding: 10px 0 4px; }
+  .pricing-page .limits-table tbody tr:last-child { border-bottom: 0; }
+  .pricing-page .limits-table th[scope="row"] { border-bottom: 0; padding-bottom: 2px; }
+  .pricing-page .limits-table td { border-bottom: 0; padding-top: 2px; padding-bottom: 6px; }
+  .pricing-page .limits-table td::before { content: attr(data-plan); display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
 }
+
+.multi-drop { display: grid; gap: .4rem; justify-items: start; min-width: 0; max-width: 100%; }
+.multi-drop select { width: 100%; min-width: 0; max-width: 100%; }
+.multi-drop a { display: inline-flex; align-items: center; min-height: 24px; font-size: .9rem; text-decoration: underline; }
+.upgrade-prompt { display: grid; gap: 6px; justify-items: start; width: 100%; margin-top: 8px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--pink-soft); color: var(--ink); }
+.upgrade-prompt strong { font-size: 15px; }
+.upgrade-prompt p { margin: 0; font-size: 14px; line-height: 1.45; }
+.upgrade-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 10px; background: var(--ink); color: var(--white); font-weight: 700; text-decoration: none; }
+

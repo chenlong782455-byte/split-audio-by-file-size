@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import type { SiteConfig } from '../../lib/site-config';
 import { en } from '../../lib/ui-strings';
-import { flushEvents, track } from '../../lib/analytics';
+import { flushEvents, installShipsiteFunnel, track } from '../../lib/analytics';
 
 function BrandMark() {
   return <svg className="brand-mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M8 12h48L43 25H21zm0 16h35v11H8zm13 14h35L43 55H8z" /></svg>;
@@ -21,6 +21,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
     const entrance = (referrerHost === '' || referrerHost !== location.host) && navigation?.type !== 'reload';
     track('page_view', { entrance });
+    installShipsiteFunnel(track);
     window.addEventListener('pagehide', flushEvents);
     return () => window.removeEventListener('pagehide', flushEvents);
   }, [pathname]);
