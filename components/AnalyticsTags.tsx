@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
-import siteConfig from "../lib/site-config.json";
+import config from "../lib/site-config.json";
 import type { AnalyticsTags as Tags } from "../lib/analytics";
 
+const siteConfig = config as { analyticsTags?: Tags };
 let installed = false;
 
 export default function AnalyticsTags() {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || installed) return;
-    const tags: Tags | undefined = (siteConfig as { analyticsTags?: Tags }).analyticsTags;
+    const tags = siteConfig.analyticsTags;
     if (!tags) return;
     installed = true;
 

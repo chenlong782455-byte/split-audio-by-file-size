@@ -744,6 +744,12 @@
     ]
   },
   "analyticsTags": {
-    "clarity": "zpujq6vj0a"
+    "ga4": "G-8RHQMCDH24",
+    "clarity": "zpujq6vj0a",
+    "gtm": "GTM-NLSKMTWW",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "audiosizesplit.app"
+    }
   }
 }
