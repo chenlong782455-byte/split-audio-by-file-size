@@ -1,19 +1,19 @@
 {
   "title": "Privacy Policy — Split Audio By File Size",
   "description": "How Split Audio By File Size handles your recordings: files are split on your device and never uploaded. No account, no cookies, no ad tracking.",
-  "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Split Audio By File Size. Practices change only after this page is updated.",
+  "h1": "Privacy Policy: What Happens to Your Recording?",
+  "heroText": "When you split a recording with the free audio splitter, your browser does the work on your device. You don’t need an account, and the splitter doesn’t upload the recording or its filename. The site records an anonymous job summary, such as the audio format, duration and whether the split succeeded.",
   "ctas": [],
   "sections": [
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    },
     {
       "id": "data-categories",
       "title": "Data Categories",
       "body": "This site does not actively collect personal data; browsing requires no account and no identifying information."
-    },
-    {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
     },
     {
       "id": "cookies",
@@ -21,14 +21,14 @@
       "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
       "id": "non-affiliation",
       "title": "Non-Affiliation",
       "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
