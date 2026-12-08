@@ -2,18 +2,21 @@ import rawSiteConfig from './site-config.json';
 
 declare global {
   interface Window {
-    gtag?: (command: 'event', name: string, props: EventProps) => void;
-    dataLayer?: EventProps[];
+    gtag?: (...args: ['js', Date] | ['config', string] | ['event', string, EventProps]) => void;
+    dataLayer?: (EventProps | IArguments)[];
     plausible?: (name: string, options: { props: EventProps }) => void;
-    clarity?: (command: 'event' | 'set', name: string, value?: string) => void;
+    clarity?: { (command: 'event' | 'set', name: string, value?: string): void; q?: IArguments[] };
     __shipsiteEvents?: Array<{ name: string; path: string; at: string }>;
   }
 }
 
 export type EventProps = Record<string, string | number | boolean>;
-type AnalyticsTags = {
-  googleAnalyticsId?: string;
-  googleTagManagerId?: string;
+export type AnalyticsTags = {
+  clarity?: string;
+  cloudflare?: string;
+  plausible?: { src: string; domain: string };
+  ga4?: string;
+  gtm?: string;
 };
 
 // The platform owns the tag IDs. The site's own event stream is always sent.
@@ -47,10 +50,10 @@ export function track(name: string, props: EventProps = {}) {
   window.__shipsiteEvents.push({ name, path, at });
   // Production only: the page's own analytics tags. The site's event stream is always sent.
   if (process.env.NEXT_PUBLIC_BUILD_ENV === 'production') {
-    if (analyticsTags.googleAnalyticsId && typeof window.gtag === 'function') {
+    if (analyticsTags.ga4 && typeof window.gtag === 'function') {
       window.gtag('event', name, props);
     }
-    if (analyticsTags.googleTagManagerId) {
+    if (analyticsTags.gtm) {
       window.dataLayer = window.dataLayer ?? [];
       window.dataLayer.push({ name, path, at });
     }

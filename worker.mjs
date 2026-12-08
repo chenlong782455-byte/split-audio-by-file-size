@@ -116,6 +116,15 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const url = new URL(request.url);
+    if (env.SHIPSITE_ENVIRONMENT === "production" && url.hostname.endsWith(".workers.dev") && env.NEXT_PUBLIC_SITE_URL) {
+      const canonical = new URL(env.NEXT_PUBLIC_SITE_URL);
+      if (canonical.host !== url.host) {
+        url.host = canonical.host;
+        url.protocol = canonical.protocol;
+        return Response.redirect(url.href, 301);
+      }
+    }
     const api = await handleApi(request, env);
     if (api) return api;
     const response = await env.ASSETS.fetch(request);

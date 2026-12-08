@@ -75,7 +75,7 @@ database_name = "shipsite-split-audio-production"
 database_id = "e804127b-3290-477c-8b0a-570a0c713ae8"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-8a98d1bf-d40-split-audio-by.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://audiosizesplit.app"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_8a98d1bf-d40"
 SHIPSITE_ANALYTICS_PRIVACY = "aggregate"

@@ -742,5 +742,8 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "clarity": "zpujq6vj0a"
   }
 }
