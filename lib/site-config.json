@@ -2,7 +2,7 @@
   "title": "Split Audio By File Size",
   "description": "Split a whole recording into ordered MP3 files and check each file against your byte limit. Process one recording free in your browser.",
   "brandName": "Split Audio By File Size",
-  "domain": "split-audio-by-file-size.shipsite-preview.dev",
+  "domain": "audiosizesplit.app",
   "language": "en",
   "locales": [],
   "routes": [
