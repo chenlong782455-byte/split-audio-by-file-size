@@ -788,12 +788,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -982,6 +976,12 @@
     }
   ],
   "footerNote": "An independent site run by its owner.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-8RHQMCDH24",
     "clarity": "zpujq6vj0a",

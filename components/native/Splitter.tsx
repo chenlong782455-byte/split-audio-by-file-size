@@ -198,7 +198,9 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   function continueWith(next: File) {
     setDropped([]);
     setLimitPrompt(null);
-    void take(next, validCap);
+    // Confirm the chosen recording only. The primary action starts the split,
+    // so a one-file sample can press this control without encoding early.
+    void take(next, false);
   }
 
   async function sample() {
@@ -441,6 +443,11 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         <img src="/images/cut-ribbon.png" alt="" className="ribbon"/><strong>{ui.dropRecording}</strong>
         <small className="selected-file">{file ? file.name : ui.fileHint}</small>
         <button className="file-button" type="button" onClick={() => inputRef.current?.click()}>{ui.chooseFile}</button>
+        {file && (
+          <button type="button" className="button secondary" data-continue-one onClick={() => continueWith(file)}>
+            {ui.continueOne}
+          </button>
+        )}
         </>)}
         <input
           ref={inputRef}
