@@ -11,8 +11,8 @@ export function SiteHeader({ config, route, currentPath }: Props) {
   const path = usePathname() || currentPath || route.path;
   const guides = (config.footerGroups ?? []).find((g) => g.title === "Guides")?.links ?? [];
   return (
+    <a className="skip" href="#main">Skip to content</a>
     <header className="site-header">
-      <a className="skip" href="#main">Skip to content</a>
       <div className="bar">
         <a href="/" className="brand">
           <img src={config.brandLogo || "/brand/logo.svg"} alt="" width={28} height={28} />
