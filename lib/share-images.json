@@ -1,1 +1,8 @@
-{}
+{
+  "/images/cut-ribbon.png": {
+    "src": "/images/derived/share/cut-ribbon.deb9c661.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "deb9c661e8a92d813dde68b16d7e2216de6821efe90ac679981dcafc1a9965bf"
+  }
+}

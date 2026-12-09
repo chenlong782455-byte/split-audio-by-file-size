@@ -76,8 +76,8 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy Policy | Split Audio By File Size",
-      "description": "See where your recording is processed and what to share when asking for help.",
+      "title": "Privacy Policy — Split Audio By File Size",
+      "description": "Privacy Policy for Split Audio By File Size: data practices, commitments, and how to reach the operator.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -104,8 +104,8 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Service | Split Audio By File Size",
-      "description": "Read the terms for splitting and sharing recordings.",
+      "title": "Terms of Service — Split Audio By File Size",
+      "description": "Terms of Service for Split Audio By File Size: data practices, commitments, and how to reach the operator.",
       "index": false,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -132,8 +132,8 @@
     {
       "path": "/cookies/",
       "contentKey": "cookies",
-      "title": "Cookie Policy | Split Audio By File Size",
-      "description": "Find out how to manage cookies and stored site data for the audio splitter.",
+      "title": "Cookie Policy — Split Audio By File Size",
+      "description": "Cookie Policy for Split Audio By File Size: data practices, commitments, and how to reach the operator.",
       "index": false,
       "canonical": "/cookies/",
       "navLabel": "Cookies",
@@ -160,8 +160,8 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Refund Policy | Split Audio By File Size",
-      "description": "See the current sales status and how to report a charge you do not recognise.",
+      "title": "Refund Policy — Split Audio By File Size",
+      "description": "Refund Policy for Split Audio By File Size: data practices, commitments, and how to reach the operator.",
       "index": false,
       "canonical": "/refund/",
       "navLabel": "Refunds",

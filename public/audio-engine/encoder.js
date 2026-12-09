@@ -70,7 +70,7 @@ function split(left, right, rate, cap, kbps, pause) {
     let cut = Math.min(total, cursor + span);
     let mp3 = null;
     let moved = false;
-    for (let attempt = 0; attempt < 16; attempt++) {
+    for (;;) {
       if (pause && cut < total) {
         const earliest = cursor + Math.max(1, Math.floor((cut - cursor) * 0.7));
         const quiet = quietCut(left, right, rate, cut, earliest);

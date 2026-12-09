@@ -117,6 +117,10 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
+    if ((request.method === "GET" || request.method === "HEAD") && !url.pathname.startsWith("/api/") && !url.pathname.includes(".") && url.pathname !== "/" && !url.pathname.endsWith("/")) {
+      url.pathname = `${url.pathname}/`;
+      return new Response(null, { status: 308, headers: { Location: url.href } });
+    }
     if (env.SHIPSITE_ENVIRONMENT === "production" && url.hostname.endsWith(".workers.dev") && env.NEXT_PUBLIC_SITE_URL) {
       const canonical = new URL(env.NEXT_PUBLIC_SITE_URL);
       if (canonical.host !== url.host) {
@@ -144,7 +148,10 @@ export default {
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
-    else headers.delete("X-Frame-Options");
+    else {
+      headers.delete("X-Frame-Options");
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);

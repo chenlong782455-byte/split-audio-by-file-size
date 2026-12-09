@@ -1,1 +1,80 @@
-{}
+{
+  "/images/cap-margin.png": {
+    "width": 1200,
+    "height": 600,
+    "variants": [
+      {
+        "src": "/images/derived/cap-margin.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/cap-margin.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/cap-margin.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/cap-margin.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/cut-ribbon.png": {
+    "width": 1200,
+    "height": 640,
+    "variants": [
+      {
+        "src": "/images/derived/cut-ribbon.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/cut-ribbon.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/cut-ribbon.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/cut-ribbon.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/ordered-fold.png": {
+    "width": 1200,
+    "height": 540,
+    "variants": [
+      {
+        "src": "/images/derived/ordered-fold.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/ordered-fold.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/ordered-fold.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/ordered-fold.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  }
+}
