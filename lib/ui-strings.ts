@@ -1,5 +1,6 @@
 // Visitor-facing words written by the site's own components.
 export const en = {
+  capRange: "Enter a whole number from 2,880 to 4,294,967,295 bytes.",
   brandTagline: "Whole recording. Sendable parts.",
   menu: "Menu",
   closeMenu: "Close menu",
@@ -169,7 +170,7 @@ export const en = {
   checkingPart: "Checking part {n}",
   partsVerified: "{n} parts verified",
   working: "Working",
-  limitLabel: "Part size limit",
+  limitLabel: "Maximum bytes per part",
   questions: "Questions",
   backToSplit: "Split a recording",
   verifiedLabel: "Verified",

@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T07:08:17.080Z",
+  "assets": {
+    "/images/cap-margin.png": {
+      "path": "/images/cap-margin.png",
+      "width": 1200,
+      "height": 600,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#7c5666",
+        "#88143f",
+        "#fceff3",
+        "#d486a1",
+        "#e6dfe1"
+      ],
+      "contentDescription": "Flat geometric illustration of an open envelope: light pink upper area, a dark magenta rectangle inset, and mauve lower flaps meeting in a V.",
+      "subjectTags": [
+        "envelope",
+        "insert",
+        "geometric",
+        "illustration",
+        "pink",
+        "magenta"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T06:20:02.229Z",
+      "sourceEtag": "6db82cf25ca8cc4dc9924293de158fd1"
+    },
+    "/images/cut-ribbon.png": {
+      "path": "/images/cut-ribbon.png",
+      "width": 1200,
+      "height": 640,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#ffffff",
+        "#e8d3db",
+        "#88143f",
+        "#9e4063",
+        "#ecdae0"
+      ],
+      "contentDescription": "A wide maroon rectangle on white with a narrow white diagonal gap near the left-center, separating two ribbon-like ends.",
+      "subjectTags": [
+        "ribbon",
+        "cut",
+        "diagonal gap",
+        "maroon",
+        "graphic"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T06:17:52.408Z",
+      "sourceEtag": "bbb9e11d6b782f7015978ef727086978"
+    },
+    "/images/ordered-fold.png": {
+      "path": "/images/ordered-fold.png",
+      "width": 1200,
+      "height": 540,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#fdfbfc",
+        "#88143f",
+        "#e0c1cc",
+        "#efabc2",
+        "#891742"
+      ],
+      "contentDescription": "A zigzag-folded strip shown as three connected parallelogram panels, with dark maroon outer panels and a lighter pink center panel, on a plain white background.",
+      "subjectTags": [
+        "folded",
+        "zigzag",
+        "panels",
+        "geometric",
+        "pink",
+        "decorative"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "decorative-texture",
+        "section-media",
+        "entity-icon"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T07:08:17.080Z",
+      "sourceEtag": "5cc5a51a1b73dc0cec4b9bdbb42db252"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-09T07:08:17.080Z"
+  }
+}

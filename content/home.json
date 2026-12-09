@@ -1,181 +1,153 @@
 {
-  "title": "Split Audio By File Size — Free MP3 Splitter",
-  "description": "Split audio by file size for free. Keep the whole recording in playable MP3 parts and check each download against your upload limit.",
+  "title": "Split Audio By File Size — Free Online Tool",
+  "description": "Split Audio By File Size for free. Prepare a whole recording as playable MP3 parts under your chosen cap, with exact byte counts and ordered downloads.",
   "h1": "Split Audio By File Size",
-  "heroText": "Split MP3, WAV, M4A or AAC into MP3 attachments under your exact byte cap.",
+  "heroText": "Turn a recording that’s too big to send into playable MP3 parts that fit your chosen file size limit. Split and download one recording per run for free, with no account needed.",
   "ctas": [
     {
-      "label": "Split a recording now",
-      "href": "#tool"
+      "label": "Split recording",
+      "href": "/#tool",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "tool",
-      "title": "Your recording",
-      "body": "Start with the original file and the maximum size your recipient allows for each attachment.",
+      "title": "Prepare your recording",
+      "body": "Your recording stays in your browser while it is processed. Keep the original if you need a master copy.",
       "items": [
         {
-          "title": "Empty",
-          "body": "No recording selected."
+          "title": "Ready to split",
+          "body": "Use the file size limit from the place that will receive your recording."
         },
         {
-          "title": "Working",
-          "body": "Splitting your recording and checking the finished files. Keep this page open."
+          "title": "Splitting recording",
+          "body": "Keep this page open while your parts are prepared."
         },
         {
           "title": "Could not finish",
-          "body": "No finished set is available. Try again with the original recording."
+          "body": "No complete set was created. If your browser ran out of memory, try again after closing other tabs or use a device with more available memory."
         },
         {
-          "title": "Ready",
-          "body": "Your numbered parts are ready. Download them individually, or download all as a ZIP."
+          "title": "Your parts are ready",
+          "body": "Download numbered parts individually, or download all as a ZIP to keep the set together."
         }
       ]
     },
     {
       "id": "verified-example",
-      "title": "Check the byte counts",
-      "body": "The result lists actual bytes for each finished file. Here's how to read those numbers in a worked example, not a prediction of how your recording will split.",
+      "title": "Check the finished parts",
+      "body": "Use the byte counts beside the finished files to check them against your cap. The numbers below illustrate the check; they are not from a processed recording.",
       "steps": [
         {
-          "title": "Start with the cap",
-          "body": "Say the receiving system accepts files up to 10,000,000 bytes. This is the threshold for the example, not a limit imposed by the splitter."
+          "title": "Start with the ceiling",
+          "body": "Suppose the recipient accepts files of up to 5,000,000 bytes. That is the threshold for each output, not the amount of audio or the combined size of the set."
         },
         {
-          "title": "Compare each result",
-          "body": "A part showing 9,840,000 bytes is 160,000 bytes below that threshold. A second part showing 6,300,000 bytes is also below it. The combined size does not decide whether either part fits."
+          "title": "Read the exact counts",
+          "body": "If part 01 is 4,980,000 bytes and part 02 is 2,160,000 bytes, each passes on its own. A file of 5,000,001 bytes fails even if your file manager rounds it to the same display size."
         },
         {
-          "title": "Spot an overage",
-          "body": "A file showing 10,000,001 bytes would fail the same check. A rounded file size label can hide that difference, so compare the integer counts rather than the labels in a file manager."
+          "title": "Confirm the sequence",
+          "body": "Open adjacent parts in order and listen across the join. For a spoken interview, use a phrase near the boundary as a landmark so you can tell where to resume."
+        },
+        {
+          "title": "Save the set together",
+          "body": "Extract the archive before handing off individual audio files. Store the parts in a folder named for the source recording so part 01 from another session does not get mixed in."
         }
       ]
     },
     {
       "id": "size-and-limits",
-      "title": "Read the receiver's limit",
-      "body": "To split audio by file size, choose a recording, set a maximum size per part and check the measured bytes after splitting. If you [split MP3 for email attachments](/split-mp3-for-email/), leave room for the message and its encoding. The size rule comes from the place you're sending the files. Check whether its limit applies to each file, the whole submission, or both.",
+      "title": "Set the right limit",
+      "body": "Start with the destination’s upload limit and check what it applies to. A limit per file is different from a limit per message or submission.",
       "items": [
         {
-          "title": "MB and MiB differ",
-          "body": "The [NIST guide to binary prefixes](https://physics.nist.gov/cuu/Units/binary.html) gives 1 MB as 1,000,000 bytes and 1 MiB as 1,048,576 bytes. For the same number, the decimal interpretation gives the smaller cap."
+          "title": "Read the unit",
+          "body": "One MB means 1,000,000 bytes; one MiB means 1,048,576 bytes. The [NIST guide to binary prefixes](https://physics.nist.gov/cuu/Units/binary.html) shows the distinction. Use the destination’s exact byte figure when it provides one."
         },
         {
-          "title": "Check the accepted format",
-          "body": "The [OpenAI speech-to-text guide](https://platform.openai.com/docs/guides/speech-to-text), for example, lists accepted formats separately from its file limit. Use the documentation for the service and upload method you actually use."
+          "title": "Leave room when needed",
+          "body": "If the service says files must be smaller than a limit rather than at or below it, pick a cap below that figure. This also helps when the destination gives only a rounded size."
         },
         {
-          "title": "Check duration separately",
-          "body": "A small compressed file can still contain a long conversation. If the receiver also has a time limit per recording, check the playback duration of each part before sending it."
+          "title": "Watch message limits",
+          "body": "An email provider can reject a message even when each individual attachment looks small enough. Follow the [MP3 email guide](/split-mp3-for-email/) if you need to account for the entire message."
         },
         {
-          "title": "Leave room if needed",
-          "body": "If the recipient says files must be strictly below its stated maximum, use a lower target. Do the same when a system reports a rounded limit and you can't confirm the exact cutoff."
-        }
-      ]
-    },
-    {
-      "id": "source-recording",
-      "title": "Keep the original",
-      "body": "Splitting creates new files for delivery. Use the source recording as your reference if anyone needs to check a word, a timestamp, or the beginning of an answer.",
-      "items": [
-        {
-          "title": "Work from the best source",
-          "body": "If you have both the recorder's original and a copy forwarded through a messaging app, start from the original. The forwarded copy may already have been compressed or shortened."
-        },
-        {
-          "title": "Avoid repeated conversions",
-          "body": "The exports are compressed, not lossless copies. If the recipient changes its cap, start the new run from the original rather than encoding the downloaded pieces again."
-        },
-        {
-          "title": "Keep the archive distinct",
-          "body": "Put the deliveries in a separate folder from your master recording. This makes it easier to identify which set can be replaced without losing the source."
+          "title": "Account for browser memory",
+          "body": "A small output cap does not make a large source easier to open. The browser still has to read and process the recording, so an export can fail on one device and work on another."
         }
       ]
     },
     {
       "id": "handoff",
-      "title": "Send in recording order",
-      "body": "Give the recipient enough context to connect the pieces, particularly if the upload creates a separate transcript for each one.",
-      "steps": [
-        {
-          "title": "Group by interview",
-          "body": "Keep one folder per interview or session. When several recordings come from the same day, use a session name as well as the date so that parts from different conversations don't get mixed."
-        },
-        {
-          "title": "Keep the sequence visible",
-          "body": "Retain the part numbers if you rename the files. In an upload form that sorts by completion time rather than filename, check the order before the final submission."
-        },
-        {
-          "title": "Check a boundary",
-          "body": "Listen to the end of one piece and the start of the next. A sentence can cross the cut; let the transcriber know to read the two passages together before deciding how to punctuate it."
-        },
-        {
-          "title": "Map timestamps back",
-          "body": "If each transcript starts at zero, label its timestamps with the part number. To find the point in the original, add the lengths of the preceding parts to the timestamp within that piece."
-        }
-      ]
-    },
-    {
-      "id": "device",
-      "title": "When a run stalls",
-      "body": "The recording is processed on your device. Large files can run up against browser memory even when each intended output is small. See [how recording data is handled](/privacy/).",
+      "title": "Label the handoff",
+      "body": "Downstream tools may show the files in the order you add them, rather than in the order they are named.",
       "items": [
         {
-          "title": "Give the browser room",
-          "body": "Close memory-heavy tabs and retry on a computer if your phone stops the run. A lower output cap doesn't necessarily fix a problem that happens while the device is reading the source."
+          "title": "Keep the part numbers",
+          "body": "If a recipient needs a particular naming style, add a short project label ahead of the number and keep the same numbering width. This makes it easier to spot a missing piece in a list."
         },
         {
-          "title": "Check the source file",
-          "body": "Test playback in your usual player if the browser can't read the recording. If the source stops halfway through there too, try retrieving a fresh copy before splitting it again."
+          "title": "Mark the source session",
+          "body": "Include the recording date or interview identifier in a handoff note. A recipient handling several interviews can then match each set to the right session without opening the files."
         },
         {
-          "title": "Check the downloads",
-          "body": "If the run completes but you can't find the files, check your browser's download history and available disk space. The browser can finish processing even when a download fails to save."
+          "title": "Plan for separate transcripts",
+          "body": "The download is audio, not text. The [transcription preparation guide](/split-audio-for-transcription/) explains how to handle the pieces when the destination gives you a separate transcript for each upload."
         },
         {
-          "title": "Describe the failure",
-          "body": "Use the [contact form](/contact/) to report where the run stopped, what device and browser you used, and the file type and approximate size. Leave the recording out of the message."
+          "title": "Send only what is needed",
+          "body": "If you replace a bad transfer, tell the recipient which part number to replace. That keeps an incomplete copy from being mistaken for a second segment or a revised recording."
         }
       ]
     },
     {
-      "id": "repeat-work",
-      "title": "Repeat a delivery setup",
-      "body": "If you're preparing a stack of interviews or keep returning to the same recipient's cap, [see batch plans](/pricing/) for batch processing and named presets."
-    },
-    {
-      "id": "ownership",
-      "title": "Who runs this site",
-      "body": "Split Audio By File Size is an independent site run by its owner."
+      "id": "file-decisions",
+      "title": "Before you split",
+      "body": "Choose an approach based on what the recipient expects to receive.",
+      "items": [
+        {
+          "title": "One file required",
+          "body": "If the destination accepts exactly one attachment and the current recording is too large, several pieces are not a substitute. Check whether it accepts a smaller re-encoded single file or another delivery method."
+        },
+        {
+          "title": "Same lengths required",
+          "body": "A byte cap is not a time target. If the brief calls for equal listening intervals, use a time-based split instead and check the size of each result separately."
+        },
+        {
+          "title": "Only an excerpt requested",
+          "body": "If the recipient needs one answer or a short clip, first trim the source to that material. This tool is for delivering the recording you give it in full, not choosing which speech to keep."
+        },
+        {
+          "title": "Original format required",
+          "body": "Check the requested format before spending time on a split. An application that needs the source format for editing or archiving may not accept an MP3 export as a replacement."
+        }
+      ]
     },
     {
       "id": "closing",
       "title": "Ready to split?",
-      "body": "[Split recording](/#tool)"
+      "body": "Use the limit from your destination."
     }
   ],
   "faq": [
     {
-      "question": "Does splitting by duration guarantee a small enough file?",
-      "answer": "No. Duration is a measure of time, and file size also depends on how the audio is encoded. If a colleague gives you a time interval rather than a size, ask which one their upload actually enforces."
+      "question": "Why is my file manager’s size different from the byte count?",
+      "answer": "File managers may round sizes or show how much disk space a file occupies. For upload decisions, compare the file’s actual byte count. The [browser file size reference](https://developer.mozilla.org/en-US/docs/Web/API/Blob/size) describes the measurement browsers use."
     },
     {
-      "question": "Does this make a transcript?",
-      "answer": "No. The downloads are audio for you to send to a transcription service or person. The tool doesn't identify speakers or generate text."
+      "question": "Can I upload the ZIP to a transcription service?",
+      "answer": "Only if the service explicitly accepts archives and extracts their audio. Many upload forms ask for an audio file, so check the accepted extensions before sending an archive."
     },
     {
-      "question": "Can I send the ZIP as my audio upload?",
-      "answer": "Only if the destination explicitly accepts an archive. Most workflows that ask for an audio file expect you to unpack the ZIP first and send the files inside it."
+      "question": "Will splitting make the speech clearer?",
+      "answer": "No. A smaller file does not repair clipping, remove background noise, or recover words that were not captured in the source."
     },
     {
-      "question": "What if only one part is returned?",
-      "answer": "One part can be the correct result. There is no reason to break the recording into more pieces if the finished audio fits the chosen cap."
-    },
-    {
-      "question": "Will the downloads have a watermark?",
-      "answer": "No. The downloaded audio has no watermark."
+      "question": "Can I split an interview I received from someone else?",
+      "answer": "Use a copy that you are allowed to process and share. If an interview contains sensitive material, review the [privacy policy](/privacy/) before preparing a handoff."
     }
   ],
   "schema": {
@@ -184,11 +156,12 @@
       {
         "@type": "SoftwareApplication",
         "name": "Split Audio By File Size",
-        "url": "https://site.example/",
+        "url": "https://audiosizesplit.app/",
         "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
         "offers": {
           "@type": "Offer",
-          "price": 0,
+          "price": "0",
           "priceCurrency": "USD"
         }
       },
@@ -197,42 +170,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does splitting by duration guarantee a small enough file?",
+            "name": "Why is my file manager’s size different from the byte count?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Duration is a measure of time, and file size also depends on how the audio is encoded. If a colleague gives you a time interval rather than a size, ask which one their upload actually enforces."
+              "text": "File managers may round sizes or show how much disk space a file occupies. For upload decisions, compare the file’s actual byte count. The browser file size reference describes the measurement browsers use."
             }
           },
           {
             "@type": "Question",
-            "name": "Does this make a transcript?",
+            "name": "Can I upload the ZIP to a transcription service?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The downloads are audio for you to send to a transcription service or person. The tool doesn't identify speakers or generate text."
+              "text": "Only if the service explicitly accepts archives and extracts their audio. Many upload forms ask for an audio file, so check the accepted extensions before sending an archive."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I send the ZIP as my audio upload?",
+            "name": "Will splitting make the speech clearer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only if the destination explicitly accepts an archive. Most workflows that ask for an audio file expect you to unpack the ZIP first and send the files inside it."
+              "text": "No. A smaller file does not repair clipping, remove background noise, or recover words that were not captured in the source."
             }
           },
           {
             "@type": "Question",
-            "name": "What if only one part is returned?",
+            "name": "Can I split an interview I received from someone else?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "One part can be the correct result. There is no reason to break the recording into more pieces if the finished audio fits the chosen cap."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will the downloads have a watermark?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The downloaded audio has no watermark."
+              "text": "Use a copy that you are allowed to process and share. If an interview contains sensitive material, review the privacy policy before preparing a handoff."
             }
           }
         ]

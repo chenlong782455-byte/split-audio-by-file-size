@@ -1,7 +1,7 @@
 {
   "name": "Split Audio By File Size",
   "short_name": "Split Audio By File Size",
-  "description": "Split a whole recording into ordered MP3 files and check each file against your byte limit. Process one recording free in your browser.",
+  "description": "Split a complete recording into numbered MP3 parts checked against your upload limit, with no sign-in for single-file downloads.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#efabc2",

@@ -115,7 +115,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const [buffer, setBuffer] = useState<AudioBuffer | null>(null);
   const [dropped, setDropped] = useState<File[]>([]);
   const [drag, setDrag] = useState(false);
-  const [cap, setCap] = useState('25');
+  const [cap, setCap] = useState('25000000');
   const [unit, setUnit] = useState<Unit>('MB');
   const [kbps, setKbps] = useState(128);
   const [pause, setPause] = useState(true);
@@ -132,13 +132,9 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const [limitPrompt, setLimitPrompt] = useState<{ id: LimitId; title: string; body: string; count: number } | null>(null);
   const [startedAt, setStartedAt] = useState(0);
   const busy = phase === 'reading' || phase === 'encoding' || phase === 'verifying' || phase === 'packing';
-  const bytes = capBytes(Number(cap) || 0, unit);
-  const validCap = Number(cap) > 0 && bytes >= 1000 && bytes <= 50 * MB;
-  const capError = bytes > 50 * MB
-    ? "The maximum is 50 MB (50,000,000 bytes). Lower the limit to continue."
-    : bytes < 1000
-      ? "Enter at least 0.001 MB (1,000 bytes) to continue."
-      : "";
+  const bytes = Number(cap);
+  const validCap = Number.isSafeInteger(bytes) && bytes >= 2880 && bytes <= 4294967295;
+  const capError = validCap ? '' : ui.capRange;
   const ready = Boolean(file) && validCap && !busy;
   const estimateCount = buffer ? Math.max(1, Math.ceil((buffer.duration * kbps * 1000) / 8 / bytes)) : 0;
   const estimateSeconds = buffer && estimateCount ? buffer.duration / estimateCount : 0;
@@ -205,7 +201,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     setSampleBusy(true);
     setError('');
     setSampleError('');
-    setCap('0.25');
+    setCap('250000');
     setUnit('MB');
     try {
       const response = await fetch('/samples/gettysburg-address.mp3');
@@ -231,7 +227,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   async function run(decoded = buffer, source = file, requestedBytes = bytes) {
     if (!decoded || !source) {
       startRef.current = true;
-      inputRef.current?.focus();
+      inputRef.current?.click();
       return;
     }
     if (requestedBytes < 1000 || requestedBytes > 50 * MB) return;
@@ -383,7 +379,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     setError('');
     setSampleError('');
     setProgress(0);
-    inputRef.current?.focus();
+    inputRef.current?.click();
   }
 
   function toggle(part: Part) {
@@ -439,7 +435,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
             <button className="text-link" type="button" onClick={() => inputRef.current?.click()}>{ui.multiDropReselect}</button>
           </div>
         ) : (<>
-        <strong>{ui.dropRecording}</strong>
+        <img src="/images/cut-ribbon.png" alt="" className="ribbon"/><strong>{ui.dropRecording}</strong>
         <small className="selected-file">{file ? file.name : ui.fileHint}</small>
         <button className="file-button" type="button" onClick={() => inputRef.current?.click()}>{ui.chooseFile}</button>
         </>)}
@@ -448,7 +444,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           id="recording"
           data-tool-input="recording"
           data-recording-input
-          type="file"
+          type="file" multiple
           accept="audio/*,.mp3,.wav,.m4a,.aac"
           hidden
           onChange={(event) => choose(event.target.files)}
@@ -462,23 +458,15 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
             data-tool-input="cap"
             data-limit-input
             type="number"
-            min="0.001"
-            max="50"
-            step="0.001"
+            min="2880"
+            max="4294967295"
+            step="1"
             value={cap}
             aria-invalid={!validCap}
-            aria-describedby="cap-range cap-error"
+            aria-describedby="cap-error"
             onChange={(event) => setCap(event.target.value)}
           />
-          <label className="unit-label" htmlFor="unit">{ui.unitLabel}
-            <select id="unit" data-tool-input="unit" data-unit-select value={unit} onChange={(event) => setUnit(event.target.value as Unit)}>
-              <option value="MB">MB</option>
-              <option value="MiB">MiB</option>
-            </select>
-          </label>
         </div>
-        <p className="byte-readout" data-byte-readout>{formatNumber(bytes, "en")} {ui.bytes}</p>
-        <p id="cap-range" className="cap-range-hint">0.001–50 MB (1,000–50,000,000 bytes).</p>
         <p id="cap-error" className="cap-error" role={capError ? "alert" : undefined}>{capError}</p>
       </div>
       </div>
@@ -489,7 +477,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         </p>
       )}
       <div className="capability-actions">
-        {!file && <p className="cap-answer" data-tool-output data-state="ready">{formatNumber(bytes, "en")} {ui.bytes} per part</p>}
+
         <button
           className="primary-action primary"
           type="button"
@@ -498,7 +486,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           onClick={() => {
             if (ready) { void run(); return; }
             if (file && phase === "reading") { startRef.current = true; return; }
-            inputRef.current?.focus();
+            inputRef.current?.click();
           }}
         >
           {label}

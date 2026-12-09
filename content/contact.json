@@ -1,49 +1,33 @@
 {
   "title": "Contact | Split Audio By File Size",
-  "description": "Contact the site owner about splitting results, feature requests, billing, or privacy.",
+  "description": "Report a split, download, account or billing problem using the contact form.",
   "h1": "Contact",
-  "heroText": "Use the form to reach the site owner. Include an email address for the reply; there is no set response time.",
+  "heroText": "Use the form to tell the site owner what happened and leave a reply address. There is no fixed response time.",
   "ctas": [],
   "sections": [
     {
-      "id": "tool-support",
-      "title": "Splitting and feature requests",
-      "body": "Tell us where you got stuck when splitting or exporting a recording.",
+      "id": "report",
+      "title": "What to include",
+      "body": "Choose the details that fit your issue.",
       "items": [
         {
-          "title": "Unexpected result",
-          "body": "Include the source format, the size limit and its unit (MB or MiB), and what happened instead of the result you expected. Leave the recording out of your message."
+          "title": "Splitting or downloads",
+          "body": "Include the device, browser, input format, chosen size limit and the result you expected. If a numbered part failed, tell us which one."
         },
         {
-          "title": "Missing feature",
-          "body": "Describe the task you were trying to finish and what would help you finish it."
+          "title": "Account or billing",
+          "body": "Include the account email, the message you saw or a receipt reference. Never send a password or full card number."
+        },
+        {
+          "title": "Privacy",
+          "body": "Describe the request without attaching a recording. See the [privacy policy](/privacy/) for how the site handles support messages."
         }
       ]
     },
     {
-      "id": "account-support",
-      "title": "Billing and privacy",
-      "body": "Use the email address tied to the account when your request concerns a subscription or account data.",
-      "items": [
-        {
-          "title": "Billing question",
-          "body": "Include the plan name and, for a charge, the date and amount. Do not send payment card details."
-        },
-        {
-          "title": "Privacy request",
-          "body": "Tell us what information you want to access or delete. See the [Privacy Policy](/privacy/) for how we handle your information."
-        }
-      ]
-    },
-    {
-      "id": "other-services",
-      "title": "Issues with other services",
-      "body": "For problems inside a separate transcription service, contact that service directly."
+      "id": "scope",
+      "title": "Other services",
+      "body": "The owner cannot retrieve files from your device or troubleshoot a third-party transcription service. For help preparing a handoff, use the [transcription guide](/split-audio-for-transcription/)."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "url": "https://site.example/contact/"
-  }
+  ]
 }

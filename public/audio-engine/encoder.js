@@ -64,10 +64,8 @@ function split(left, right, rate, cap, kbps, pause) {
   const total = left.length;
   const parts = [];
   let cursor = 0;
-  let guard = 0;
   const minSamples = Math.max(1, Math.round(rate * 0.05));
-  while (cursor < total && guard < 400) {
-    guard += 1;
+  while (cursor < total) {
     let span = Math.max(minSamples, Math.floor((cap * 8 * rate) / (kbps * 1000) * 0.72));
     let cut = Math.min(total, cursor + span);
     let mp3 = null;
@@ -88,7 +86,7 @@ function split(left, right, rate, cap, kbps, pause) {
       cut = Math.min(total, cursor + span);
       moved = false;
     }
-    if (!mp3 || cut <= cursor) break;
+    if (!mp3 || cut <= cursor || mp3.length > cap) throw Error('Unable to fit a playable part under this cap');
     parts.push({
       start: cursor / rate,
       end: cut / rate,

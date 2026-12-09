@@ -1,201 +1,166 @@
 {
-  "title": "Split Audio by File Size Pricing: What’s Free?",
-  "description": "Split one recording at a time for free, without an account. Download the MP3 parts separately or as a ZIP. Transcription is separate; paid plans are not on sale.",
-  "h1": "Split Audio by File Size Pricing",
-  "heroText": "Split one recording at a time for free, without an account. Download the MP3 parts separately or as a ZIP. Transcription is separate. The paid plans below are not on sale.",
+  "title": "Split Audio By File Size Pricing",
+  "description": "Compare Free, Batch, and Studio for preparing recordings. See monthly and annual billing and what each plan includes. Sales opening soon.",
+  "h1": "Pricing",
+  "heroText": "Use Free for occasional work. Choose a paid plan if you regularly prepare sets of recordings for someone else to upload or transcribe.",
   "ctas": [
     {
-      "label": "Split a recording free",
+      "label": "Split a recording for free",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Price the split by file size",
-      "body": "You pick the byte cap. The splitter cuts the recording into playable MP3 parts and checks each one against that cap before you download. The same cap costs the same on every plan. A plan only changes how many recordings you can run, and how many size presets you can keep.",
+      "title": "Choose a plan",
+      "body": "Sales opening soon. No payments are being taken yet.",
       "items": [
         {
           "title": "Free",
-          "body": "One recording at a time, in this browser, with no account. Set any cap from 10,000 bytes to 1,000,000,000 bytes, in MB or MiB. Play each part, then download the parts separately or as a ZIP. Nothing is saved on a server."
+          "body": "$0. Prepare an individual recording without signing in."
         },
         {
-          "title": "Batch monthly",
-          "body": "Five recordings in one sitting, each checked against the same byte cap you set. Save five size presets for the caps you use again, such as a 25 MB transcription limit. $3 a month."
+          "title": "Batch",
+          "body": "$3 billed monthly. Prepare a set of recordings without repeating the same steps."
         },
         {
-          "title": "Batch yearly",
-          "body": "The same five recordings and five saved size presets, billed once a year. $30 a year, about 17% less than twelve monthly charges."
+          "title": "Batch",
+          "body": "$2.50 a month, billed $30 yearly. Save about 17%. Reuse the same workflow throughout the year."
         },
         {
-          "title": "Studio monthly",
-          "body": "A shared team list of twenty size presets, plus a higher monthly batch allowance than Batch. $5 a month. Transcription stays a separate service."
+          "title": "Studio",
+          "body": "$5 billed monthly. Prepare larger sets without breaking them into small batches."
         },
         {
-          "title": "Studio yearly",
-          "body": "The same twenty recordings and twenty saved size presets, billed once a year. $50 a year, about 17% less than twelve monthly charges."
+          "title": "Studio",
+          "body": "$4.17 a month, billed $50 yearly. Save about 17%. Choose one annual bill for recurring larger sets."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What the file-size split includes",
-      "body": "Every plan runs the same file-size split. The only difference is how many recordings and saved caps you get.",
+      "title": "Compare plan limits",
+      "body": "Limits are the same for monthly and yearly billing on each plan.",
       "table": {
-        "caption": "File-size split on each plan",
-        "columns": ["File-size split", "Free", "Batch", "Studio"],
+        "caption": "Recording and preset allowances",
+        "columns": [
+          "Allowance",
+          "Free",
+          "Batch",
+          "Studio"
+        ],
         "rows": [
-          { "cells": ["You set the byte cap", "10,000 to 1,000,000,000 bytes", "Same cap", "Same cap"] },
-          { "cells": ["MB and MiB", "Both", "Both", "Both"] },
-          { "cells": ["Parts checked before download", "Every part", "Every part", "Every part"] },
-          { "cells": ["Playable MP3 parts", "Yes", "Yes", "Yes"] },
-          { "cells": ["Separate files or one ZIP", "Both", "Both", "Both"] },
-          { "cells": ["Recordings in one sitting", "1", "5", "20"] },
-          { "cells": ["Saved size presets", "None", "5", "20"] },
-          { "cells": ["Monthly batch files", "None", "40", "160"] },
-          { "cells": ["Charge", "$0", "$3 a month or $30 a year", "$5 a month or $50 a year"] }
-        ]
+          {
+            "cells": [
+              "Recordings per run",
+              "1",
+              "5",
+              "20"
+            ],
+            "status": "working",
+            "recordKey": "run-limit",
+            "evidenceRefs": [
+              "ev_427"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://audiosizesplit.app/pricing/"
+          },
+          {
+            "cells": [
+              "Saved presets",
+              "Not included",
+              "5",
+              "20"
+            ],
+            "status": "working",
+            "recordKey": "preset-limit",
+            "evidenceRefs": [
+              "ev_427"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://audiosizesplit.app/pricing/"
+          },
+          {
+            "cells": [
+              "Batch files per month",
+              "Not included",
+              "40",
+              "160"
+            ],
+            "status": "working",
+            "recordKey": "month-limit",
+            "evidenceRefs": [
+              "ev_427"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://audiosizesplit.app/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
       }
     },
     {
-      "id": "coming-soon",
-      "title": "Paid plans are not on sale",
-      "body": "Batch and Studio are listed so you can see the file-size capacity they will add. They are not for sale until payments are connected. The free split on the audio splitter works now, with no account."
-    },
-    {
       "id": "faq",
-      "title": "Pricing questions",
-      "body": ""
+      "title": "Billing questions",
+      "body": "Secure hosted checkout when sales open."
     }
   ],
   "faq": [
     {
-      "question": "Is splitting by file size free?",
-      "answer": "Yes. One recording at a time is free in your browser, with no account. You set the byte cap before you download the numbered MP3 parts."
+      "question": "When do batch file allowances reset?",
+      "answer": "Monthly, including on plans billed yearly."
     },
     {
-      "question": "Do I pay per megabyte or per part?",
-      "answer": "No. The byte cap is a setting, not a rate. Free is $0. Batch is $3 a month or $30 a year for five recordings and five saved caps. Studio is $5 a month or $50 a year for twenty."
+      "question": "Will the price include tax?",
+      "answer": "Any applicable tax is shown at checkout before you pay."
     },
     {
-      "question": "When will I be charged?",
-      "answer": "Paid plans are not on sale yet, so there is no charge today. Pricing and renewal terms will be shown before paid plans become available."
+      "question": "Can I cancel my subscription?",
+      "answer": "Yes. Cancel anytime to stop future renewals. Review the [subscription terms](/terms/) for details."
     },
     {
-      "question": "How do I stop renewal?",
-      "answer": "Paid plans are not on sale yet, so there is nothing to cancel. When billing is available, cancellation terms will be on this page and in the terms."
-    },
-    {
-      "question": "Does cancellation give me a refund?",
-      "answer": "Canceling stops future charges; it doesn't automatically refund a payment. See the [refund terms](/terms/) or use the [contact form](/contact/) for a billing request. Your statutory rights still apply."
-    },
-    {
-      "question": "What happens if I reach my monthly batch limit?",
-      "answer": "You can keep splitting individual recordings for free. The batch allowance resets each month, including on yearly plans."
-    },
-    {
-      "question": "How do I prepare a recording for a transcription service?",
-      "answer": "Set the split at the byte cap the service accepts, then upload the numbered MP3 parts. The [guide to splitting a large audio file for transcription](/split-audio-for-transcription/) covers reading the cap, cutting at pauses, numbering the parts and checking real bytes."
+      "question": "How do I request a refund?",
+      "answer": "Check the [refund policy](/refund/) for eligibility and timing, then send your purchase details through the [contact form](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "FAQPage",
+    "name": "Split Audio By File Size Pricing",
+    "url": "https://audiosizesplit.app/pricing/",
+    "mainEntity": [
       {
-        "@type": "Product",
-        "name": "Split Audio By File Size",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Batch monthly",
-            "price": 3,
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Batch yearly",
-            "price": 30,
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio monthly",
-            "price": 5,
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio yearly",
-            "price": 50,
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/"
-          }
-        ]
+        "@type": "Question",
+        "name": "When do batch file allowances reset?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Monthly, including on plans billed yearly."
+        }
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is splitting by file size free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. One recording at a time is free in your browser, with no account. You set the byte cap before you download the numbered MP3 parts."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I pay per megabyte or per part?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The byte cap is a setting, not a rate. Free is $0. Batch is $3 a month or $30 a year for five recordings and five saved caps. Studio is $5 a month or $50 a year for twenty."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "When will I be charged?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Paid plans are not on sale yet, so there is no charge today. Pricing and renewal terms will be shown before paid plans become available."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I stop renewal?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Paid plans are not on sale yet, so there is nothing to cancel. When billing is available, cancellation terms will be on this page and in the terms."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does cancellation give me a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Canceling stops future charges; it doesn't automatically refund a payment. See the refund terms or use the contact form for a billing request. Your statutory rights still apply."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens if I reach my monthly batch limit?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can keep splitting individual recordings for free. The batch allowance resets each month, including on yearly plans."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I prepare a recording for a transcription service?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Set the split at the byte cap the service accepts, then upload the numbered MP3 parts. The guide to splitting a large audio file for transcription covers reading the cap, cutting at pauses, numbering the parts and checking real bytes."
-            }
-          }
-        ]
+        "@type": "Question",
+        "name": "Will the price include tax?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Any applicable tax is shown at checkout before you pay."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I cancel my subscription?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Cancel anytime to stop future renewals. Review the subscription terms for details."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I request a refund?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Check the refund policy for eligibility and timing, then send your purchase details through the contact form."
+        }
       }
     ]
   }

@@ -1,8 +1,12 @@
 {
   "available": [
-    "/images/entities/recordings-per-run.svg",
-    "/images/entities/batch-files-per-month.svg",
-    "/images/entities/saved-presets.svg"
+    "/images/cap-margin.png",
+    "/images/cut-ribbon.png",
+    "/images/ordered-fold.png",
+    "/images/vision-manifest.json",
+    "/images/entities/run-limit.svg",
+    "/images/entities/preset-limit.svg",
+    "/images/entities/month-limit.svg"
   ],
   "missing": []
 }

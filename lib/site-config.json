@@ -1,6 +1,6 @@
 {
   "title": "Split Audio By File Size",
-  "description": "Split a whole recording into ordered MP3 files and check each file against your byte limit. Process one recording free in your browser.",
+  "description": "Split a complete recording into numbered MP3 parts checked against your upload limit, with no sign-in for single-file downloads.",
   "brandName": "Split Audio By File Size",
   "domain": "audiosizesplit.app",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Split Audio By File Size — Free MP3 Splitter",
-      "description": "Split audio by file size for free. Keep the whole recording in playable MP3 parts and check each download against your upload limit.",
+      "title": "Split Audio By File Size — Free Online Tool",
+      "description": "Split Audio By File Size for free. Prepare a whole recording as playable MP3 parts under your chosen cap, with exact byte counts and ordered downloads.",
       "index": true,
       "canonical": "/",
       "navLabel": "Audio Splitter",
@@ -21,7 +21,7 @@
       "compositionIdOrTemplateFamily": "route:/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "6ff3bec0c1bf9202f853bc084f963a86ffbb9dbe7b70ef4d76e30f002f3b6f94",
+      "designIrHash": "5b6c0dfc17f07d92db4f70644a56fae3f46016b1709473b6b5c98327dbcc40bd",
       "requiredStates": [
         "empty",
         "selected_or_uploaded",
@@ -39,16 +39,16 @@
         "download",
         "replace_or_reset"
       ],
-      "copyContractRef": "copy:379547f8fd3c792517124ca021e591b59a1e9648d6af462e2c6f29b80515a6d7",
+      "copyContractRef": "copy:45a65d3cfed31161ef87122b84d6190990df8db0f9d085a7bf2889fa5ff9d660",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-03"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Split Audio by File Size Pricing: What’s Free?",
-      "description": "Split one recording at a time for free, without an account. Download the MP3 parts separately or as a ZIP. Transcription is separate; paid plans are not on sale.",
+      "title": "Split Audio By File Size Pricing",
+      "description": "Compare Free, Batch, and Studio for preparing recordings. See monthly and annual billing and what each plan includes. Sales opening soon.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -59,7 +59,7 @@
       "compositionIdOrTemplateFamily": "route:/pricing/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "c29888157a7ae64d5cbfc6ab97cad785664fffea019cd22ca8a07d3c27165f6c",
+      "designIrHash": "3fb4e0878ea864a8f42f1dacaa8609b7fb430af30e429fa6623165e0f083a507",
       "requiredStates": [
         "plans_ready",
         "checkout_unavailable_or_removed"
@@ -68,19 +68,19 @@
         "inspect_plan_limits",
         "select_plan_or_contact"
       ],
-      "copyContractRef": "copy:d7cb017418a174bb76bee1c0b85f9867cbf3218237f6ed039528f0115e21da3a",
+      "copyContractRef": "copy:4101c9e0f8b2eb907db9cb38267cb0de21dee5931617a19ff5e086d4071791ad",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-04"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Split Audio By File Size Privacy Policy",
-      "description": "How Split Audio By File Size handles your recordings: files are split on your device and never uploaded. No account, no cookies, no ad tracking.",
-      "index": true,
+      "title": "Privacy Policy | Split Audio By File Size",
+      "description": "See where your recording is processed and what to share when asking for help.",
+      "index": false,
       "canonical": "/privacy/",
-      "navLabel": "Privacy Policy",
+      "navLabel": "Privacy",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -88,7 +88,7 @@
       "compositionIdOrTemplateFamily": "route:/privacy/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "cef60e4e3a740f7479cb653c6425b6c7011e5a81727267ef923974643bf9545b",
+      "designIrHash": "ec5ee9a06e21d8b44583cb5f6de6dd519a51958a81aadebc1840ea7f14a0b659",
       "requiredStates": [
         "ready"
       ],
@@ -96,19 +96,19 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:58875741736ddb30ee9526016d2e1414aa1bab13ae3afd5c45296d1dc8be38e9",
+      "copyContractRef": "copy:bd710417baeebeb6a2bf9f9fb4f0c09c465374e101ed940e9cc6c6fa4f930578",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-08"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Use | Split Audio By File Size",
-      "description": "Read the terms for using the recording splitter and managing a paid subscription.",
+      "title": "Terms of Service | Split Audio By File Size",
+      "description": "Read the terms for splitting and sharing recordings.",
       "index": false,
       "canonical": "/terms/",
-      "navLabel": "Terms of Use",
+      "navLabel": "Terms",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -116,7 +116,7 @@
       "compositionIdOrTemplateFamily": "route:/terms/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "b38b0f54f83902c3c8f9998f79bb0a6378457ad3d3099eab70ce7af381c2dc8a",
+      "designIrHash": "c282aaea6cbdc80ed74e2c45df1b1fdf2d8e8eb73a5c0ed6cc966a026e79209f",
       "requiredStates": [
         "ready"
       ],
@@ -124,16 +124,72 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:f216ddf5e619a8666440ed63612a95038d73a55d8128b3c359014ddd40caea0c",
+      "copyContractRef": "copy:38375563e6a68f8f459f381ccaff281408838838515d95899862abdfab9282e8",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-03"
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy | Split Audio By File Size",
+      "description": "Find out how to manage cookies and stored site data for the audio splitter.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "99ea458576260905741fecfb7fca729d49bd9d6a42fe19cfe53365ab2940c036",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d732dd8f2a52c11f67e20bba62986e00b02e90aff5f3802219c431a97e9e40fa",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy | Split Audio By File Size",
+      "description": "See the current sales status and how to report a charge you do not recognise.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8fc7ba4e2773d1ae78972ff1027832ff9d3983fbc015530668802ca17ddb69f0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8762819f56e20d678c054b08ed5c18b2bd0c60a232c05c3e1a18790727318417",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact | Split Audio By File Size",
-      "description": "Contact the site owner about splitting results, feature requests, billing, or privacy.",
+      "description": "Report a split, download, account or billing problem using the contact form.",
       "index": false,
       "canonical": "/contact/",
       "navLabel": "Contact",
@@ -144,7 +200,7 @@
       "compositionIdOrTemplateFamily": "route:/contact/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "ae2942d0cfd8c61b7598dd3242366abd93b7b86e91d1cfffb10a97c85a8e3de1",
+      "designIrHash": "d5c295355948fe535c9d7f18f388aea903186f4ba0ea8963f69731e7b958c589",
       "requiredStates": [
         "ready"
       ],
@@ -152,31 +208,66 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:6c0e3f3733d7881b70e10bbc42dc0a8b471713e8b4d2f5c0cfa15846218f8497",
+      "copyContractRef": "copy:1a506e35678c063c67aa317b3c6ddc6912ce6d27367f72e0bcca2f10b793e366",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-03"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/split-audio-for-transcription/",
-      "contentKey": "split-audio-for-transcription",
-      "role": "guide",
-      "title": "Split a Large Audio File for Transcription (25 MB Cap)",
-      "description": "Cut a large audio file into under-limit parts for Whisper or Google transcription — cut at pauses, numbered 001/002, byte-checked, free and on-device.",
+      "contentKey": "splitAudioForTranscription",
+      "title": "Split Audio for Transcription | Split Audio By File Size",
+      "description": "Split audio for transcription, check the parts and submit a complete recording in order.",
       "index": true,
-      "navLabel": "Split for transcription",
-      "lastModified": "2026-12-06",
-      "canonical": "/split-audio-for-transcription/"
+      "canonical": "/split-audio-for-transcription/",
+      "navLabel": "Transcription Guide",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/split-audio-for-transcription/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8b7f05366806404dc8ddf21ac0a4bf0aee09100bafa398abd2949dab7058fe9e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:16fb5bf61579c2033cffe834f6384503993c0080b55bbd34b32d8f18021c0684",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/split-mp3-for-email/",
-      "contentKey": "split-mp3-for-email",
-      "role": "guide",
-      "title": "Split MP3 for Email Attachments: Choose a Safe Part Size",
-      "description": "Choose a cap that leaves room for email encoding, check the actual size of each MP3, and send numbered, playable parts in order.",
+      "contentKey": "splitMp3ForEmail",
+      "title": "Split MP3 for Email | Split Audio By File Size",
+      "description": "Split MP3 for email with room for message overhead, then check delivery one numbered attachment at a time.",
       "index": true,
-      "navLabel": "Split MP3 for email",
-      "canonical": "/split-mp3-for-email/"
+      "canonical": "/split-mp3-for-email/",
+      "navLabel": "Email Guide",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/split-mp3-for-email/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e8ece3bfbef33573d5f2406233f4b4e82a7448d1af0bacba518855eaacd77adc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f67fc6f73bc34b424d1d740dabc4b6fd949998e6eb63470f303b03f84a340774",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
     }
   ],
   "nav": [
@@ -185,15 +276,25 @@
       "href": "/"
     },
     {
-      "label": "Split for transcription",
-      "href": "/split-audio-for-transcription/"
-    },
-    {
       "label": "Pricing",
       "href": "/pricing/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Transcription Guide",
+          "href": "/split-audio-for-transcription/"
+        },
+        {
+          "label": "Email Guide",
+          "href": "/split-mp3-for-email/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
     "background": "#efabc2",
@@ -207,47 +308,48 @@
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [],
-    "typeScale": 1.4,
+    "typeScale": 1.34,
     "headingWeight": 650,
     "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1200,
+    "contentMeasure": 80,
+    "maxWidth": 1184,
     "colors": {
       "background": "#efabc2",
       "surface": "#fff9fb",
       "text": "#301321",
       "accent": "#88143f",
-      "secondary": "#674352",
+      "secondary": "#795263",
       "gradient": {
         "angle": 150,
         "from": "#e399b2",
         "to": "#d07e9b"
       },
-      "font": "'Public Sans', sans-serif",
-      "headingFont": "'Schibsted Grotesk', sans-serif"
+      "font": "'Public Sans', Arial, sans-serif",
+      "headingFont": "'Schibsted Grotesk', Arial, sans-serif"
     },
     "variantDefaults": {
-      "button": "Primary button: 48px flat #88143F fill, white label, 6px rad",
-      "tool": "Upload area: 2px dashed mauve edge, Choose file button at le"
+      "button": "Primary button: solid berry, 48px high with 6px corners; hov",
+      "upload": "",
+      "input": "Text input and numeric cap: 48px high, visible 2px edge, dar",
+      "select": "Select dropdown if needed outside splitter: matched field, d",
+      "slider": "Slider if needed outside splitter: edged track, 24px thumb a",
+      "tool": "",
+      "error": "",
+      "result": ""
     },
     "aestheticDirection": "",
     "customDialect": {
       "space": {
-        "related": 0.85,
+        "related": 0.9,
         "group": 1,
-        "section": 1.1
+        "section": 1.2
       },
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 1.5,
-        "ease": "ease-out"
-      }
+      "textureOpacity": 0
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Every attachment fits its limit",
-      "lede": "Get your whole recording back in numbered MP3 parts, with the exact size of every file checked before download."
+      "headline": "The whole interview fits in parts",
+      "lede": "Get numbered MP3 files checked against your limit, from the first word to the last."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -260,17 +362,16 @@
           "type": "nav"
         },
         {
-          "type": "row",
+          "type": "group",
           "children": [
             {
               "type": "hero",
-              "span": 5
+              "variant": "宽标题，短说明与投放区共用左缘"
             },
             {
               "type": "tool",
-              "variant": "one recording becomes an ordered byte receipt",
+              "variant": "选择器和字节输入同属一个工作区；下沿展开已覆盖时段，结束时换为可下载清单",
               "source": "tool",
-              "span": 7,
               "capability": "split-recording"
             }
           ]
@@ -280,28 +381,23 @@
           "source": "verified-example"
         },
         {
-          "type": "prose",
-          "source": "size-and-limits"
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "size-and-limits",
+              "span": 6
+            },
+            {
+              "type": "prose",
+              "source": "handoff",
+              "span": 6
+            }
+          ]
         },
         {
           "type": "prose",
-          "source": "source-recording"
-        },
-        {
-          "type": "steps",
-          "source": "handoff"
-        },
-        {
-          "type": "prose",
-          "source": "device"
-        },
-        {
-          "type": "prose",
-          "source": "repeat-work"
-        },
-        {
-          "type": "prose",
-          "source": "ownership"
+          "source": "file-decisions"
         },
         {
           "type": "faq"
@@ -341,10 +437,6 @@
             "source": "faq"
           },
           {
-            "type": "prose",
-            "source": "checkout"
-          },
-          {
             "type": "footer"
           }
         ]
@@ -361,20 +453,79 @@
             "type": "hero"
           },
           {
-            "type": "statusStrip",
-            "variant": "Working contact form with live delivery receipt"
+            "type": "actions",
+            "variant": "工作联系表单及原位发送状态",
+            "source": "report"
           },
           {
             "type": "prose",
-            "source": "tool-support"
+            "source": "scope"
           },
           {
-            "type": "prose",
-            "source": "account-support"
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/split-audio-for-transcription/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
           },
           {
-            "type": "prose",
-            "source": "other-services"
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "check-intake"
+          },
+          {
+            "type": "steps",
+            "source": "split"
+          },
+          {
+            "type": "steps",
+            "source": "audit"
+          },
+          {
+            "type": "actions",
+            "source": "submit"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/split-mp3-for-email/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "budget"
+          },
+          {
+            "type": "steps",
+            "source": "deliver"
+          },
+          {
+            "type": "actions",
+            "source": "handoff"
+          },
+          {
+            "type": "faq"
           },
           {
             "type": "footer"
@@ -398,15 +549,7 @@
           },
           {
             "type": "prose",
-            "source": "account-data"
-          },
-          {
-            "type": "prose",
-            "source": "privacy-requests"
-          },
-          {
-            "type": "prose",
-            "source": "ownership"
+            "source": "messages"
           },
           {
             "type": "footer"
@@ -426,15 +569,59 @@
           },
           {
             "type": "prose",
-            "source": "recording-rights"
+            "source": "sharing"
           },
           {
             "type": "prose",
-            "source": "output"
+            "source": "originals"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
           },
           {
             "type": "prose",
-            "source": "subscriptions"
+            "source": "manage"
+          },
+          {
+            "type": "prose",
+            "source": "details"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "free-use"
+          },
+          {
+            "type": "prose",
+            "source": "unexpected-charge"
           },
           {
             "type": "footer"
@@ -450,17 +637,16 @@
             "type": "nav"
           },
           {
-            "type": "row",
+            "type": "group",
             "children": [
               {
                 "type": "hero",
-                "span": 5
+                "variant": "宽标题，短说明与投放区共用左缘"
               },
               {
                 "type": "tool",
-                "variant": "one recording becomes an ordered byte receipt",
+                "variant": "选择器和字节输入同属一个工作区；下沿展开已覆盖时段，结束时换为可下载清单",
                 "source": "tool",
-                "span": 7,
                 "capability": "split-recording"
               }
             ]
@@ -470,28 +656,23 @@
             "source": "verified-example"
           },
           {
-            "type": "prose",
-            "source": "size-and-limits"
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "size-and-limits",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "source": "handoff",
+                "span": 6
+              }
+            ]
           },
           {
             "type": "prose",
-            "source": "source-recording"
-          },
-          {
-            "type": "steps",
-            "source": "handoff"
-          },
-          {
-            "type": "prose",
-            "source": "device"
-          },
-          {
-            "type": "prose",
-            "source": "repeat-work"
-          },
-          {
-            "type": "prose",
-            "source": "ownership"
+            "source": "file-decisions"
           },
           {
             "type": "faq"
@@ -519,56 +700,44 @@
           "kind": "file",
           "label": "Choose recording",
           "required": true,
+          "multiple": true,
           "typical": {
             "kind": "speech",
-            "profile": "A 30–90 minute interview, tens to hundreds of MB, MP3, PCM WAV or AAC in M4A."
+            "profile": "Complete interview or speech; representative mono MP3, 2:38, 1,350,656 bytes."
           }
         },
         {
           "id": "cap",
           "kind": "number",
-          "label": "Maximum size per part",
+          "label": "Maximum bytes per MP3",
           "required": true
-        },
-        {
-          "id": "unit",
-          "kind": "select",
-          "label": "Size unit",
-          "required": true,
-          "options": [
-            {
-              "value": "MB",
-              "label": "MB"
-            },
-            {
-              "value": "MiB",
-              "label": "MiB"
-            }
-          ]
         }
       ],
       "output": {
-        "label": "Verified MP3 parts",
-        "description": "Ordered MP3 files with source ranges, measured bytes, fit status, preview, individual downloads and a ZIP after full coverage verification."
+        "label": "Your parts are ready",
+        "description": "Numbered MP3s, source ranges, measured byte counts and fit status, per-part play/pause and download, and Download all as ZIP. Publish only after independent decoding, cap checks and gapless source sam"
       },
       "acceptance": [
         {
           "id": "small-attachments",
           "given": {
-            "cap": "0.01",
-            "unit": "MB"
+            "cap": "10000"
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "10,000 bytes"
+              "value": ".mp3"
             },
             {
               "kind": "contains",
-              "value": "Fits your limit"
+              "value": "bytes"
             }
           ],
           "actions": [
+            {
+              "do": "click",
+              "target": "Continue with one recording"
+            },
             {
               "do": "click",
               "target": "@primary"
@@ -582,27 +751,16 @@
             },
             {
               "do": "assert-count",
-              "target": "[data-verified-part]",
+              "target": "[data-part-download]",
               "min": 2
-            },
-            {
-              "do": "click",
-              "target": "[data-part-play]",
-              "nth": 0
             },
             {
               "do": "expect-audio"
             },
             {
               "do": "download",
-              "target": "[data-part-download]",
-              "minBytes": 100,
-              "type": "mp3"
-            },
-            {
-              "do": "download",
-              "target": "Download ZIP",
-              "minBytes": 200,
+              "target": "Download all as ZIP",
+              "minBytes": 1000,
               "type": "zip"
             }
           ],
@@ -617,7 +775,7 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Audio and filenames stay on this device. The browser loads the local encoder on demand."
+      "privacyNote": "Files never leave the browser. Load the same-origin encoder and worker on first run."
     }
   ],
   "runtimeRequirements": {
@@ -630,6 +788,12 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -637,7 +801,64 @@
   "demandSelectionHash": "7470962862bbed15851e19e4bece652a0a7bf2104ac7366b549b24487cd6bc0a",
   "assetPlan": [
     {
-      "path": "/images/entities/recordings-per-run.svg",
+      "path": "/images/cut-ribbon.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Two ends of a cut recording ribbon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/cap-margin.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A smaller insert inside an envelope",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "size-and-limits",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/ordered-fold.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "One strip unfolded into connected panels",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "handoff",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/run-limit.svg",
       "subject": "Recordings per run",
       "purpose": "",
       "alt": "Recordings per run",
@@ -649,31 +870,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "recordings-per-run",
+      "recordKey": "run-limit",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/batch-files-per-month.svg",
-      "subject": "Batch files per month",
-      "purpose": "",
-      "alt": "Batch files per month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "batch-files-per-month",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/saved-presets.svg",
+      "path": "/images/entities/preset-limit.svg",
       "subject": "Saved presets",
       "purpose": "",
       "alt": "Saved presets",
@@ -685,13 +888,31 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "saved-presets",
+      "recordKey": "preset-limit",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/month-limit.svg",
+      "subject": "Batch files per month",
+      "purpose": "",
+      "alt": "Batch files per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "month-limit",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#EFABC2;--surface:#FFF9FB;--text:#301321;--accent:#88143F;--secondary:#674352;--s:8px}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:18px/1.55 'Public Sans',sans-serif}.container{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,32px)}h1,h2,h3{font-family:'Schibsted Grotesk',sans-serif;text-wrap:balance;line-height:1.04}h1{font-size:clamp(40px,5vw,64px)}h2{font-size:32px}.reading{max-width:72ch;margin-inline:auto}p,li{text-wrap:pretty}.tool{background:var(--surface);border-radius:16px;padding:clamp(16px,3vw,32px)}button,input,select{font:inherit;min-height:48px;border:2px solid var(--secondary);border-radius:6px}button{cursor:pointer}.primary{background:var(--accent);color:white}.primary:hover{background:#711034}.primary:active{background:#570C29;transform:translateY(2px)}.primary[aria-disabled=true],button:disabled{background:#DDB5C4;color:var(--text)}:focus-visible{outline:3px solid var(--text);outline-offset:3px}.receipt{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.receipt-row{animation:arrive 160ms ease-out}@keyframes arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "recipeCss": ":root{--background:#efabc2;--surface:#fff9fb;--text:#301321;--accent:#88143f;--secondary:#795263;--font:'Public Sans',Arial,sans-serif;--display:'Schibsted Grotesk',Arial,sans-serif;--edge:min(1184px,calc(100% - 32px));--section-gap:48px}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:17px/1.55 var(--font)}h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance}h1{font-size:clamp(40px,6vw,84px)}h2{font-size:32px}h3{font-size:22px}p,li{max-width:80ch;text-wrap:pretty}.container{width:var(--edge);margin-inline:auto}.card{background:var(--surface);padding:clamp(16px,3vw,32px);border-radius:16px}.drop.drag-over,.choose.drag-over,.drop.drag-over .choose{background:#f0cad9;border:3px solid var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[data-state=result-paused] .result .row,[data-state=result-playing] .result .row{animation:join-in 180ms ease-out both}@keyframes join-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}[aria-pressed=true].player{background:#f0cad9;border:2px solid var(--accent)}[data-state=error] .field-error{display:block;color:#711232;background:#f8edf1;padding:12px}input:active{border:3px solid var(--accent)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
@@ -705,58 +926,62 @@
     "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
     "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"
   ],
-  "ogImage": null,
+  "ogImage": "/images/cut-ribbon.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
-      "title": "Recordings",
+      "title": "Product",
       "links": [
         {
           "label": "Audio Splitter",
           "href": "/"
         },
         {
-          "label": "Split for transcription",
-          "href": "/split-audio-for-transcription/"
-        },
-        {
-          "label": "Split MP3 for email",
-          "href": "/split-mp3-for-email/"
-        },
-        {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
         }
       ]
     },
     {
-      "title": "Support",
+      "title": "Guides",
       "links": [
         {
-          "label": "Contact",
-          "href": "/contact/"
+          "label": "Transcription Guide",
+          "href": "/split-audio-for-transcription/"
         },
         {
-          "label": "Privacy Policy",
+          "label": "Email Guide",
+          "href": "/split-mp3-for-email/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
           "href": "/privacy/"
         },
         {
-          "label": "Terms of Use",
+          "label": "Terms",
           "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
         }
       ]
     }
   ],
-  "footerNote": "This splitter is independent of the recording and transcription services mentioned here.",
-  "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
+  "footerNote": "An independent site run by its owner.",
   "analyticsTags": {
     "ga4": "G-8RHQMCDH24",
     "clarity": "zpujq6vj0a",

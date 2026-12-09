@@ -1,0 +1,104 @@
+{
+  "title": "Split Audio for Transcription | Split Audio By File Size",
+  "description": "Split audio for transcription, check the parts and submit a complete recording in order.",
+  "h1": "Split Audio for Transcription: Guide",
+  "heroText": "Split audio for transcription when a full interview or meeting will not fit the receiving service. Prepare one ordered set so the transcript can follow the original conversation.",
+  "ctas": [
+    {
+      "label": "Split a recording",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "check-intake",
+      "title": "Check the intake rules",
+      "body": "Before splitting, check what the recipient accepts. A service can reject a valid file for a reason unrelated to its size.",
+      "steps": [
+        {
+          "title": "Read the format list",
+          "body": "Confirm the service accepts MP3. If your client specifies a different delivery format, agree on the format before processing the source."
+        },
+        {
+          "title": "Separate size from time",
+          "body": "A file size cap and a maximum duration are different rules. A small file can still run too long, so inspect the duration of each exported part if both rules apply."
+        },
+        {
+          "title": "Check the job allowance",
+          "body": "Find out whether your service counts each file as a separate job. If several recordings need preparation, see the [batch processing plans](/pricing/) for availability."
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "title": "Prepare the parts",
+      "body": "Split the original using a byte limit no higher than the receiving service’s cap. If you need to try a different limit, start again from the original rather than splitting an exported part."
+    },
+    {
+      "id": "audit",
+      "title": "Audit the handoff",
+      "body": "For an interview with a guest and a host, keep all parts under one project name. Use a short delivery note so a reviewer can spot a missing part without listening through the set.",
+      "steps": [
+        {
+          "title": "Make a manifest",
+          "body": "List the parts in playback order and give the total count, such as four parts for Monday's interview. Keep the numbered suffixes intact when adding a project prefix."
+        },
+        {
+          "title": "Listen across a join",
+          "body": "Play the end of one part and the beginning of the next. If a sentence crosses the boundary, tell the transcriber to read those lines together rather than treating the second file as a new topic."
+        },
+        {
+          "title": "Mark the time origin",
+          "body": "If a transcript starts each file at zero, note where each part starts in the original. A marker at 00:01:10 in a part starting at 00:18:00 belongs at 00:19:10 in the full interview."
+        },
+        {
+          "title": "Keep a review copy",
+          "body": "Save the source separately until the finished transcript is checked. Use it to resolve unclear words at a join rather than guessing from the text alone."
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "title": "Submit and reconcile",
+      "body": "Compare the exported byte counts with the service's cap before sending. Once submitted, match the service's job list against your manifest before retrying any file. For delivery through a mailbox, use the [email attachment guide](/split-mp3-for-email/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I send speaker names separately?",
+      "answer": "Yes, if the recipient needs a speaker list or spelling guide. Send it alongside the recording and include how each person is introduced so the reviewer can match names to voices."
+    },
+    {
+      "question": "Does splitting produce a transcript?",
+      "answer": "No. It prepares files for a separate service or person to transcribe."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "FAQPage"
+    ],
+    "headline": "Split Audio for Transcription",
+    "url": "https://audiosizesplit.app/split-audio-for-transcription/",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Should I send speaker names separately?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, if the recipient needs a speaker list or spelling guide. Send it alongside the recording and include how each person is introduced so the reviewer can match names to voices."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does splitting produce a transcript?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It prepares files for a separate service or person to transcribe."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "title": "Split MP3 for Email | Split Audio By File Size",
+  "description": "Split MP3 for email with room for message overhead, then check delivery one numbered attachment at a time.",
+  "h1": "Split MP3 for Email: Guide",
+  "heroText": "Split MP3 for email by budgeting for the whole message, not just the attachment. Leave enough room to send the recording in separate messages when needed.",
+  "ctas": [
+    {
+      "label": "Split an MP3",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "budget",
+      "title": "Work out a budget",
+      "body": "Check both mailboxes for an attachment or message limit. If the sender and recipient give different caps, plan around the smaller one.",
+      "steps": [
+        {
+          "title": "Check what is counted",
+          "body": "An attachment limit may apply before encoding. A message limit can include the encoded attachment, headers, text and signature. A file just under the message cap can still be rejected."
+        },
+        {
+          "title": "Resolve the units",
+          "body": "One MB is 1,000,000 bytes; one MiB is 1,048,576 bytes. Match the provider's unit and compare actual bytes if the mailbox or file manager rounds its display."
+        },
+        {
+          "title": "Start below the cap",
+          "body": "For a hypothetical 10 MB whole-message cap, start with a part limit of 7 MB and send a test. This is a planning example, not a limit for any provider or a delivery guarantee."
+        }
+      ]
+    },
+    {
+      "id": "deliver",
+      "title": "Send a numbered series",
+      "body": "An email thread can arrive out of order. Put the part number and total in each subject, such as Interview 01 of 04, so the recipient can reconstruct the recording sequence.",
+      "steps": [
+        {
+          "title": "Send one test message",
+          "body": "Attach the largest part first and ask the recipient to confirm that it arrived and plays. Check whether the message remains in your outbox or a rejection notice comes back."
+        },
+        {
+          "title": "Reduce a rejected part budget",
+          "body": "If the rejection mentions message size, split from the original using a lower limit. If it mentions blocked attachments, ask the recipient which delivery method their organisation permits."
+        },
+        {
+          "title": "Label replacements",
+          "body": "If you redo the split, mark the new series as a replacement and state its total count. Mixing files from two runs can duplicate or skip audio."
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "Give the recipient context",
+      "body": "Say what the recording contains and who should receive it. For a transcript, use the [transcription handoff guide](/split-audio-for-transcription/) to supply extra context."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I attach the ZIP?",
+      "answer": "Use individual files for separate messages. A ZIP containing every part puts the delivery back into one attachment, which may be too large."
+    },
+    {
+      "question": "What if the recording is sensitive?",
+      "answer": "Check the recipient address and use the delivery channel your organisation requires. See the [privacy policy](/privacy/) for how splitting handles the source file; that policy does not cover your mailbox."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": [
+      "Article",
+      "FAQPage"
+    ],
+    "headline": "Split MP3 for Email",
+    "url": "https://audiosizesplit.app/split-mp3-for-email/",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Should I attach the ZIP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use individual files for separate messages. A ZIP containing every part puts the delivery back into one attachment, which may be too large."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if the recording is sensitive?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Check the recipient address and use the delivery channel your organisation requires. See the privacy policy for how splitting handles the source file; that policy does not cover your mailbox."
+        }
+      }
+    ]
+  }
+}
