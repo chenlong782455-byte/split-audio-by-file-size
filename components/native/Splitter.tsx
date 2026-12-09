@@ -424,6 +424,9 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         {dropped.length > 1 ? (
           <div className="multi-drop" data-experiment="multi-drop-limit-20261206">
             <strong role="status">{ui.multiDropLimit}</strong>
+            <button type="button" className="button secondary" onClick={() => { if (dropped[0]) void take(dropped[0], validCap); }}>
+              {ui.continueOne}
+            </button>
             <label htmlFor="dropped-recording">{ui.multiDropChoice}</label>
             <select id="dropped-recording" defaultValue="" onChange={event => {
               const selected = dropped[Number(event.target.value)];

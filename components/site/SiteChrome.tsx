@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import type { NativeRouteProps } from "../native/registry";
 
-type Props = Pick<NativeRouteProps, "config" | "route">;
+type Props = Pick<NativeRouteProps, "config" | "route"> & { currentPath?: string };
 
-export function SiteHeader({ config, route }: Props) {
+export function SiteHeader({ config, route, currentPath }: Props) {
   const [open, setOpen] = useState(false);
+  const path = usePathname() || currentPath || route.path;
   const guides = (config.footerGroups ?? []).find((g) => g.title === "Guides")?.links ?? [];
   return (
     <header className="site-header">
@@ -18,14 +20,14 @@ export function SiteHeader({ config, route }: Props) {
         </a>
         <nav className="desk" aria-label="Primary">
           {config.nav.map((n) => (
-            <a href={n.href} key={n.href} aria-current={route.path === n.href ? "page" : undefined}>{n.label}</a>
+            <a href={n.href} key={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
           ))}
           {guides.length ? (
             <details className="guides">
               <summary>Guides</summary>
               <div>
                 {guides.map((n) => (
-                  <a href={n.href} key={n.href} aria-current={route.path === n.href ? "page" : undefined}>{n.label}</a>
+                  <a href={n.href} key={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
                 ))}
               </div>
             </details>
@@ -39,10 +41,10 @@ export function SiteHeader({ config, route }: Props) {
       {open ? (
         <nav id="phone-menu" className="phone-menu" aria-label="Mobile">
           {config.nav.map((n) => (
-            <a href={n.href} key={n.href} aria-current={route.path === n.href ? "page" : undefined}>{n.label}</a>
+            <a href={n.href} key={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
           ))}
           {guides.map((n) => (
-            <a href={n.href} key={n.href} aria-current={route.path === n.href ? "page" : undefined}>{n.label}</a>
+            <a href={n.href} key={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
           ))}
           <a href="/contact/">Contact</a>
         </nav>

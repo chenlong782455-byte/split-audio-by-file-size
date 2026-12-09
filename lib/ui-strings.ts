@@ -11,6 +11,7 @@ export const en = {
   skipToContent: "Skip to content",
   shortLede: "Split one recording into MP3 parts that stay under a byte limit.",
   multiDropLimit: 'Free handles one recording at a time.',
+  continueOne: 'Continue with one recording',
   multiDropChoice: 'Choose a dropped recording to split',
   multiDropPlaceholder: 'Select a recording…',
   multiDropReselect: 'Choose a different file',
