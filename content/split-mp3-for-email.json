@@ -1,0 +1,13 @@
+{
+  "title": "Split MP3 for Email Attachments: Choose a Safe Part Size",
+  "description": "Choose a cap that leaves room for email encoding, check the actual size of each MP3, and send numbered, playable parts in order.",
+  "h1": "How to split MP3 for email attachments",
+  "heroText": "Split your MP3 into numbered, playable parts and attach one per message. A per-file limit applies to each attachment; a per-message limit covers the entire encoded email. Choose a smaller cap to leave room for encoding and message text, then check each finished part’s size before sending.",
+  "ctas": [{"label": "Open the audio splitter", "href": "/#splitter", "primary": true}],
+  "sections": [
+    {"id": "choose-cap", "title": "1. Choose a cap for one attachment", "body": "Check both your sending service’s limits and the recipient’s limits. Use the smaller allowance at each end. If the limit covers the whole message, base64 encoding adds roughly a third to the MP3’s byte count, before line breaks, headers and your note.", "items": [{"title": "Example: a 20 MB message limit", "body": "Try 13 MB per part: 13 MB becomes about 17.3 MB in base64, leaving room for the rest of a short email. If the recipient also has a 10 MB per-file limit, choose a smaller cap instead, such as 9 MB. These are examples, not universal mail limits."}]},
+    {"id": "verify-sizes", "title": "2. Split and check the actual bytes", "body": "Choose your long MP3 in the splitter. Enter the cap and match the units: MB means 1,000,000 bytes; MiB means 1,048,576. Start the split. In the finished receipt, compare each part’s measured byte count with your chosen cap. Check the bytes rather than guessing from the playing time."},
+    {"id": "extract-parts", "title": "3. Extract the playable MP3s", "body": "Download the ZIP and extract it to a folder, or download each MP3 directly. Keep the numbered filenames in order. Open a part on its own and listen at each side of a cut. The recipient can play the parts separately; there’s no need to join files or send the whole ZIP."},
+    {"id": "send-in-order", "title": "4. Send one part per message", "body": "Attach the first MP3 to a new message with a subject such as “Interview — 001 of 004.” Send it, then send 002 in its own message, continuing in order. Use the total from your folder so the recipient knows if anything is missing. A size check doesn’t guarantee delivery: if a message bounces for size, lower the cap, split again and label the replacement set clearly."}
+  ]
+}

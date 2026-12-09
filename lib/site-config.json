@@ -167,6 +167,16 @@
       "navLabel": "Split for transcription",
       "lastModified": "2026-12-06",
       "canonical": "/split-audio-for-transcription/"
+    },
+    {
+      "path": "/split-mp3-for-email/",
+      "contentKey": "split-mp3-for-email",
+      "role": "guide",
+      "title": "Split MP3 for Email Attachments: Choose a Safe Part Size",
+      "description": "Choose a cap that leaves room for email encoding, check the actual size of each MP3, and send numbered, playable parts in order.",
+      "index": true,
+      "navLabel": "Split MP3 for email",
+      "canonical": "/split-mp3-for-email/"
     }
   ],
   "nav": [
@@ -710,6 +720,10 @@
           "href": "/split-audio-for-transcription/"
         },
         {
+          "label": "Split MP3 for email",
+          "href": "/split-mp3-for-email/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         }
@@ -746,6 +760,7 @@
   "analyticsTags": {
     "ga4": "G-8RHQMCDH24",
     "clarity": "zpujq6vj0a",
+    "cloudflare": "6695a58c342c410d8870d8e4bdeadd7a",
     "gtm": "GTM-NLSKMTWW",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
