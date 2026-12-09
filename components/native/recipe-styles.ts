@@ -35,7 +35,7 @@ h2 { font-size: clamp(26px, 3vw, 36px); }
 h3 { font-size: 20px; }
 p { text-wrap: pretty; }
 a { color: var(--accent); }
-.skip { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
+.skip { position: fixed; left: 8px; top: 8px; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; z-index: 30; }
 	.skip:focus { position: fixed; left: 8px; top: 8px; width: auto; height: auto; clip: auto; clip-path: none; background: var(--surface); padding: 8px 12px; z-index: 30; }
 .site-header { background: var(--surface); position: sticky; top: 0; z-index: 4; width: 100%; margin: 0; left: 0; }
 .bar { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; min-height: 64px; display: flex; align-items: center; gap: 20px; }
@@ -97,7 +97,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .nav a[aria-current="page"]{background:var(--surface-alt)}
 .nav a:hover{background:var(--surface-alt)}
 .menu-btn{display:none;margin-left:auto;min-height:44px;min-width:44px;background:var(--surface-alt);border:0;border-radius:10px;font:inherit;padding:0 14px;cursor:pointer}
-.skip{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:8px;top:8px;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;z-index:30}
 	.skip:focus{position:fixed;left:8px;top:8px;width:auto;height:auto;clip:auto;clip-path:none;background:#fff;padding:8px;z-index:30}
 .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:min(1120px,calc(100% - 40px));max-width:none;margin:0 auto;padding:40px 0 16px;box-sizing:border-box}
 .foot a{display:block;color:var(--text);min-height:32px;padding:6px 0}
