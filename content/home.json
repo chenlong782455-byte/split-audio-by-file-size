@@ -55,7 +55,7 @@
     {
       "id": "size-and-limits",
       "title": "Read the receiver's limit",
-      "body": "The size rule comes from the place you're sending the files. Check whether its limit applies to each file, the whole submission, or both.",
+      "body": "To split audio by file size, choose a recording, set a maximum size per part and check the measured bytes after splitting. If you [split MP3 for email attachments](/split-mp3-for-email/), leave room for the message and its encoding. The size rule comes from the place you're sending the files. Check whether its limit applies to each file, the whole submission, or both.",
       "items": [
         {
           "title": "MB and MiB differ",
