@@ -187,14 +187,18 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     if (picked.length > FREE_LIMITS.files_per_run.free) {
       setDropped(picked.slice(0, 5));
       setLimitPrompt(hitLimit("files_per_run"));
-      if (inputRef.current) inputRef.current.value = "";
+      if (picked[0]) void take(picked[0]);
       return;
     }
-    const next = picked[0];
-    if (next) {
-      setLimitPrompt(null);
-      void take(next);
-    }
+    setDropped([]);
+    setLimitPrompt(null);
+    if (picked[0]) void take(picked[0]);
+  }
+
+  function continueWith(next: File) {
+    setDropped([]);
+    setLimitPrompt(null);
+    void take(next, validCap);
   }
 
   async function sample() {
@@ -415,22 +419,18 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         onDragLeave={() => setDrag(false)}
         onDrop={(event) => { event.preventDefault(); setDrag(false);
           const files = Array.from(event.dataTransfer.files);
-          if (files.length > FREE_LIMITS.files_per_run.free) {
-            setDropped(files.slice(0, 5));
-            setLimitPrompt(hitLimit("files_per_run"));
-            if (inputRef.current) inputRef.current.value = '';
-          } else choose(event.dataTransfer.files); }}
+          choose(event.dataTransfer.files); }}
       >
         {dropped.length > 1 ? (
           <div className="multi-drop" data-experiment="multi-drop-limit-20261206">
             <strong role="status">{ui.multiDropLimit}</strong>
-            <button type="button" className="button secondary" onClick={() => { if (dropped[0]) void take(dropped[0], validCap); }}>
+            <button type="button" className="button secondary" data-continue-one onClick={() => { if (dropped[0]) continueWith(dropped[0]); }}>
               {ui.continueOne}
             </button>
             <label htmlFor="dropped-recording">{ui.multiDropChoice}</label>
-            <select id="dropped-recording" defaultValue="" onChange={event => {
+            <select id="dropped-recording" data-multi-file-choice value="" onChange={event => {
               const selected = dropped[Number(event.target.value)];
-              if (selected) void take(selected, validCap);
+              if (selected) continueWith(selected);
             }}>
               <option value="" disabled>{ui.multiDropPlaceholder}</option>
               {dropped.map((item, index) => <option key={index} value={index}>{item.name}</option>)}

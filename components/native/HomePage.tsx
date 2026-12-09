@@ -1,6 +1,7 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import { uiStringsFor } from "../../lib/ui-strings";
+import "./funnel";
 import Splitter from "./Splitter";
 import { FaqList, ProseSection } from "./Prose";
 
