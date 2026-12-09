@@ -65,9 +65,9 @@ export function SiteFooter({ config }: Props) {
             {g.links.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
           </div>
         ))}
-      </div>
       <p className="foot-note">{config.footerNote}</p>
-      <a className="shipsite" href="https://shipsite.ai">Built with ShipSite</a>
+        <a className="shipsite" href="https://shipsite.ai">Built with ShipSite</a>
+      </div>
     </footer>
   );
 }
