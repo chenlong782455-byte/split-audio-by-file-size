@@ -60,7 +60,7 @@ export const en = {
   pause: "Pause",
   download: "Download",
   downloadPart: "Download",
-  downloadZip: "Download ZIP",
+  downloadZip: "Download all as ZIP",
   partOf: "Part {index} of {count}",
   of: "of",
   zipNote: "The ZIP can be larger than one part's limit.",

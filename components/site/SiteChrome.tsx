@@ -66,7 +66,7 @@ export function SiteFooter({ config }: Props) {
           </div>
         ))}
       </div>
-      <p className="note">{config.footerNote}</p>
+      <p className="foot-note">{config.footerNote}</p>
       <a className="shipsite" href="https://shipsite.ai">Built with ShipSite</a>
     </footer>
   );
