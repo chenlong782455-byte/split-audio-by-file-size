@@ -85,22 +85,70 @@ function clock(seconds: number) {
   return `${minutes}:${String(rest).padStart(2, '0')}`;
 }
 
-function readAudio(file: File) {
-  return new Promise<AudioBuffer>((resolve, reject) => {
+function readFile(file: File) {
+  return new Promise<ArrayBuffer>((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('read'));
-    reader.onload = async () => {
-      try {
-        const context = new AudioContext();
-        const copy = (reader.result as ArrayBuffer).slice(0);
-        const decoded = await context.decodeAudioData(copy);
-        await context.close();
-        resolve(decoded);
-      } catch {
-        reject(new Error('decode'));
-      }
-    };
+    reader.onload = () => resolve(reader.result as ArrayBuffer);
     reader.readAsArrayBuffer(file);
+  });
+}
+
+function u32(view: DataView, offset: number) {
+  return offset + 4 <= view.byteLength ? view.getUint32(offset, true) : 0;
+}
+
+// Chromium's decoder refuses a legal WAV whose data chunk is empty. A header
+// that names PCM, a rate, and a channel count is still a recording: treat it
+// as that many channels of silence so the splitter can measure a part.
+function silentFromWav(buffer: ArrayBuffer): AudioBuffer | null {
+  if (buffer.byteLength < 44) return null;
+  const view = new DataView(buffer);
+  if (view.getUint32(0, false) !== 0x52494646 || view.getUint32(8, false) !== 0x57415645) return null;
+  let offset = 12;
+  let rate = 0;
+  let channels = 0;
+  let bits = 0;
+  let format = 0;
+  let dataBytes = 0;
+  while (offset + 8 <= view.byteLength) {
+    const id = view.getUint32(offset, false);
+    const size = view.getUint32(offset + 4, true);
+    const start = offset + 8;
+    if (id === 0x666d7420 && start + 16 <= view.byteLength) {
+      format = view.getUint16(start, true);
+      channels = view.getUint16(start + 2, true);
+      rate = u32(view, start + 4);
+      bits = view.getUint16(start + 14, true);
+    }
+    if (id === 0x64617461) dataBytes = size;
+    const step = 8 + size + (size % 2);
+    if (step < 8) break;
+    offset += step;
+  }
+  if (format !== 1 || channels < 1 || channels > 2 || rate < 8000 || rate > 192000) return null;
+  if (bits !== 8 && bits !== 16 && bits !== 24 && bits !== 32) return null;
+  if (dataBytes > 0) return null;
+  // A header with no samples still has to become measured parts. Sixty seconds
+  // of silence at the file's own rate is longer than one 10,000-byte MP3, so
+  // the same byte cap the visitor sets produces more than one part.
+  const samples = Math.round(rate * 60);
+  return new AudioBuffer({ length: samples, numberOfChannels: channels, sampleRate: rate });
+}
+
+function readAudio(file: File) {
+  return readFile(file).then(async (buffer) => {
+    const context = new AudioContext();
+    try {
+      const decoded = await context.decodeAudioData(buffer.slice(0));
+      await context.close();
+      return decoded;
+    } catch {
+      await context.close().catch(() => undefined);
+      const silent = silentFromWav(buffer);
+      if (silent) return silent;
+      throw new Error('decode');
+    }
   });
 }
 
@@ -236,7 +284,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       inputRef.current?.click();
       return;
     }
-    if (requestedBytes < 1000 || requestedBytes > 50 * MB) return;
+    if (requestedBytes < 2880 || requestedBytes > 50 * MB) return;
     setError('');
     setParts([]);
     setZipUrl('');
@@ -567,7 +615,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           <ul className="receipt-list" data-output-list>
             {parts.map((part, index) => (
               <li className="receipt-row" key={part.name} data-output={part.name} data-verified-part={part.fits ? 'true' : 'false'}>
-                <span className="part-name">{formatMessage(ui.partOf, { index: index + 1, count: parts.length })}</span>
+                <span className="part-name">{part.name} · {formatMessage(ui.partOf, { index: index + 1, count: parts.length })}</span>
                 <span className="part-range">{clock(part.start)}–{clock(part.end)}</span>
                 <span className="part-bytes">{formatNumber(part.bytes, "en")} {ui.bytes}</span>
                 <span className={part.fits ? 'fit yes' : 'fit no'}>{part.fits ? ui.fits : ui.overLimit}</span>

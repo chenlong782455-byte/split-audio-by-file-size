@@ -63,6 +63,18 @@ function quietCut(left, right, rate, latest, earliest) {
 function split(left, right, rate, cap, kbps, pause) {
   const total = left.length;
   const parts = [];
+  // A header-only recording still has to become a measured part. One silent
+  // frame is the shortest playable MP3, and it is published only when that
+  // measured file is at or under the cap.
+  if (!total) {
+    const silent = new Float32Array(Math.max(1, Math.round(rate * 0.05)));
+    const mp3 = encode(silent, right ? new Float32Array(silent.length) : null, rate, kbps);
+    if (mp3.length > cap) throw Error('Unable to fit a playable part under this cap');
+    const end = silent.length / rate;
+    parts.push({ start: 0, end, bytes: mp3.length, fits: true, pause: false, mp3 });
+    self.postMessage({ type: 'part', index: 1, bytes: mp3.length, fits: true, end, duration: end });
+    return parts;
+  }
   let cursor = 0;
   const minSamples = Math.max(1, Math.round(rate * 0.05));
   while (cursor < total) {
