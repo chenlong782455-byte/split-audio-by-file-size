@@ -2,10 +2,10 @@ import rawSiteConfig from './site-config.json';
 
 declare global {
   interface Window {
-    gtag?: (...args: ['js', Date] | ['config', string] | ['event', string, EventProps]) => void;
-    dataLayer?: (EventProps | IArguments)[];
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
     plausible?: (name: string, options: { props: EventProps }) => void;
-    clarity?: { (command: 'event' | 'set', name: string, value?: string): void; q?: IArguments[] };
+    clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
     __shipsiteEvents?: Array<{ name: string; path: string; at: string }>;
   }
 }
