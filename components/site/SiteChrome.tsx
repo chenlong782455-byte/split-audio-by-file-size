@@ -13,28 +13,28 @@ export function SiteHeader({ config, route, currentPath }: Props) {
   return (
     <>
     <a className="skip" href="#main">Skip to content</a>
-    <header className="site-header">
+    <header className="site-header" style={{ background: "#fff9fb", color: "#301321" }}>
       <div className="bar">
-        <a href="/" className="brand">
+        <a href="/" className="brand" style={{ color: "#301321", background: "transparent" }}>
           <img src={config.brandLogo || "/brand/logo.svg"} alt="" width={28} height={28} />
           <span>{config.brandName}</span>
         </a>
-        <nav className="desk" aria-label="Primary">
+        <nav className="desk" aria-label="Primary" style={{ background: "#fff9fb", color: "#301321" }}>
           {config.nav.map((n) => (
-            <a href={n.href} key={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
+            <a href={n.href} key={n.href} style={{ color: "#301321", background: "#fff9fb" }} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
           ))}
           {guides.length ? (
             <details className="guides">
               <summary>Guides</summary>
               <div>
                 {guides.map((n) => (
-                  <a href={n.href} key={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
+                  <a href={n.href} key={n.href} style={{ color: "#301321", background: "#fff9fb" }} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
                 ))}
               </div>
             </details>
           ) : null}
         </nav>
-        <a className="header-cta" href="/#tool">Split recording</a>
+        <a className="header-cta" href="/#tool" style={{ color: "#301321", background: "#fff9fb" }}>Split recording</a>
         <button type="button" className="menu-btn" aria-expanded={open} aria-controls="phone-menu" onClick={() => setOpen((v) => !v)}>
           {open ? "Close" : "Menu"}
         </button>
@@ -42,12 +42,12 @@ export function SiteHeader({ config, route, currentPath }: Props) {
       {open ? (
         <nav id="phone-menu" className="phone-menu" aria-label="Mobile">
           {config.nav.map((n) => (
-            <a href={n.href} key={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
+            <a href={n.href} key={n.href} style={{ color: "#301321", background: "#fff9fb" }} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
           ))}
           {guides.map((n) => (
-            <a href={n.href} key={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
+            <a href={n.href} key={n.href} style={{ color: "#301321", background: "#fff9fb" }} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
           ))}
-          <a href="/contact/">Contact</a>
+          <a href="/contact/" style={{ color: "#301321", background: "#fff9fb" }}>Contact</a>
         </nav>
       ) : null}
     </header>
