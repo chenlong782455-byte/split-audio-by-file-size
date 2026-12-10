@@ -154,6 +154,11 @@ function readAudio(file: File) {
 
 export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const chooseRef = useRef<(list: FileList | null) => void>((list) => {
+    const next = list?.[0];
+    if (next) void take(next);
+  });
   const workerRef = useRef<Worker | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const startRef = useRef(false);
@@ -163,6 +168,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const [buffer, setBuffer] = useState<AudioBuffer | null>(null);
   const [dropped, setDropped] = useState<File[]>([]);
   const [drag, setDrag] = useState(false);
+  const [bandDrop, setBandDrop] = useState(false);
   const [cap, setCap] = useState('25000000');
   const [unit, setUnit] = useState<Unit>('MB');
   const [kbps, setKbps] = useState(128);
@@ -191,6 +197,50 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
     workerRef.current?.terminate();
     parts.forEach((part) => URL.revokeObjectURL(part.url));
     if (zipUrl) URL.revokeObjectURL(zipUrl);
+  }, []);
+
+  // The title sits beside the tool on a pink band. Visitors click that empty
+  // band expecting an upload, so the band opens the same file picker and
+  // accepts a drop. The tool itself, buttons, fields and links stay as they are.
+  useEffect(() => {
+    const root = stageRef.current?.closest("section.first");
+    if (!(root instanceof HTMLElement)) return;
+    const openFromBand = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("a, button, input, select, textarea, label, .splitter, summary")) return;
+      event.preventDefault();
+      inputRef.current?.click();
+    };
+    const allowDrop = (event: DragEvent) => {
+      if (!event.dataTransfer?.types.includes("Files")) return;
+      event.preventDefault();
+      setBandDrop(true);
+    };
+    const leaveBand = (event: DragEvent) => {
+      const next = event.relatedTarget;
+      if (next instanceof Node && root.contains(next)) return;
+      setBandDrop(false);
+    };
+    const dropOnBand = (event: DragEvent) => {
+      if (!event.dataTransfer?.files.length) return;
+      const target = event.target;
+      if (target instanceof Element && target.closest(".drop-zone")) return;
+      event.preventDefault();
+      setBandDrop(false);
+      chooseRef.current(event.dataTransfer.files);
+    };
+    root.addEventListener("click", openFromBand);
+    root.addEventListener("dragover", allowDrop);
+    root.addEventListener("dragleave", leaveBand);
+    root.addEventListener("drop", dropOnBand);
+    return () => {
+      root.removeEventListener("click", openFromBand);
+      root.removeEventListener("dragover", allowDrop);
+      root.removeEventListener("dragleave", leaveBand);
+      root.removeEventListener("drop", dropOnBand);
+    };
   }, []);
 
   function worker() {
@@ -231,6 +281,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   }
 
   function choose(list: FileList | null) {
+    chooseRef.current = choose;
     const picked = Array.from(list ?? []);
     if (picked.length > FREE_LIMITS.files_per_run.free) {
       setDropped(picked.slice(0, 5));
@@ -461,7 +512,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const stage = phase === 'reading' ? ui.reading : phase === 'encoding' ? ui.encoding : phase === 'verifying' ? ui.verifying : phase === 'packing' ? ui.packing : '';
 
   return (
-    <div className="splitter" id="splitter" data-capability="split-recording" data-operation="split-recording" data-tool="split-recording">
+    <div className={`splitter${bandDrop ? " band-drop" : ""}`} id="splitter" data-capability="split-recording" data-operation="split-recording" data-tool="split-recording" ref={stageRef}>
       <div className="tool-form">
       <div
         className={`drop-zone${drag ? ' drag-over' : ''}`}

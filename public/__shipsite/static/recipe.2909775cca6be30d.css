@@ -123,6 +123,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 	}
 .page{width:100%;max-width:none;margin:0;padding:24px 0;box-sizing:border-box}
 .lede{font-size:18px;line-height:1.5;max-width:68ch}
+section.first{cursor:pointer}
+section.first .splitter,section.first a,section.first button,section.first input,section.first select,section.first label{cursor:auto}
+section.first:has(.band-drop){outline:3px dashed var(--accent);outline-offset:-6px}
 h1{font-size:clamp(32px,4vw,48px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}
 h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
 .prose{max-width:72ch;font-size:17px;line-height:1.55}

@@ -26,6 +26,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-10 · Header nav ink #301321 on #301321 in dark scheme comes from the browser painting header.site-header the same colour as its text; force a light bar (#fff9fb) and #301321 ink with color-scheme:light on the header, in recip — why: Live check measured Audio Splitter, Pricing, Contact and Transcript links at 1.00:1 on / in dark scheme. CSS variables alone did not stop the paint. (from run_1b1219b9-d74)
 - 2026-12-09 · The skip link must stay on-screen at left 8px and be clipped to 1px until focus. A large negative left (left:-9999px) is measured as a 10000px overflow past the screen edge. — why: QA alignment treats a negative left offset as escaped content on every page at 1440 and 390. (from run_11483c36-3b5)
 - 2026-12-06 · 在付费套餐开卖之前，本站无法登记转化实验：平台要求实验盯的数字（价格浏览率、结账率、付费率）先真实存在。开卖前不要自行发起转化类改动；除非站长明说按普通改动直接改。 — why: 2026-12-06 转化轮次中同一登记被拒绝三次（实验 pricing-cta-cleanup，清理定价页四个重复的「即将开放」死按钮），记下原因避免以后重复。 (from dijiang:turn_846ac1093d15437ea1c3)
 - 2026-12-06 · The site-level add-page internal-link check reads each page's own copy file (content/*.json), not the rendered page or the page component: a cross-link added only in a components/native/*.tsx file fails add_page_link_mis — why: Turn-3 run_build_check failed add_page_link_missing on /pricing/ although the rendered page and PricingPage.tsx carried the link; adding the sentence to content/pricing.json's FAQ answer (+ schema) made turn-4 run_build_check pass, so the trap cost one of the  (from run_acfc1d87-6f0)
