@@ -57,7 +57,7 @@ export function SiteHeader({ config, route, currentPath }: Props) {
 
 export function SiteFooter({ config }: Props) {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" style={{ background: "#301321", color: "#fff9fb" }}>
       <div className="foot">
         {(config.footerGroups ?? []).map((g) => (
           <div key={g.title}>
