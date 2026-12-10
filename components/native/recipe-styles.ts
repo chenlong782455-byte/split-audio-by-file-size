@@ -27,8 +27,8 @@ export const recipeStyles = `:root {
   --radius: 16px;
   --radius-control: 10px;
 }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--background); color: var(--text); font: 17px/1.55 var(--font); }
+html { scroll-behavior: smooth; color-scheme: light; }
+body { margin: 0; background: var(--background); color: var(--text); font: 17px/1.55 var(--font); color-scheme: light; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.08; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(34px, 4.4vw, 56px); }
 h2 { font-size: clamp(26px, 3vw, 36px); }
@@ -45,11 +45,11 @@ a { color: var(--accent); }
 .nav a { color: var(--text); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
 .menu-button { display: none; }
-.site-footer { background: var(--text); color: var(--surface); padding: 40px 0 28px; }
-.site-footer a { color: var(--surface); }
+.site-footer { background: #301321; color: #fff9fb; padding: 40px 0 28px; color-scheme: light; }
+	.site-footer a, .site-footer a:hover, .site-footer a:visited, .site-footer strong, .site-footer p { color: #fff9fb; }
 .foot { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .foot strong { display: block; margin-bottom: 8px; }
-.foot a { display: block; padding: 6px 0; text-decoration: none; }
+.foot a { display: block; padding: 6px 0; text-decoration: none; color: #fff9fb; }
 .foot a:hover { text-decoration: underline; }
 .smallprint { width: min(var(--container), calc(100% - 32px)); margin: 24px auto 0; font-size: 14px; }
 .tool { background: var(--surface); border-radius: var(--radius); padding: 20px; display: grid; gap: 14px; }
@@ -100,8 +100,24 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .skip{position:fixed;left:8px;top:8px;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;z-index:30}
 	.skip:focus{position:fixed;left:8px;top:8px;width:auto;height:auto;clip:auto;clip-path:none;background:#fff;padding:8px;z-index:30}
 .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:min(1120px,calc(100% - 40px));max-width:none;margin:0 auto;padding:40px 0 16px;box-sizing:border-box}
-.foot a{display:block;color:var(--text);min-height:32px;padding:6px 0}
-.foot-note{width:min(1120px,calc(100% - 40px));max-width:none;margin:0 auto;padding:0 0 32px;color:var(--text-muted);box-sizing:border-box}
+.foot a{display:block;color:#fff9fb;min-height:32px;padding:6px 0}
+		.foot-note{width:100%;max-width:none;margin:0;padding:0;color:#fff9fb;box-sizing:border-box}
+			.foot a.shipsite{display:block;width:auto;margin:12px 0 0;max-width:none;color:#fff9fb}
+	.desk{display:flex;align-items:center;gap:8px;margin-left:8px}
+	.desk a,.guides summary,.header-cta{color:var(--text);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:10px 12px;border-radius:10px;background:transparent}
+	.desk a[aria-current="page"],.desk a:hover,.guides summary:hover,.header-cta:hover{background:var(--surface-alt)}
+	.guides{position:relative}
+	.guides summary{cursor:pointer;list-style:none}
+	.guides summary::-webkit-details-marker{display:none}
+	.guides div{position:absolute;top:100%;left:0;min-width:220px;background:var(--surface);border-radius:12px;padding:8px;display:grid;box-shadow:0 8px 24px #30132133}
+	.guides div a{color:var(--text);display:block}
+	.header-cta{margin-left:auto;font-weight:650}
+	.phone-menu{display:none}
+	@media(max-width:800px){
+	  .desk{display:none}
+	  .phone-menu{display:flex;flex-direction:column;background:var(--surface);padding:12px 16px}
+	  .phone-menu a{color:var(--text);text-decoration:none;min-height:44px;display:flex;align-items:center}
+	}
 .page{width:100%;max-width:none;margin:0;padding:24px 0;box-sizing:border-box}
 .lede{font-size:18px;line-height:1.5;max-width:68ch}
 h1{font-size:clamp(32px,4vw,48px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}

@@ -61,7 +61,7 @@
     {
       "id": "submit",
       "title": "Submit and reconcile",
-      "body": "Compare the exported byte counts with the service's cap before sending. Once submitted, match the service's job list against your manifest before retrying any file. For delivery through a mailbox, use the [email attachment guide](/split-mp3-for-email/)."
+      "body": "Compare the exported byte counts with the service's cap before sending. Once submitted, match the service's job list against your manifest before retrying any file. For delivery through a mailbox, use the [email attachment guide](/split-mp3-for-email/). When Whisper rejects a recording over 25 MB, follow the [Whisper 25 MB guide](/split-audio-under-25mb-for-whisper/)."
     }
   ],
   "faq": [

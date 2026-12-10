@@ -268,6 +268,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/split-audio-under-25mb-for-whisper/",
+      "contentKey": "split-audio-under-25mb-for-whisper",
+      "role": "guide",
+      "title": "Split Audio Under 25 MB for Whisper",
+      "description": "A recording over 25 MB is rejected by Whisper. Treat 25 MB as 25,000,000 bytes, set that cap on the original file, and check each numbered part before upload.",
+      "index": true,
+      "navLabel": "Whisper 25 MB",
+      "lastModified": "2026-12-10",
+      "canonical": "/split-audio-under-25mb-for-whisper/"
     }
   ],
   "nav": [
@@ -291,6 +302,10 @@
         {
           "label": "Email Guide",
           "href": "/split-mp3-for-email/"
+        },
+        {
+          "label": "Whisper 25 MB",
+          "href": "/split-audio-under-25mb-for-whisper/"
         }
       ]
     }
@@ -950,6 +965,10 @@
         {
           "label": "Email Guide",
           "href": "/split-mp3-for-email/"
+        },
+        {
+          "label": "Whisper 25 MB",
+          "href": "/split-audio-under-25mb-for-whisper/"
         }
       ]
     },

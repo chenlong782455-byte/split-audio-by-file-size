@@ -1,0 +1,58 @@
+{
+  "title": "Split Audio Under 25 MB for Whisper",
+  "description": "A recording over 25 MB is rejected by Whisper. Treat 25 MB as 25,000,000 bytes, set that cap on the original file, and check each numbered part before upload.",
+  "h1": "When Whisper rejects a recording over 25 MB",
+  "heroText": "The file was turned away for size. Set an exact byte cap, split once, and check each part before you upload again.",
+  "ctas": [
+    {
+      "label": "Set the cap",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "byte-cap",
+      "title": "Read the rejection as bytes",
+      "body": "Whisper and the OpenAI transcription API reject an upload over 25 MB. On this page, 25 MB means 25,000,000 bytes, not a file manager’s rounded MB or MiB label."
+    },
+    {
+      "id": "set-the-cap",
+      "title": "Set the cap on the original",
+      "body": "On the splitter, set the file-size cap at or below that byte count. Start from the original recording, not from an already exported part."
+    },
+    {
+      "id": "local-processing",
+      "title": "Keep the split on this device",
+      "body": "Splitting stays in the browser as local processing and does not upload the recording. A tight browser-memory estimate only warns. This page does not promise every device can finish every length, or that parts meet any other receiver limit."
+    },
+    {
+      "id": "check-before-upload",
+      "title": "Check the parts before upload",
+      "body": "Review the finished set before you send it.",
+      "items": [
+        {
+          "title": "Check actual bytes",
+          "body": "Check each finished part’s actual bytes against the cap you set."
+        },
+        {
+          "title": "Keep the numbers in order",
+          "body": "Keep numbered parts in order so the interview plays as it was recorded."
+        },
+        {
+          "title": "Download the set",
+          "body": "Use download all for the set."
+        },
+        {
+          "title": "Listen across one join",
+          "body": "Listen across one join so a word is not lost. Play the end of one numbered part straight into the start of the next."
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "Prepare the files, then hand them on",
+      "body": "This page only prepares MP3 files for that size cap and does not transcribe. For the handoff, follow the [transcription guide](/split-audio-for-transcription/). When the mailbox is the limit, follow the [email guide](/split-mp3-for-email/). Open the [splitter](/) to set the cap."
+    }
+  ]
+}

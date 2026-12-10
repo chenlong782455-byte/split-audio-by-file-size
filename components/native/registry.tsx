@@ -28,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": LegalPage,
   "/refund/": LegalPage,
   "/split-audio-for-transcription/": GuidePage,
+  "/split-audio-under-25mb-for-whisper/": GuidePage,
   "/split-mp3-for-email/": GuidePage,
   "/terms/": LegalPage,
 };

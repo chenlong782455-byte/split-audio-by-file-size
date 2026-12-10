@@ -3,7 +3,11 @@ import type { NativeRouteProps } from "./registry";
 import { FaqList, ProseSection } from "./Prose";
 
 export default function GuidePage(p: NativeRouteProps) {
-  const verb = p.route.path.includes("email") ? "Split an MP3 for email" : "Split audio for transcription";
+  const verb = p.route.path.includes("email")
+    ? "Split an MP3 for email"
+    : p.route.path.includes("whisper")
+      ? "Split under the Whisper limit"
+      : "Split audio for transcription";
   return (
     <>
       <SiteHeader {...p} />

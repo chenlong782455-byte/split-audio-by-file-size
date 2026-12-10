@@ -26,7 +26,7 @@
         },
         {
           "title": "Start below the cap",
-          "body": "For a hypothetical 10 MB whole-message cap, start with a part limit of 7 MB and send a test. This is a planning example, not a limit for any provider or a delivery guarantee."
+          "body": "For a hypothetical 10 MB whole-message cap, start with a part limit of 7 MB and send a test. This is a planning example, not a limit for any provider or a delivery guarantee. A Whisper rejection of a recording over 25 MB is a different cap: follow the [Whisper 25 MB guide](/split-audio-under-25mb-for-whisper/)."
         }
       ]
     },
