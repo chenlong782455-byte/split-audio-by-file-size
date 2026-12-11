@@ -5,13 +5,14 @@ import type { UiStrings } from '../../lib/ui-strings';
 import { formatMessage, formatNumber } from '../../lib/ui-strings';
 import { track } from '../../lib/analytics';
 
-// Free-tier facts from the site's own records (site-truth). Batch numbers are
-// what the prompt names, never a checkout.
+// Contract allowances (pricing.md): Free 1 recording, no saved presets, no monthly
+// batch. Batch is the entry offer at $3/month: 5 recordings, 5 presets, 40 files
+// a month. Studio is 20, 20, and 160. Never a checkout while sales are closed.
 const FREE_LIMITS = {
   files_per_run: { free: 1, batch: 5 },
   batch_files_per_month: { free: 0, batch: 40 },
   saved_presets: { free: 0, batch: 5 },
-  metered_units_per_month: { free: 0, batch: "the paid allowance" },
+  metered_units_per_month: { free: 0, batch: 40 },
 } as const;
 
 type LimitId = keyof typeof FREE_LIMITS;
@@ -19,19 +20,19 @@ type LimitId = keyof typeof FREE_LIMITS;
 const LIMIT_COPY: Record<LimitId, { title: string; body: string }> = {
   files_per_run: {
     title: "Free splits one recording at a time",
-    body: "You added more than one file. Free handles 1 file per run. Batch handles 5. Paid plans are coming soon.",
+    body: "You added more than one file. Free handles 1 recording, with no saved presets and no monthly batch. Batch handles 5 recordings, 5 saved presets, and 40 files a month. Get Batch — $3/month.",
   },
   batch_files_per_month: {
     title: "Free has no monthly batch",
-    body: "A monthly batch is not on the free split. Free is 0 batch files per month. Batch is 40. Paid plans are coming soon.",
+    body: "Free handles 1 recording, with no saved presets and no monthly batch. Batch handles 5 recordings, 5 saved presets, and 40 files a month. Get Batch — $3/month.",
   },
   saved_presets: {
-    title: "Free does not save presets",
-    body: "Saving this cap is not on the free split. Free keeps 0 saved presets. Batch keeps 5. Paid plans are coming soon.",
+    title: "Free does not include saved presets",
+    body: "Free handles 1 recording, with no saved presets and no monthly batch. Batch handles 5 recordings, 5 saved presets, and 40 files a month. Get Batch — $3/month.",
   },
   metered_units_per_month: {
-    title: "Free has no metered allowance",
-    body: "A metered run is not on the free split. Free is 0 metered units per month. Batch has the paid allowance. Paid plans are coming soon.",
+    title: "Free has no monthly batch",
+    body: "Free handles 1 recording, with no saved presets and no monthly batch. Batch handles 5 recordings, 5 saved presets, and 40 files a month. Get Batch — $3/month.",
   },
 };
 
@@ -516,11 +517,26 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       <div className="tool-form">
       <div
         className={`drop-zone${drag ? ' drag-over' : ''}`}
+        role="button"
+        tabIndex={0}
+        aria-label={ui.chooseFile}
         onDragOver={(event) => { event.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
         onDrop={(event) => { event.preventDefault(); setDrag(false);
-          const files = Array.from(event.dataTransfer.files);
           choose(event.dataTransfer.files); }}
+        onClick={(event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          if (target.closest("a, select, textarea, label")) return;
+          const control = target.closest("button, input");
+          if (control && control !== event.currentTarget && !control.classList.contains("file-button") && control.getAttribute("type") !== "file") return;
+          inputRef.current?.click();
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          inputRef.current?.click();
+        }}
       >
         {dropped.length > 1 ? (
           <div className="multi-drop" data-experiment="multi-drop-limit-20261206">
@@ -537,6 +553,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
               {dropped.map((item, index) => <option key={index} value={index}>{item.name}</option>)}
             </select>
             <button className="text-link" type="button" onClick={() => inputRef.current?.click()}>{ui.multiDropReselect}</button>
+            <a className="upgrade-link" href="/pricing/" data-shipsite-cta data-shipsite-moment="multi-drop" data-shipsite-offer="batch">{ui.multiDropPlans}</a>
           </div>
         ) : (<>
         <img src="/images/cut-ribbon.png" alt="" className="ribbon"/><strong>{ui.dropRecording}</strong>
@@ -632,7 +649,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         >
           <strong>{limitPrompt.title}</strong>
           <p>{limitPrompt.body}</p>
-          <a className="upgrade-link" href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="batch" data-shipsite-reason={limitPrompt.id}>See plans</a>
+          <a className="upgrade-link" href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="batch" data-shipsite-reason={limitPrompt.id}>{ui.entryOffer}</a>
         </div>
       )}
       {busy && (

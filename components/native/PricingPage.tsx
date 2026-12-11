@@ -48,13 +48,13 @@ export default function PricingPage(p: NativeRouteProps) {
   const plans = p.content.sections.find((s) => s.id === "plans");
   const rest = p.content.sections.filter((s) => s.id !== "plans");
   const cards = [
-    { name: "Free", price: "$0", period: "no charge", note: "Prepare an individual recording without signing in.", cta: "Use the free splitter", href: "/", recommended: false, offer: "" },
+    { name: "Free", price: "$0", period: "no charge", note: "1 recording per run. Saved presets and monthly batch are not included.", cta: "Use the free splitter", href: "/", recommended: false, offer: "" },
     yearly
-      ? { name: "Batch", price: "$2.50", period: "a month, billed $30 yearly", note: "Save about 17%. Reuse the same workflow throughout the year.", cta: "Coming soon", href: "", recommended: true, offer: "batch-yearly" }
-      : { name: "Batch", price: "$3", period: "billed monthly", note: "Prepare a set of recordings without repeating the same steps.", cta: "Coming soon", href: "", recommended: true, offer: "batch-monthly" },
+      ? { name: "Batch", price: "Get Batch — $3/month", period: "Yearly is $30 a year, about $2.50 a month, about 17% less.", note: "5 recordings, 5 saved presets, and 40 files a month.", cta: "Get Batch — $3/month", href: "", recommended: true, offer: "batch-yearly" }
+      : { name: "Batch", price: "Get Batch — $3/month", period: "billed monthly", note: "5 recordings, 5 saved presets, and 40 files a month.", cta: "Get Batch — $3/month", href: "", recommended: true, offer: "batch-monthly" },
     yearly
-      ? { name: "Studio", price: "$4.17", period: "a month, billed $50 yearly", note: "Save about 17%. Choose one annual bill for recurring larger sets.", cta: "Coming soon", href: "", recommended: false, offer: "studio-yearly" }
-      : { name: "Studio", price: "$5", period: "billed monthly", note: "Prepare larger sets without breaking them into small batches.", cta: "Coming soon", href: "", recommended: false, offer: "studio-monthly" },
+      ? { name: "Studio", price: "Get Batch — $3/month", period: "Studio yearly is $50 a year, about $4.17 a month.", note: "20 recordings, 20 saved presets, and 160 files a month. The entry offer is Batch at $3/month.", cta: "Get Batch — $3/month", href: "", recommended: false, offer: "studio-yearly" }
+      : { name: "Studio", price: "Get Batch — $3/month", period: "Studio is $5 billed monthly.", note: "20 recordings, 20 saved presets, and 160 files a month. The entry offer is Batch at $3/month.", cta: "Get Batch — $3/month", href: "", recommended: false, offer: "studio-monthly" },
   ];
   return (
     <>

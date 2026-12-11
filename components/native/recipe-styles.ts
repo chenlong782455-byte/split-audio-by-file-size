@@ -57,7 +57,9 @@ a { color: var(--accent); }
 .smallprint { width: min(var(--container), calc(100% - 32px)); margin: 24px auto 0; font-size: 14px; }
 .tool { background: var(--surface); border-radius: var(--radius); padding: 20px; display: grid; gap: 14px; }
 .drop { border: 2px dashed var(--accent); border-radius: var(--radius); padding: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-.drop.drag-over { background: var(--accent-soft); border-style: solid; }
+.drop.drag-over, .drop-zone.drag-over { background: var(--accent-soft); border-style: solid; }
+	.drop-zone { border: 2px dashed var(--accent); border-radius: var(--radius); padding: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; cursor: pointer; }
+	.drop-zone .ribbon, .ribbon { pointer-events: none; }
 .choose, .button, .play-button { min-height: 44px; border-radius: var(--radius-control); border: 2px solid var(--accent); background: var(--surface); color: var(--accent); font: 600 16px/1 var(--font); padding: 0 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .choose:hover, .button:hover, .play-button:hover { background: var(--accent-soft); }
 .choose:active, .button:active, .play-button:active { background: #e3b3c6; }
