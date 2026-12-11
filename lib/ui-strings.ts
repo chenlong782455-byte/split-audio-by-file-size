@@ -1,6 +1,7 @@
 // Visitor-facing words written by the site's own components.
 export const en = {
   capRange: "Enter a whole number from 2,880 to 4,294,967,295 bytes.",
+  rangeWarn: "This limit is outside the suggested range (about 25 MB per part, and at least 2,880 bytes). Splitting will still run and measure every part against this limit. A limit near 25 MB usually fits an email attachment; a much smaller one makes many short parts, and a much larger one may be rejected by the recipient.",
   brandTagline: "Whole recording. Sendable parts.",
   menu: "Menu",
   closeMenu: "Close menu",

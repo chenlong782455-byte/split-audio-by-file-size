@@ -188,7 +188,8 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const busy = phase === 'reading' || phase === 'encoding' || phase === 'verifying' || phase === 'packing';
   const bytes = Number(cap);
   const validCap = Number.isSafeInteger(bytes) && bytes >= 2880 && bytes <= 4294967295;
-  const capError = validCap ? '' : ui.capRange;
+  const suggested = validCap && bytes >= 2880 && bytes <= 25 * 1000 * 1000;
+  const capError = !validCap ? ui.capRange : !suggested ? ui.rangeWarn : '';
   const ready = Boolean(file) && validCap && !busy;
   const estimateCount = buffer ? Math.max(1, Math.ceil((buffer.duration * kbps * 1000) / 8 / bytes)) : 0;
   const estimateSeconds = buffer && estimateCount ? buffer.duration / estimateCount : 0;
@@ -335,7 +336,9 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       inputRef.current?.click();
       return;
     }
-    if (requestedBytes < 2880 || requestedBytes > 50 * MB) return;
+    // A readable number outside the suggested range still splits. Only a value
+    // the encoder cannot use (not a finite byte count in range) stops here.
+    if (!Number.isFinite(requestedBytes) || requestedBytes < 2880 || requestedBytes > 4294967295) return;
     setError('');
     setParts([]);
     setZipUrl('');
@@ -516,6 +519,20 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       <div className="tool-form">
       <div
         className={`drop-zone${drag ? ' drag-over' : ''}`}
+        role="button"
+        tabIndex={0}
+        aria-label={ui.chooseFile}
+        onClick={(event) => {
+          const target = event.target;
+          // Ribbons and empty space open the picker. Real controls inside the zone keep their own clicks.
+          if (target instanceof Element && target.closest('button, a, select, input, label')) return;
+          inputRef.current?.click();
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          inputRef.current?.click();
+        }}
         onDragOver={(event) => { event.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
         onDrop={(event) => { event.preventDefault(); setDrag(false);
@@ -591,10 +608,14 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           className="primary-action primary"
           type="button"
           data-tool-primary
-          aria-disabled={!ready}
+          aria-busy={busy ? "true" : undefined}
           onClick={() => {
-            if (ready) { void run(); return; }
+            // An estimate or a cap outside the suggested range only warns. The visitor decides.
+            // A second click while a split is already running does not start another one.
+            if (busy) return;
+            if (file && Number.isFinite(bytes) && bytes >= 2880 && bytes <= 4294967295) { void run(); return; }
             if (file && phase === "reading") { startRef.current = true; return; }
+            if (file && phase === "error") return;
             inputRef.current?.click();
           }}
         >
