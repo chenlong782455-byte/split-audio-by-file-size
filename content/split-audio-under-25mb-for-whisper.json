@@ -52,7 +52,7 @@
     {
       "id": "handoff",
       "title": "Prepare the files, then hand them on",
-      "body": "This page only prepares MP3 files for that size cap and does not transcribe. For the handoff, follow the [transcription guide](/split-audio-for-transcription/). When the mailbox is the limit, follow the [email guide](/split-mp3-for-email/). Open the [splitter](/) to set the cap."
+      "body": "This page only prepares MP3 files for that size cap and does not transcribe. For the handoff, follow the [transcription guide](/split-audio-for-transcription/). When the mailbox is the limit, follow the [email guide](/split-mp3-for-email/). Open the [splitter](/) to set the cap. After the parts are under the cap, [split audio for transcription](/split-audio-for-transcription/) by mapping each part's zero-based transcript back onto the source start."
     }
   ]
 }

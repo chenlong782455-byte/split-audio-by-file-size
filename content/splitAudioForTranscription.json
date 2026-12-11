@@ -1,6 +1,6 @@
 {
-  "title": "Split Audio for Transcription | Split Audio By File Size",
-  "description": "Split audio for transcription, check the parts and submit a complete recording in order.",
+  "title": "Split Audio for Transcription in Size-Capped Parts",
+  "description": "Split a long recording into MP3 parts under the byte cap, then map each part's transcript back to the original timeline.",
   "h1": "Split Audio for Transcription: Guide",
   "heroText": "Split audio for transcription when a full interview or meeting will not fit the receiving service. Prepare one ordered set so the transcript can follow the original conversation.",
   "ctas": [
@@ -62,6 +62,50 @@
       "id": "submit",
       "title": "Submit and reconcile",
       "body": "Compare the exported byte counts with the service's cap before sending. Once submitted, match the service's job list against your manifest before retrying any file. For delivery through a mailbox, use the [email attachment guide](/split-mp3-for-email/). When Whisper rejects a recording over 25 MB, follow the [Whisper 25 MB guide](/split-audio-under-25mb-for-whisper/)."
+    },
+    {
+      "id": "map-timeline",
+      "title": "Map each part back to the source timeline",
+      "body": "A transcription service often starts every file at zero, so a mark inside one part is not yet a time on the original recording. The audit note already says to record where each part starts. The missing step is the sum: take the zero-based time in that part's transcript and add the start time this splitter printed for the same part.",
+      "steps": [
+        {
+          "title": "Copy each part's start",
+          "body": "After you split audio for transcription, the result lists a start time for every numbered part. Write that start beside the part number before you upload, using the same clock the page shows."
+        },
+        {
+          "title": "Add the zero-based mark",
+          "body": "When the transcript of a part says a line is at some time from the start of that file, add the part's start. The line's place on the source is that sum, not the time printed in the transcript alone."
+        },
+        {
+          "title": "Do it for every part",
+          "body": "Repeat the addition for each file. Part one starts at the beginning of the recording, so its transcript times already match the source. Later parts shift by whatever start the result showed for that file."
+        }
+      ]
+    },
+    {
+      "id": "cross-join",
+      "title": "Note a sentence that crosses a join",
+      "body": "A sentence can begin in one part and finish in the next. Each transcript still starts at zero, so the two halves look like two topics unless you mark the join.",
+      "steps": [
+        {
+          "title": "Find the broken sentence",
+          "body": "Read the last line of one part's transcript against the first line of the next. If they are one sentence, write the part numbers and both zero-based times in the delivery note."
+        },
+        {
+          "title": "Place both halves on the source",
+          "body": "Add each half's zero-based time to its own part start. The two source times sit next to each other on the original recording, which is how a reviewer hears them as one sentence."
+        }
+      ]
+    },
+    {
+      "id": "check-bytes",
+      "title": "Check bytes before you send",
+      "body": "A split large audio file for transcription is only ready when every finished part is at or under the byte cap the service named. Compare the byte count beside each file with that cap, not a rounded label in a file manager. A part over the cap goes back to the original recording at a lower cap, not through another split of the exported file."
+    },
+    {
+      "id": "next-recording",
+      "title": "Split the next recording",
+      "body": "Free prepares one recording per run. When this set is downloaded and the timeline note is written, open the splitter again for the next interview. A second file in the same run is where the free tier stops: Batch is the plan that handles more than one recording at a time, and paid plans are coming soon."
     }
   ],
   "faq": [
@@ -80,7 +124,7 @@
       "Article",
       "FAQPage"
     ],
-    "headline": "Split Audio for Transcription",
+    "headline": "Split Audio for Transcription in Size-Capped Parts",
     "url": "https://audiosizesplit.app/split-audio-for-transcription/",
     "mainEntity": [
       {

@@ -95,7 +95,7 @@
         },
         {
           "title": "Plan for separate transcripts",
-          "body": "The download is audio, not text. The [transcription preparation guide](/split-audio-for-transcription/) explains how to handle the pieces when the destination gives you a separate transcript for each upload."
+          "body": "The download is audio, not text. The [transcription preparation guide](/split-audio-for-transcription/) explains how to handle the pieces when the destination gives you a separate transcript for each upload. To put those times back on the original recording, [split audio for transcription](/split-audio-for-transcription/) and add each part's start to that file's zero-based marks."
         },
         {
           "title": "Send only what is needed",

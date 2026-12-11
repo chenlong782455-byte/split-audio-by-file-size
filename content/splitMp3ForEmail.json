@@ -52,7 +52,7 @@
     {
       "id": "handoff",
       "title": "Give the recipient context",
-      "body": "Say what the recording contains and who should receive it. For a transcript, use the [transcription handoff guide](/split-audio-for-transcription/) to supply extra context."
+      "body": "Say what the recording contains and who should receive it. For a transcript, use the [transcription handoff guide](/split-audio-for-transcription/) to supply extra context. When the transcript itself has to follow the original clock, [split audio for transcription](/split-audio-for-transcription/) and add each part's start back onto that file's zero-based times."
     }
   ],
   "faq": [
