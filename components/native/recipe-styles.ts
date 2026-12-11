@@ -59,7 +59,7 @@ a { color: var(--accent); }
 .drop { border: 2px dashed var(--accent); border-radius: var(--radius); padding: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .drop.drag-over, .drop-zone.drag-over { background: var(--accent-soft); border-style: solid; }
 	.drop-zone { border: 2px dashed var(--accent); border-radius: var(--radius); padding: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; cursor: pointer; }
-	.drop-zone .ribbon, .ribbon { pointer-events: none; }
+	.drop-zone .ribbon, .ribbon { pointer-events: auto; cursor: pointer; }
 .choose, .button, .play-button { min-height: 44px; border-radius: var(--radius-control); border: 2px solid var(--accent); background: var(--surface); color: var(--accent); font: 600 16px/1 var(--font); padding: 0 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .choose:hover, .button:hover, .play-button:hover { background: var(--accent-soft); }
 .choose:active, .button:active, .play-button:active { background: #e3b3c6; }
@@ -83,6 +83,16 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .price-card { background: var(--surface); border-radius: var(--radius); padding: 24px; display: grid; gap: 10px; align-content: start; }
 .price-card.recommended { outline: 3px solid var(--accent); }
 .price { font-family: var(--display); font-size: 40px; }
+	.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+	.plan .price { font-size: 22px; line-height: 1.3; margin: 8px 0; }
+	.plan .price span { display: block; font-size: 15px; font-weight: 600; }
+	.period { display: flex; gap: 8px; margin: 12px 0; }
+	.period button { min-height: 44px; border-radius: var(--radius-control); border: 2px solid var(--accent); background: var(--surface); color: var(--accent); font: 600 16px/1 var(--font); padding: 0 16px; cursor: pointer; }
+	.period button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+	button.soon { display: grid; gap: 4px; margin: 8px 0 0; width: 100%; font-weight: 650; text-align: center; opacity: 1; cursor: not-allowed; }
+	.soon-note { font-weight: 500; font-size: 14px; }
+	.plan.recommended { outline: 3px solid var(--accent); }
+	@media (max-width: 800px) { .plan-grid { grid-template-columns: 1fr; } }
 .contact-form { display: grid; gap: 12px; max-width: 560px; }
 @media (max-width: 760px) {
   .nav { display: none; }

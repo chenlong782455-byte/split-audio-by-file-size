@@ -556,7 +556,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
             <a className="upgrade-link" href="/pricing/" data-shipsite-cta data-shipsite-moment="multi-drop" data-shipsite-offer="batch">{ui.multiDropPlans}</a>
           </div>
         ) : (<>
-        <img src="/images/cut-ribbon.png" alt="" className="ribbon"/><strong>{ui.dropRecording}</strong>
+        <img src="/images/cut-ribbon.png" alt="" className="ribbon" onClick={() => inputRef.current?.click()}/><strong>{ui.dropRecording}</strong>
         <small className="selected-file">{file ? file.name : ui.fileHint}</small>
         <button className="file-button" type="button" onClick={() => inputRef.current?.click()}>{ui.chooseFile}</button>
         {file && (

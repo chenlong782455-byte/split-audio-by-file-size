@@ -49,8 +49,8 @@
           "body": "Play the end of one part and the beginning of the next. If a sentence crosses the boundary, tell the transcriber to read those lines together rather than treating the second file as a new topic."
         },
         {
-          "title": "Mark the time origin",
-          "body": "If a transcript starts each file at zero, note where each part starts in the original. A marker at 00:01:10 in a part starting at 00:18:00 belongs at 00:19:10 in the full interview."
+          "title": "Add each transcript back to the original start",
+          "body": "Each service transcript starts its own clock at 00:00:00 for that file. Write down that part's start in the original recording, then add that start to every timestamp in that transcript to place the line in the full recording. A mark at 00:01:10 in a part that starts at 00:18:00 is 00:19:10 in the original."
         },
         {
           "title": "Keep a review copy",

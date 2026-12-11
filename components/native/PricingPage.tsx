@@ -48,13 +48,13 @@ export default function PricingPage(p: NativeRouteProps) {
   const plans = p.content.sections.find((s) => s.id === "plans");
   const rest = p.content.sections.filter((s) => s.id !== "plans");
   const cards = [
-    { name: "Free", price: "$0", period: "no charge", note: "1 recording per run. Saved presets and monthly batch are not included.", cta: "Use the free splitter", href: "/", recommended: false, offer: "" },
+    { name: "Free", price: "$0", period: "", note: "1 recording per run. Saved presets not included. Monthly batch not included.", cta: "Use the free splitter", href: "/", recommended: false, offer: "" },
     yearly
-      ? { name: "Batch", price: "Get Batch — $3/month", period: "Yearly is $30 a year, about $2.50 a month, about 17% less.", note: "5 recordings, 5 saved presets, and 40 files a month.", cta: "Get Batch — $3/month", href: "", recommended: true, offer: "batch-yearly" }
-      : { name: "Batch", price: "Get Batch — $3/month", period: "billed monthly", note: "5 recordings, 5 saved presets, and 40 files a month.", cta: "Get Batch — $3/month", href: "", recommended: true, offer: "batch-monthly" },
+      ? { name: "Batch", price: "$30 yearly", period: "about $2.50 a month, about 17% less", note: "5 recordings per run, 5 saved presets, 40 files a month.", cta: "Get Batch — $3/month", href: "", recommended: true, offer: "batch-yearly" }
+      : { name: "Batch", price: "$3 billed monthly", period: "", note: "5 recordings per run, 5 saved presets, 40 files a month.", cta: "Get Batch — $3/month", href: "", recommended: true, offer: "batch-monthly" },
     yearly
-      ? { name: "Studio", price: "Get Batch — $3/month", period: "Studio yearly is $50 a year, about $4.17 a month.", note: "20 recordings, 20 saved presets, and 160 files a month. The entry offer is Batch at $3/month.", cta: "Get Batch — $3/month", href: "", recommended: false, offer: "studio-yearly" }
-      : { name: "Studio", price: "Get Batch — $3/month", period: "Studio is $5 billed monthly.", note: "20 recordings, 20 saved presets, and 160 files a month. The entry offer is Batch at $3/month.", cta: "Get Batch — $3/month", href: "", recommended: false, offer: "studio-monthly" },
+      ? { name: "Studio", price: "$50 yearly", period: "about $4.17 a month", note: "20 recordings per run, 20 saved presets, 160 files a month.", cta: "Get Batch — $3/month", href: "", recommended: false, offer: "studio-yearly" }
+      : { name: "Studio", price: "$5 billed monthly", period: "", note: "20 recordings per run, 20 saved presets, 160 files a month.", cta: "Get Batch — $3/month", href: "", recommended: false, offer: "studio-monthly" },
   ];
   return (
     <>
@@ -76,11 +76,11 @@ export default function PricingPage(p: NativeRouteProps) {
               {cards.map((card) => (
                 <article key={card.name} className={card.recommended ? "plan recommended" : "plan"} data-offer={card.offer || undefined} data-shipsite-paywall={card.offer && qualified[card.offer] ? "" : undefined} data-shipsite-moment={card.offer && qualified[card.offer] ? "page" : undefined} data-shipsite-offer={card.offer && qualified[card.offer] ? card.offer : undefined}>
                   <h3>{card.name}{card.recommended ? <span className="mark"> Recommended</span> : null}</h3>
-                  <p className="price"><strong>{card.price}</strong> <span>{card.period}</span></p>
+                  <p className="price"><strong>{card.price}</strong>{card.period ? <span>{card.period}</span> : null}</p>
                   <p>{card.note}</p>
                   {card.href
                     ? <a className="btn" href={card.href}>{card.cta}</a>
-                    : <p className="soon" role="status">{card.cta}</p>}
+                    : <button type="button" className="btn soon" aria-disabled="true" aria-describedby={`${card.offer}-status`} onClick={(event) => event.preventDefault()}>{card.cta}<span className="soon-note" id={`${card.offer}-status`}>Sales opening soon</span></button>}
                 </article>
               ))}
             </div>
