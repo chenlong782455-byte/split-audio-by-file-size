@@ -189,7 +189,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const bytes = Number(cap);
   const validCap = Number.isSafeInteger(bytes) && bytes >= 2880 && bytes <= 4294967295;
   const suggested = validCap && bytes >= 2880 && bytes <= 25 * 1000 * 1000;
-  const capError = !validCap ? ui.capRange : !suggested ? ui.rangeWarn : '';
+  const capError = !validCap ? ui.capRange : '';
   const ready = Boolean(file) && validCap && !busy;
   const estimateCount = buffer ? Math.max(1, Math.ceil((buffer.duration * kbps * 1000) / 8 / bytes)) : 0;
   const estimateSeconds = buffer && estimateCount ? buffer.duration / estimateCount : 0;
@@ -558,7 +558,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
         ) : (<>
         <img src="/images/cut-ribbon.png" alt="" className="ribbon"/><strong>{ui.dropRecording}</strong>
         <small className="selected-file">{file ? file.name : ui.fileHint}</small>
-        <button className="file-button" type="button" onClick={() => inputRef.current?.click()}>{ui.chooseFile}</button>
+        <span className="choose-label">{ui.chooseFile}</span>
         {file && (
           <button type="button" className="button secondary" data-continue-one onClick={() => continueWith(file)}>
             {ui.continueOne}
@@ -589,11 +589,12 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
             step="1"
             value={cap}
             aria-invalid={!validCap}
-            aria-describedby="cap-error"
+            aria-describedby={!validCap ? "cap-error" : !suggested ? "cap-warning" : undefined}
             onChange={(event) => setCap(event.target.value)}
           />
         </div>
         <p id="cap-error" className="cap-error" role={capError ? "alert" : undefined}>{capError}</p>
+        {validCap && !suggested && <p id="cap-warning" className="cap-warning" role="status">{ui.rangeWarn}</p>}
       </div>
       </div>
       {sampleError && <p className="sample-error tool-error" role="alert">{sampleError}</p>}
@@ -612,10 +613,9 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           onClick={() => {
             // An estimate or a cap outside the suggested range only warns. The visitor decides.
             // A second click while a split is already running does not start another one.
+            // A corrupt or unsupported file stays in phase "error"; only that stops the action.
             if (busy) return;
-            if (file && Number.isFinite(bytes) && bytes >= 2880 && bytes <= 4294967295) { void run(); return; }
-            if (file && phase === "reading") { startRef.current = true; return; }
-            if (file && phase === "error") return;
+            if (file && phase !== "error" && Number.isFinite(bytes) && bytes >= 2880 && bytes <= 4294967295) { void run(); return; }
             inputRef.current?.click();
           }}
         >
