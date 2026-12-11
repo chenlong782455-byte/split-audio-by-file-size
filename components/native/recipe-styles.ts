@@ -58,8 +58,10 @@ a { color: var(--accent); }
 .tool { background: var(--surface); border-radius: var(--radius); padding: 20px; display: grid; gap: 14px; }
 .drop { border: 2px dashed var(--accent); border-radius: var(--radius); padding: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .drop.drag-over { background: var(--accent-soft); border-style: solid; }
-	.drop-zone { cursor: pointer; }
-	.drop-zone .ribbon, .drop-zone .choose-label { pointer-events: none; }
+	.drop-zone { cursor: pointer; position: relative; }
+			.drop-zone .ribbon { pointer-events: none; }
+			.drop-zone .recording-file { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0.02; cursor: pointer; font-size: 48px; }
+		.drop-zone button, .drop-zone select, .drop-zone a, .drop-zone label { position: relative; z-index: 3; }
 	button.primary-action[data-tool-primary],
 			button.primary-action[data-tool-primary]:disabled,
 			button.primary-action[data-tool-primary][aria-disabled="true"],

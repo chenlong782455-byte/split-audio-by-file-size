@@ -519,18 +519,10 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       <div className="tool-form">
       <div
         className={`drop-zone${drag ? ' drag-over' : ''}`}
-        role="button"
-        tabIndex={0}
-        aria-label={ui.chooseFile}
         onClick={(event) => {
           const target = event.target;
-          // Ribbons and empty space open the picker. Real controls inside the zone keep their own clicks.
+          // The covering file input opens the picker itself. Nested controls keep their own clicks.
           if (target instanceof Element && target.closest('button, a, select, input, label')) return;
-          inputRef.current?.click();
-        }}
-        onKeyDown={(event) => {
-          if (event.key !== 'Enter' && event.key !== ' ') return;
-          event.preventDefault();
           inputRef.current?.click();
         }}
         onDragOver={(event) => { event.preventDefault(); setDrag(true); }}
@@ -572,7 +564,8 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           data-recording-input
           type="file" multiple
           accept="audio/*,.mp3,.wav,.m4a,.aac"
-          hidden
+          className="recording-file"
+          aria-label={ui.chooseFile}
           onChange={(event) => choose(event.target.files)}
         />
       </div>
