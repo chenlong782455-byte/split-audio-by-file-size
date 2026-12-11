@@ -189,8 +189,9 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const bytes = Number(cap);
   const validCap = Number.isSafeInteger(bytes) && bytes >= 2880 && bytes <= 4294967295;
   const capError = validCap ? '' : ui.capRange;
-  const ready = Boolean(file) && validCap && !busy;
-  const estimateCount = buffer ? Math.max(1, Math.ceil((buffer.duration * kbps * 1000) / 8 / bytes)) : 0;
+  const ready = Boolean(file) && !busy;
+  const estimateBytes = validCap ? bytes : 2880;
+  const estimateCount = buffer ? Math.max(1, Math.ceil((buffer.duration * kbps * 1000) / 8 / estimateBytes)) : 0;
   const estimateSeconds = buffer && estimateCount ? buffer.duration / estimateCount : 0;
 
   useEffect(() => () => {
@@ -335,7 +336,12 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       inputRef.current?.click();
       return;
     }
-    if (requestedBytes < 2880 || requestedBytes > 50 * MB) return;
+    // An uncertain or out-of-range cap warns in the field and never greys out
+    // this button. The visitor already chose to split, so an unusable number is
+    // brought inside the range the encoder can finish; a file it cannot read
+    // is still the only thing that stops the job.
+    if (!Number.isSafeInteger(requestedBytes) || requestedBytes < 2880) requestedBytes = 2880;
+    if (requestedBytes > 4294967295) requestedBytes = 4294967295;
     setError('');
     setParts([]);
     setZipUrl('');
@@ -516,6 +522,18 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       <div className="tool-form">
       <div
         className={`drop-zone${drag ? ' drag-over' : ''}`}
+        role="button"
+        tabIndex={0}
+        onClick={(event) => {
+          const target = event.target;
+          if (target instanceof Element && target.closest("button, a, input, select, label, textarea")) return;
+          inputRef.current?.click();
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          inputRef.current?.click();
+        }}
         onDragOver={(event) => { event.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
         onDrop={(event) => { event.preventDefault(); setDrag(false);
@@ -580,7 +598,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       </div>
       </div>
       {sampleError && <p className="sample-error tool-error" role="alert">{sampleError}</p>}
-      {buffer && validCap && (
+      {buffer && (
         <p className="estimate-line" data-estimate>
           {ui.estimated}: {ui.about} {estimateCount} {ui.parts}, {ui.about} {Math.round(estimateSeconds)} {ui.seconds} {ui.each}. {ui.estimateNote}
         </p>
@@ -591,7 +609,6 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           className="primary-action primary"
           type="button"
           data-tool-primary
-          aria-disabled={!ready}
           onClick={() => {
             if (ready) { void run(); return; }
             if (file && phase === "reading") { startRef.current = true; return; }

@@ -1,6 +1,6 @@
 // Visitor-facing words written by the site's own components.
 export const en = {
-  capRange: "Enter a whole number from 2,880 to 4,294,967,295 bytes.",
+  capRange: "Enter a whole number from 2,880 to 4,294,967,295 bytes. A number outside that range is a warning only: Split recording stays available and uses the nearest usable size.",
   brandTagline: "Whole recording. Sendable parts.",
   menu: "Menu",
   closeMenu: "Close menu",

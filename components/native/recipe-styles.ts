@@ -65,6 +65,7 @@ a { color: var(--accent); }
 .button.primary:hover { background: #6e1033; }
 .button.primary:active { background: #571028; }
 .button.primary[aria-disabled="true"] { opacity: .55; }
+.button, .file-button, .text-link, .primary-action, .drop-zone { cursor: pointer; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
 label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
 input[type="text"], input[type="email"], textarea, select { min-height: 44px; border: 2px solid var(--secondary); border-radius: var(--radius-control); background: #fff; color: var(--text); font: 16px/1.4 var(--font); padding: 8px 12px; }
