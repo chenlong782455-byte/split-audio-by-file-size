@@ -995,12 +995,14 @@
     }
   ],
   "footerNote": "An independent site run by its owner.",
+  "contactEmail": "hello@audiosizesplit.app",
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-8RHQMCDH24",
     "clarity": "zpujq6vj0a",
