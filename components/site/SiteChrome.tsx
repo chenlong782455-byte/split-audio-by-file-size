@@ -15,7 +15,7 @@ export function SiteHeader({ config, route, currentPath }: Props) {
     <a className="skip" href="#main">Skip to content</a>
     <header className="site-header" style={{ background: "#fff9fb", color: "#301321" }}>
       <div className="bar">
-        <a href="/" className="brand" style={{ color: "#301321", background: "transparent" }}>
+        <a href="/" className="brand" style={{ color: "#301321", backgroundColor: "#fff9fb" }}>
           <img src={config.brandLogo || "/brand/logo.svg"} alt="" width={28} height={28} />
           <span>{config.brandName}</span>
         </a>

@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --background: #efabc2;
   --surface: #fff9fb;
   --surface-alt: #f6d3e0;
@@ -27,8 +28,8 @@
   --radius: 16px;
   --radius-control: 10px;
 }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--background); color: var(--text); font: 17px/1.55 var(--font); }
+html { scroll-behavior: smooth; color-scheme: light; background: #efabc2; color: #301321; }
+body { margin: 0; background: #efabc2; color: #301321; font: 17px/1.55 var(--font); color-scheme: light; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.08; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(34px, 4.4vw, 56px); }
 h2 { font-size: clamp(26px, 3vw, 36px); }
@@ -38,12 +39,12 @@ a { color: var(--accent); }
 .skip { position: fixed; left: 8px; top: 8px; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; z-index: 30; }
 .foot a.shipsite { display: block; width: auto; margin: 12px 0 0; box-sizing: border-box; }
 .skip:focus { position: fixed; left: 8px; top: 8px; width: auto; height: auto; clip: auto; background: var(--surface); padding: 8px 12px; z-index: 30; }
-.site-header { background: var(--surface); color: var(--text); color-scheme: light; position: sticky; top: 0; z-index: 4; width: 100%; margin: 0; }
+.site-header { background: #fff9fb; color: #301321; color-scheme: light; position: sticky; top: 0; z-index: 4; width: 100%; margin: 0; }
 .bar { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; min-height: 64px; display: flex; align-items: center; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--display); font-weight: 700; }
 .brand img { width: 36px; height: 36px; }
 .nav { display: flex; gap: 18px; align-items: center; }
-.nav a { color: var(--text); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.nav a { color: #301321; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; background-color: #fff9fb; }
 .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
 .menu-button { display: none; }
 .site-footer { background: #301321; color: #fff9fb; padding: 40px 0 28px; color-scheme: light; }
@@ -91,10 +92,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 
 .site-header{position:sticky;top:0;z-index:20;background:#fff9fb;color:#301321;color-scheme:light;border-bottom:0}
 .bar{display:flex;align-items:center;gap:24px;width:min(1120px,calc(100% - 40px));max-width:none;margin:0 auto;padding:12px 0;min-height:64px;box-sizing:border-box}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none;min-height:44px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#301321;text-decoration:none;min-height:44px;background-color:#fff9fb}
 .brand img{width:32px;height:32px}
 .nav{display:flex;gap:8px;margin-left:8px}
-.nav a{color:var(--text);text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px}
+.nav a{color:#301321;text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;background-color:#fff9fb}
 .nav a[aria-current="page"]{background:var(--surface-alt)}
 .nav a:hover{background:var(--surface-alt)}
 .menu-btn{display:none;margin-left:auto;min-height:44px;min-width:44px;background:var(--surface-alt);border:0;border-radius:10px;font:inherit;padding:0 14px;cursor:pointer}
@@ -115,7 +116,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 	@media(max-width:800px){
 	  .desk{display:none}
 	  .phone-menu{display:flex;flex-direction:column;background:var(--surface);padding:12px 16px}
-	  .phone-menu a{color:var(--text);text-decoration:none;min-height:44px;display:flex;align-items:center}
+	  .phone-menu a{color:#301321;text-decoration:none;min-height:44px;display:flex;align-items:center;background-color:#fff9fb}
 	}
 .page{width:100%;max-width:none;margin:0;padding:24px 0;box-sizing:border-box}
 .lede{font-size:18px;line-height:1.5;max-width:68ch}

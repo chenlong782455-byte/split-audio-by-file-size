@@ -27,11 +27,11 @@ export const recipeStyles = `:root {
   --radius: 16px;
   --radius-control: 10px;
 }
-html { scroll-behavior: smooth; color-scheme: light; }
-body { margin: 0; background: var(--background); color: var(--text); font: 17px/1.55 var(--font); color-scheme: light; }
+html { scroll-behavior: smooth; color-scheme: light; background: #efabc2; color: #301321; }
+	body { margin: 0; background: #efabc2; color: #301321; font: 17px/1.55 var(--font); color-scheme: light; }
 /* Dark scheme must not paint the chrome the same colour as its ink (text-invisible). */
-header.site-header, header.site-header .bar, header.site-header nav.desk, header.site-header .guides div, header.site-header .phone-menu { background: #fff9fb !important; color: #301321 !important; color-scheme: light; }
-header.site-header a, header.site-header .brand, header.site-header .desk a, header.site-header .guides summary, header.site-header .header-cta, header.site-header .phone-menu a, header.site-header .menu-btn { color: #301321 !important; background-color: transparent; }
+header.site-header, header.site-header .bar, header.site-header nav.desk, header.site-header .guides div, header.site-header .phone-menu { background-color: #fff9fb; color: #301321; color-scheme: light; }
+header.site-header a, header.site-header a:visited, header.site-header a:hover, header.site-header .brand, header.site-header .desk a, header.site-header .guides summary, header.site-header .header-cta, header.site-header .phone-menu a, header.site-header .menu-btn { color: #301321; background-color: #fff9fb; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.08; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(34px, 4.4vw, 56px); }
 h2 { font-size: clamp(26px, 3vw, 36px); }

@@ -274,7 +274,7 @@
       "contentKey": "split-audio-under-25mb-for-whisper",
       "role": "guide",
       "title": "Split Audio Under 25 MB for Whisper",
-      "description": "A recording over 25 MB is rejected by Whisper. Treat 25 MB as 25,000,000 bytes, set that cap on the original file, and check each numbered part before upload.",
+      "description": "Split a recording under Whisper's 25 MB upload cap. Treat 25 MB as 25,000,000 bytes, cut the original once, and check each part's exact bytes before you upload.",
       "index": true,
       "navLabel": "Whisper 25 MB",
       "lastModified": "2026-12-10",
@@ -996,13 +996,13 @@
   ],
   "footerNote": "An independent site run by its owner.",
   "contactEmail": "hello@audiosizesplit.app",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-8RHQMCDH24",
     "clarity": "zpujq6vj0a",
