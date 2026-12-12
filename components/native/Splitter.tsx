@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { UiStrings } from '../../lib/ui-strings';
 import { formatMessage, formatNumber } from '../../lib/ui-strings';
 import { track } from '../../lib/analytics';
+import { OfferCard } from '../Paywall';
 
 // Free-tier facts from the site's own records (site-truth). Batch numbers are
 // what the prompt names, never a checkout.
@@ -13,6 +14,15 @@ const FREE_LIMITS = {
   saved_presets: { free: 0, batch: 5 },
   metered_units_per_month: { free: 0, batch: "the paid allowance" },
 } as const;
+
+const RESULT_OFFER = {
+  id: 'batch',
+  tierId: 'batch',
+  button: 'Coming soon — Batch $3/month',
+  terms: null as string | null,
+  href: '',
+};
+const RESULT_CLOSED = 'Paid plans are not open yet. Your free download still works.';
 
 type LimitId = keyof typeof FREE_LIMITS;
 
@@ -678,6 +688,19 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
             ))}
           </ul>
         </section>
+      )}
+      {phase === 'done' && parts.length > 0 && zipUrl && !limitPrompt && (
+        <OfferCard
+          moment="result"
+          offer={RESULT_OFFER}
+          title="Split several recordings without repeating the steps."
+          bullets={[
+            'Free: 1 recording per run, full download.',
+            'Batch, coming soon: up to 5 at once, 40 a month, $3/month.',
+          ]}
+          workaround="Not open yet. Free single-file download stays free."
+          comingSoon={{ closedNote: RESULT_CLOSED }}
+        />
       )}
       <audio ref={audioRef} hidden onEnded={() => setPlaying('')} />
       <JobLeave onLeave={() => reportJob('leave')} />

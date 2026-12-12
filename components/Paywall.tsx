@@ -34,6 +34,7 @@
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
+import { track } from "../lib/analytics";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
@@ -161,6 +162,13 @@ function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Rec
   return out;
 }
 
+/** Funnel marks without a checkout flag: paid plans are not open, so this press is not a purchase. */
+function interestMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
+  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id };
+  if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
+  return out;
+}
+
 // ---- Look: the site's tokens, a fallback where the site defines none ----
 
 const look = {
@@ -208,6 +216,31 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
   );
 }
 
+function ComingSoon({ moment, offer, marks, note }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; note: string }) {
+  const [busy, setBusy] = useState(false);
+  const [told, setTold] = useState(false);
+  const sent = useRef(false);
+  return (
+    <>
+      <button
+        type="button"
+        {...interestMarks(moment, offer, marks)}
+        style={look.button}
+        aria-busy={busy || undefined}
+        onClick={() => {
+          setBusy(true);
+          if (!sent.current) {
+            sent.current = true;
+            track("plan_interest", { moment, offer: offer.id, tier: offer.tierId });
+          }
+          setTold(true);
+        }}
+      >{offer.button}</button>
+      {told ? <p role="status" style={look.terms}>{note}</p> : null}
+    </>
+  );
+}
+
 // ---- OfferCard ----
 
 export type OfferCardProps = Marks & {
@@ -221,18 +254,29 @@ export type OfferCardProps = Marks & {
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
   headingLevel?: HeadingLevel;
+  /**
+   * Paid plans are not open: the button does not navigate to checkout. On press it records plan_interest once
+   * and shows closedNote. Used only while checkout is closed.
+   */
+  comingSoon?: { closedNote: string } | null;
 };
 
-export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, comingSoon, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
-  if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
+  const closed = comingSoon?.closedNote.trim() ?? "";
+  // A coming-soon result card is the assigned offer for this experiment, not a second paid card.
+  if ((!mine && !closed) || !title.trim()) return null;
+  if (!closed && !offerIsShowable(offer)) return null;
+  if (closed && (!TAG.test(offer.id) || !TAG.test(offer.tierId) || !offer.button.trim())) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
     <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
-      <Checkout moment={moment} offer={offer} marks={marks} />
+      {closed
+        ? <ComingSoon moment={moment} offer={offer} marks={marks} note={closed} />
+        : <Checkout moment={moment} offer={offer} marks={marks} />}
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </section>
   );

@@ -1,4 +1,9 @@
-export const recipeStyles = `:root {
+export const recipeStyles = `html,body{color-scheme:light;background-color:#efabc2;color:#301321}
+header.ss-header,header.ss-header .ss-header-row,header.ss-header nav,header.ss-header .ss-header-drop,header.ss-header .ss-header-drawer,header.ss-header .ss-header-actions,header.ss-header .ss-header-group,header.ss-header .ss-header-menu{background-color:#fff9fb !important;color:#301321 !important;color-scheme:light !important;forced-color-adjust:none}
+header.ss-header a,header.ss-header a:link,header.ss-header a:visited,header.ss-header a:hover,header.ss-header a:active,header.ss-header summary,header.ss-header button,header.ss-header span,header.ss-header strong{background-color:#fff9fb !important;color:#301321 !important;-webkit-text-fill-color:#301321 !important;color-scheme:light !important;forced-color-adjust:none}
+footer.ss-footer,footer.ss-footer .ss-container,footer.ss-footer .ss-footer-columns,footer.ss-footer .ss-footer-small,footer.ss-footer div,footer.ss-footer p{background-color:#301321 !important;color:#fff9fb !important;color-scheme:light !important;forced-color-adjust:none}
+footer.ss-footer a,footer.ss-footer a:link,footer.ss-footer a:visited,footer.ss-footer a:hover,footer.ss-footer a:active,footer.ss-footer strong,footer.ss-footer span{color:#fff9fb !important;-webkit-text-fill-color:#fff9fb !important;background-color:#301321 !important;forced-color-adjust:none}
+:root {
   --background: #efabc2;
   --surface: #fff9fb;
   --surface-alt: #f6d3e0;
@@ -29,9 +34,11 @@ export const recipeStyles = `:root {
 }
 html { scroll-behavior: smooth; color-scheme: light; background: #efabc2; color: #301321; }
 	body { margin: 0; background: #efabc2; color: #301321; font: 17px/1.55 var(--font); color-scheme: light; }
-/* Dark scheme must not paint the chrome the same colour as its ink (text-invisible). */
-header.site-header, header.site-header .bar, header.site-header nav.desk, header.site-header .guides div, header.site-header .phone-menu { background-color: #fff9fb; color: #301321; color-scheme: light; }
-header.site-header a, header.site-header a:visited, header.site-header a:hover, header.site-header .brand, header.site-header .desk a, header.site-header .guides summary, header.site-header .header-cta, header.site-header .phone-menu a, header.site-header .menu-btn { color: #301321; background-color: #fff9fb; }
+/* Dark scheme must not paint the chrome the same colour as its ink (text-invisible).
+   The visitor header is header.ss-header. This rule is unlayered and follows the
+   layout kit so it wins over header:where(.ss-header) a { color: inherit }. */
+header.site-header, header.ss-header, header.site-header .bar, header.site-header nav.desk, header.site-header .guides div, header.site-header .phone-menu { background-color: #fff9fb; color: #301321; color-scheme: light; forced-color-adjust: none; }
+header.site-header a, header.site-header a:visited, header.site-header a:hover, header.site-header .brand, header.site-header .desk a, header.site-header .guides summary, header.site-header .header-cta, header.site-header .phone-menu a, header.site-header .menu-btn, header.ss-header a, header.ss-header a:visited, header.ss-header a:hover, header.ss-header summary { color: #301321; -webkit-text-fill-color: #301321; background-color: transparent; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.08; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(34px, 4.4vw, 56px); }
 h2 { font-size: clamp(26px, 3vw, 36px); }
@@ -49,7 +56,7 @@ a { color: var(--accent); }
 .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
 .menu-button { display: none; }
 .site-footer { background: #301321; color: #fff9fb; padding: 40px 0 28px; color-scheme: light; }
-	.site-footer a, .site-footer a:hover, .site-footer a:visited, .site-footer strong, .site-footer p { color: #fff9fb; }
+.site-footer a, .site-footer a:link, .site-footer a:hover, .site-footer a:visited, .site-footer a:active, .site-footer strong, .site-footer p, .site-footer div, .site-footer span { color: #fff9fb; -webkit-text-fill-color: #fff9fb; background-color: transparent; }
 .foot { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .foot strong { display: block; margin-bottom: 8px; }
 .foot a { display: block; padding: 6px 0; text-decoration: none; color: #fff9fb; }
@@ -146,6 +153,13 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
   .nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--surface);flex-direction:column;padding:12px}
   .nav.open{display:flex}
   .plans,.guide-grid,.foot{grid-template-columns:1fr}
-  .page{width:100%;padding:16px 0;box-sizing:border-box}
-}
-`;
+	  .page{width:100%;padding:16px 0;box-sizing:border-box}
+	}
+	/* Last in the sheet so it wins over a { color: var(--accent) }. Dark scheme
+	   was painting footer links #301321 on the #301321 footer (text-invisible). */
+	html,body{color-scheme:light;background-color:#efabc2;color:#301321}
+	header.site-header,header.site-header .bar,header.site-header nav,header.site-header .guides div,header.site-header .phone-menu{background-color:#fff9fb;color:#301321;color-scheme:light;forced-color-adjust:none}
+	header.site-header a,header.site-header a:link,header.site-header a:visited,header.site-header a:hover,header.site-header a:active,header.site-header summary,header.site-header button{color:#301321;-webkit-text-fill-color:#301321;background-color:#fff9fb;forced-color-adjust:none}
+	footer.site-footer,footer.site-footer .foot,footer.site-footer div,footer.site-footer p{background-color:#301321;color:#fff9fb;color-scheme:light;forced-color-adjust:none}
+	footer.site-footer a,footer.site-footer a:link,footer.site-footer a:visited,footer.site-footer a:hover,footer.site-footer a:active,footer.site-footer strong,footer.site-footer span{color:#fff9fb;-webkit-text-fill-color:#fff9fb;background-color:#301321;forced-color-adjust:none}
+	`;

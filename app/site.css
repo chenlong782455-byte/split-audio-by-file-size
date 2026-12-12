@@ -90,7 +90,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
   h1 { font-size: 32px; }
 }
 
-.site-header{position:sticky;top:0;z-index:20;background:#fff9fb;color:#301321;color-scheme:light;border-bottom:0}
+.site-header{position:sticky;top:0;z-index:20;background:#fff9fb;color:#301321;color-scheme:light;forced-color-adjust:none;border-bottom:0}
 .bar{display:flex;align-items:center;gap:24px;width:min(1120px,calc(100% - 40px));max-width:none;margin:0 auto;padding:12px 0;min-height:64px;box-sizing:border-box}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#301321;text-decoration:none;min-height:44px;background-color:#fff9fb}
 .brand img{width:32px;height:32px}

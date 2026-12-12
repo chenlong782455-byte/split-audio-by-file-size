@@ -13,7 +13,7 @@ export function SiteHeader({ config, route, currentPath }: Props) {
   return (
     <>
     <a className="skip" href="#main">Skip to content</a>
-    <header className="site-header" style={{ background: "#fff9fb", color: "#301321" }}>
+    <header className="site-header" data-surface="light" style={{ background: "#fff9fb", color: "#301321" }}>
       <div className="bar">
         <a href="/" className="brand" style={{ color: "#301321", backgroundColor: "#fff9fb" }}>
           <img src={config.brandLogo || "/brand/logo.svg"} alt="" width={28} height={28} />
@@ -60,13 +60,13 @@ export function SiteFooter({ config }: Props) {
     <footer className="site-footer" style={{ background: "#301321", color: "#fff9fb" }}>
       <div className="foot">
         {(config.footerGroups ?? []).map((g) => (
-          <div key={g.title}>
-            <strong>{g.title}</strong>
-            {g.links.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
+          <div key={g.title} style={{ background: "#301321", color: "#fff9fb" }}>
+            <strong style={{ color: "#fff9fb" }}>{g.title}</strong>
+            {g.links.map((n) => <a key={n.href} href={n.href} style={{ color: "#fff9fb", backgroundColor: "#301321", WebkitTextFillColor: "#fff9fb" }}>{n.label}</a>)}
           </div>
         ))}
       <p className="foot-note">{config.footerNote}</p>
-        <a className="shipsite" href="https://shipsite.ai">Built with ShipSite</a>
+        <a className="shipsite" href="https://shipsite.ai" style={{ color: "#fff9fb", backgroundColor: "#301321", WebkitTextFillColor: "#fff9fb" }}>Built with ShipSite</a>
       </div>
     </footer>
   );
