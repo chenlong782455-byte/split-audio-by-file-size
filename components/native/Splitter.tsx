@@ -189,8 +189,14 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const busy = phase === 'reading' || phase === 'encoding' || phase === 'verifying' || phase === 'packing';
   const bytes = Number(cap);
   const validCap = Number.isSafeInteger(bytes) && bytes >= 2880 && bytes <= 4294967295;
+  const suggestedCap = validCap && bytes <= 50 * MB;
   const capError = validCap ? '' : ui.capRange;
-  const ready = Boolean(file) && validCap && !busy;
+  const capHint = !file || validCap
+    ? (file && !suggestedCap ? ui.capOutsideSuggested : '')
+    : ui.capRange;
+  // The primary button stays clickable. A missing file opens the picker; an
+  // uncertain or out-of-range cap is a hint, not a greyed-out control.
+  const ready = Boolean(file) && !busy;
   const estimateCount = buffer ? Math.max(1, Math.ceil((buffer.duration * kbps * 1000) / 8 / bytes)) : 0;
   const estimateSeconds = buffer && estimateCount ? buffer.duration / estimateCount : 0;
 
@@ -336,7 +342,11 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       inputRef.current?.click();
       return;
     }
-    if (requestedBytes < 2880 || requestedBytes > 50 * MB) return;
+    if (!Number.isSafeInteger(requestedBytes) || requestedBytes < 2880 || requestedBytes > 4294967295) {
+      setPhase('error');
+      setError(ui.capRange);
+      return;
+    }
     setError('');
     setParts([]);
     setZipUrl('');
@@ -556,7 +566,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
             <a className="upgrade-link" href="/pricing/" data-shipsite-cta data-shipsite-moment="multi-drop" data-shipsite-offer="batch">{ui.multiDropPlans}</a>
           </div>
         ) : (<>
-        <img src="/images/cut-ribbon.png" alt="" className="ribbon" onClick={() => inputRef.current?.click()}/><strong>{ui.dropRecording}</strong>
+        <img src="/images/cut-ribbon.png" alt="" className="ribbon"/><strong>{ui.dropRecording}</strong>
         <small className="selected-file">{file ? file.name : ui.fileHint}</small>
         <button className="file-button" type="button" onClick={() => inputRef.current?.click()}>{ui.chooseFile}</button>
         {file && (
@@ -593,11 +603,11 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
             onChange={(event) => setCap(event.target.value)}
           />
         </div>
-        <p id="cap-error" className="cap-error" role={capError ? "alert" : undefined}>{capError}</p>
+        <p id="cap-error" className="cap-error" role={capError ? "alert" : capHint ? "status" : undefined}>{capHint}</p>
       </div>
       </div>
       {sampleError && <p className="sample-error tool-error" role="alert">{sampleError}</p>}
-      {buffer && validCap && (
+      {buffer && (
         <p className="estimate-line" data-estimate>
           {ui.estimated}: {ui.about} {estimateCount} {ui.parts}, {ui.about} {Math.round(estimateSeconds)} {ui.seconds} {ui.each}. {ui.estimateNote}
         </p>
@@ -608,11 +618,10 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           className="primary-action primary"
           type="button"
           data-tool-primary
-          aria-disabled={!ready}
           onClick={() => {
-            if (ready) { void run(); return; }
-            if (file && phase === "reading") { startRef.current = true; return; }
-            inputRef.current?.click();
+            if (!file) { inputRef.current?.click(); return; }
+            if (phase === "reading") { startRef.current = true; return; }
+            void run();
           }}
         >
           {label}

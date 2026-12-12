@@ -1,6 +1,7 @@
 // Visitor-facing words written by the site's own components.
 export const en = {
   capRange: "Enter a whole number from 2,880 to 4,294,967,295 bytes.",
+  capOutsideSuggested: "Above 50,000,000 bytes the part count is less predictable. The splitter still cuts the whole recording at this limit and reports each measured part size. A limit of 50,000,000 bytes or less is the more predictable choice.",
   brandTagline: "Whole recording. Sendable parts.",
   menu: "Menu",
   closeMenu: "Close menu",
