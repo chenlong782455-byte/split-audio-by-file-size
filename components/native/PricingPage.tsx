@@ -49,13 +49,13 @@ export default function PricingPage(p: NativeRouteProps) {
   const rest = p.content.sections.filter((s) => s.id !== "plans");
   const ENTRY = "Get Batch — $3/month";
   const cards = [
-    { name: "Free", price: "$0", period: "no charge", note: "1 file per run. 0 batch files a month. 0 saved presets. No charge.", cta: "Use the free splitter", href: "/", recommended: false, offer: "", paid: false },
+    { name: "Free", price: "$0", period: "no charge", note: "Set a byte cap, split one recording, and download the parts. Nothing is stored.", cta: "Use the free splitter", href: "/", recommended: false, offer: "", paid: false },
     yearly
-      ? { name: "Batch", price: "$2.50", period: "a month, billed $30 yearly", note: "5 files per run, 40 a month, 5 saved presets. Free stays 1 file per run, 0 a month, 0 presets.", cta: ENTRY, href: "", recommended: true, offer: "batch-yearly", paid: true }
-      : { name: "Batch", price: "$3", period: "billed monthly", note: "5 files per run, 40 a month, 5 saved presets. Free stays 1 file per run, 0 a month, 0 presets.", cta: ENTRY, href: "", recommended: true, offer: "batch-monthly", paid: true },
+      ? { name: "Batch", price: "$2.50", period: "a month, billed $30 yearly", note: "Save the byte cap you reuse, then run a set without resetting it each time. One yearly invoice.", cta: ENTRY, href: "", recommended: true, offer: "batch-yearly", paid: true }
+      : { name: "Batch", price: "$3", period: "billed monthly", note: "Save the byte cap you reuse, then run a set without resetting it each time. Cancel before the next month.", cta: ENTRY, href: "", recommended: true, offer: "batch-monthly", paid: true },
     yearly
-      ? { name: "Studio", price: "$4.17", period: "a month, billed $50 yearly", note: "20 files per run, 160 a month, 20 saved presets. Free stays 1 file per run, 0 a month, 0 presets. Studio itself is $50 a year.", cta: ENTRY, href: "", recommended: false, offer: "studio-yearly", paid: true }
-      : { name: "Studio", price: "$5", period: "billed monthly", note: "20 files per run, 160 a month, 20 saved presets. Free stays 1 file per run, 0 a month, 0 presets. Studio itself is $5 a month.", cta: ENTRY, href: "", recommended: false, offer: "studio-monthly", paid: true },
+      ? { name: "Studio", price: "$4.17", period: "a month, billed $50 yearly", note: "Keep a library of caps for different recipients and run the whole set in one pass. One yearly invoice.", cta: ENTRY, href: "", recommended: false, offer: "studio-yearly", paid: true }
+      : { name: "Studio", price: "$5", period: "billed monthly", note: "Keep a library of caps for different recipients and run the whole set in one pass. Cancel before the next month.", cta: ENTRY, href: "", recommended: false, offer: "studio-monthly", paid: true },
   ];
   return (
     <>

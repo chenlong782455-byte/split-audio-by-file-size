@@ -41,7 +41,7 @@
     {
       "id": "comparison",
       "title": "Compare plan limits",
-      "body": "The charge is plan capacity, not a rate per megabyte, minute, or part. Free holds one recording, Batch holds five, and Studio holds twenty, each at one saved byte cap.",
+      "body": "The charge is plan capacity, not a rate per megabyte, minute, or part. A saved byte cap is the recipient limit you set once and reuse, not a second charge.",
       "table": {
         "caption": "Recording and preset allowances",
         "columns": [
