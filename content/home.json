@@ -129,7 +129,7 @@
     {
       "id": "closing",
       "title": "Ready to split?",
-      "body": "Use the limit from your destination."
+      "body": "Use the limit from your destination. To compare this with exporting each part in Audacity, read [split audio by file size vs audacity](/split-audio-by-file-size-vs-audacity/)."
     }
   ],
   "faq": [
