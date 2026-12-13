@@ -79,6 +79,12 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .progress { height: 10px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
 .progress > span { display: block; height: 100%; background: var(--accent); }
 .receipt { display: grid; gap: 10px; }
+.receipt-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); gap: 12px 16px; align-items: start; }
+.receipt-head > .receipt-summary { grid-column: 1; }
+.receipt-head > .button { grid-column: 1; justify-self: start; }
+.receipt-head > section { grid-column: 2; grid-row: 1 / span 3; }
+.receipt-body { display: grid; }
+@media (max-width: 760px) { .receipt-head { grid-template-columns: 1fr; } .receipt-head > section { grid-column: 1; grid-row: auto; } }
 .part { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; }
 .play-button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .field-error { color: var(--bad); background: var(--bad-ink); padding: 12px; border-radius: 10px; }
@@ -131,7 +137,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .page{width:100%;max-width:none;margin:0;padding:24px 0;box-sizing:border-box}
 .lede{font-size:18px;line-height:1.5;max-width:68ch}
 section.first{cursor:pointer}
-section.first .splitter,section.first a,section.first button,section.first input,section.first select,section.first label{cursor:auto}
+	section.first .splitter,section.first a,section.first input,section.first select,section.first label{cursor:auto}
+	section.first a,section.first button,section.first summary,section.first [role="button"]{cursor:pointer}
 section.first:has(.band-drop){outline:3px dashed var(--accent);outline-offset:-6px}
 h1{font-size:clamp(32px,4vw,48px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}
 h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
@@ -158,8 +165,8 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
 	/* Last in the sheet so it wins over a { color: var(--accent) }. Dark scheme
 	   was painting footer links #301321 on the #301321 footer (text-invisible). */
 	html,body{color-scheme:light;background-color:#efabc2;color:#301321}
-	header.site-header,header.site-header .bar,header.site-header nav,header.site-header .guides div,header.site-header .phone-menu{background-color:#fff9fb;color:#301321;color-scheme:light;forced-color-adjust:none}
-	header.site-header a,header.site-header a:link,header.site-header a:visited,header.site-header a:hover,header.site-header a:active,header.site-header summary,header.site-header button{color:#301321;-webkit-text-fill-color:#301321;background-color:#fff9fb;forced-color-adjust:none}
+	header.site-header,header.site-header .bar,header.site-header nav,header.site-header .guides div,header.site-header .phone-menu,header.ss-header,header.ss-header .ss-header-row,header.ss-header nav{background-color:#fff9fb;color:#301321;color-scheme:light;forced-color-adjust:none}
+		header.site-header a,header.site-header a:link,header.site-header a:visited,header.site-header a:hover,header.site-header a:active,header.site-header summary,header.site-header button,header.ss-header a,header.ss-header a:link,header.ss-header a:visited,header.ss-header a:hover,header.ss-header a:active,header.ss-header summary{color:#301321;-webkit-text-fill-color:#301321;background-color:#fff9fb;forced-color-adjust:none}
 	footer.site-footer,footer.site-footer .foot,footer.site-footer div,footer.site-footer p{background-color:#301321;color:#fff9fb;color-scheme:light;forced-color-adjust:none}
 	footer.site-footer a,footer.site-footer a:link,footer.site-footer a:visited,footer.site-footer a:hover,footer.site-footer a:active,footer.site-footer strong,footer.site-footer span{color:#fff9fb;-webkit-text-fill-color:#fff9fb;background-color:#301321;forced-color-adjust:none}
 	

@@ -63,7 +63,7 @@ a { color: var(--accent); }
 .button.primary { background: var(--accent); color: var(--on-accent); }
 .button.primary:hover { background: #6e1033; }
 .button.primary:active { background: #571028; }
-.button.primary[aria-disabled="true"] { opacity: .55; }
+.button.primary[aria-disabled="true"] { opacity: 1; background: var(--accent); color: var(--on-accent); }
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
 label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
 input[type="text"], input[type="email"], textarea, select { min-height: 44px; border: 2px solid var(--secondary); border-radius: var(--radius-control); background: #fff; color: var(--text); font: 16px/1.4 var(--font); padding: 8px 12px; }
@@ -71,6 +71,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .progress { height: 10px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
 .progress > span { display: block; height: 100%; background: var(--accent); }
 .receipt { display: grid; gap: 10px; }
+.receipt-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); gap: 12px 16px; align-items: start; }
+.receipt-head > .receipt-summary { grid-column: 1; }
+.receipt-head > .button { grid-column: 1; justify-self: start; }
+.receipt-head > section { grid-column: 2; grid-row: 1 / span 3; }
+.receipt-body { display: grid; }
 .part { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; }
 .play-button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .field-error { color: var(--bad); background: var(--bad-ink); padding: 12px; border-radius: 10px; }
@@ -85,7 +90,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
   .nav { display: none; }
   .nav.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--surface); padding: 12px 16px; }
   .menu-button { display: inline-flex; margin-left: auto; }
-  .foot, .grid-2 { grid-template-columns: 1fr; }
+  .foot, .grid-2, .receipt-head { grid-template-columns: 1fr; }
+  .receipt-head > section { grid-column: 1; grid-row: auto; }
   .part { grid-template-columns: 1fr; }
   h1 { font-size: 32px; }
 }

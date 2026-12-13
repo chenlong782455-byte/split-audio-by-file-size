@@ -54,7 +54,6 @@ export function ProseSection({ section }: { section: Section }) {
               ))}
             </tbody>
           </table>
-          {table.lastCheckedAt ? <p className="checked">Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time></p> : null}
         </div>
       ) : null}
     </section>

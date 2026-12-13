@@ -64,9 +64,13 @@ type Marks = {
 
 const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 
-/** Whether an offer can be shown: words for its button, a funnel id, and a link straight to checkout. */
+/** Whether an offer can be shown: words for its button, a funnel id, and a destination.
+ *  Open sales need a checkout link. A closed plan (free-first) may show the entry
+ *  price as a link to the pricing page, never a checkout control. */
 export function offerIsShowable(offer: PaywallOffer | null | undefined): offer is PaywallOffer {
-  return Boolean(offer && TAG.test(offer.id) && TAG.test(offer.tierId) && offer.button.trim() && /^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href));
+  if (!offer || !TAG.test(offer.id) || !TAG.test(offer.tierId) || !offer.button.trim()) return false;
+  if (/^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href)) return true;
+  return offer.href.startsWith("/") && !offer.href.startsWith("/api/");
 }
 
 // ---- One offer per moment: the page-level registry ----
