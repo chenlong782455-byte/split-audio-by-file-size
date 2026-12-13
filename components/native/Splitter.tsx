@@ -620,8 +620,8 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       <button id="load-sample" className="text-link sample-action" type="button" data-shipsite-example disabled={busy || sampleBusy} onClick={() => void sample()}>
         {sampleBusy ? ui.sampleLoading : ui.sample}
       </button>
-      <p className="sample-credit" data-shipsite-example-credit>{ui.sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox</a>.</p>
       <button className="text-link" type="button" aria-expanded={more} onClick={() => setMore((value) => !value)}>{ui.moreOptions}</button>
+      <p className="sample-credit" data-shipsite-example-credit>{ui.sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox</a>.</p>
       <p className="privacy-line">{ui.staysOnDevice}</p>
       </div>
       {more && (

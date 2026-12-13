@@ -22,7 +22,7 @@
       "body": "On the splitter, type 25000000 in Maximum bytes per part, or a lower number if you want a margin. Start from the original recording. Do not split an exported part again: a second cut can drift the join and still miss the cap."
     },
     {
-      "id": "worked-check",
+      "id": "check-before-upload",
       "title": "Check each part against the cap",
       "body": "Suppose the original is 61,200,000 bytes and the cap is 25,000,000. A passing set might read part 01 at 24,860,000 bytes, part 02 at 24,910,000 bytes, and part 03 at 11,430,000 bytes. Each number is at or under the cap. A part of 25,000,001 bytes fails even if the folder view still says 25 MB. Keep the numbers in filename order, listen across one join, then download the set."
     },

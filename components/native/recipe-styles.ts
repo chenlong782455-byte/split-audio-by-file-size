@@ -165,8 +165,8 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
 	/* Last in the sheet so it wins over a { color: var(--accent) }. Dark scheme
 	   was painting footer links #301321 on the #301321 footer (text-invisible). */
 	html,body{color-scheme:light;background-color:#efabc2;color:#301321}
-	header.site-header,header.site-header .bar,header.site-header nav,header.site-header .guides div,header.site-header .phone-menu{background-color:#fff9fb;color:#301321;color-scheme:light;forced-color-adjust:none}
-	header.site-header a,header.site-header a:link,header.site-header a:visited,header.site-header a:hover,header.site-header a:active,header.site-header summary,header.site-header button{color:#301321;-webkit-text-fill-color:#301321;background-color:#fff9fb;forced-color-adjust:none}
+	header.site-header,header.site-header .bar,header.site-header nav,header.site-header .guides div,header.site-header .phone-menu,header.ss-header,header.ss-header .ss-header-row,header.ss-header nav{background-color:#fff9fb;color:#301321;color-scheme:light;forced-color-adjust:none}
+		header.site-header a,header.site-header a:link,header.site-header a:visited,header.site-header a:hover,header.site-header a:active,header.site-header summary,header.site-header button,header.ss-header a,header.ss-header a:link,header.ss-header a:visited,header.ss-header a:hover,header.ss-header a:active,header.ss-header summary{color:#301321;-webkit-text-fill-color:#301321;background-color:#fff9fb;forced-color-adjust:none}
 	footer.site-footer,footer.site-footer .foot,footer.site-footer div,footer.site-footer p{background-color:#301321;color:#fff9fb;color-scheme:light;forced-color-adjust:none}
 	footer.site-footer a,footer.site-footer a:link,footer.site-footer a:visited,footer.site-footer a:hover,footer.site-footer a:active,footer.site-footer strong,footer.site-footer span{color:#fff9fb;-webkit-text-fill-color:#fff9fb;background-color:#301321;forced-color-adjust:none}
 	`;

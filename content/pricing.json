@@ -41,7 +41,7 @@
     {
       "id": "comparison",
       "title": "Compare plan limits",
-      "body": "Limits are the same for monthly and yearly billing on each plan.",
+      "body": "The charge is plan capacity, not a rate per megabyte, minute, or part. Free holds one recording, Batch holds five, and Studio holds twenty, each at one saved byte cap.",
       "table": {
         "caption": "Recording and preset allowances",
         "columns": [
@@ -96,8 +96,7 @@
             "observedAt": "2026-12-09",
             "sourceUrl": "https://audiosizesplit.app/pricing/"
           }
-        ],
-        "lastCheckedAt": "2026-12-09"
+        ]
       }
     },
     {
