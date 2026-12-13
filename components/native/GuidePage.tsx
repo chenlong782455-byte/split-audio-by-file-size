@@ -5,7 +5,9 @@ import { FaqList, ProseSection } from "./Prose";
 export default function GuidePage(p: NativeRouteProps) {
   const primary = p.content.ctas?.find((c) => c.primary) ?? p.content.ctas?.[0];
   const verb = primary?.label
-    ?? (p.route.path.includes("email")
+    ?? (p.route.path.includes("audacity")
+      ? "Set the cap"
+      : p.route.path.includes("email")
       ? "Split an MP3 for email"
       : p.route.path.includes("whisper")
         ? "Split under the Whisper limit"

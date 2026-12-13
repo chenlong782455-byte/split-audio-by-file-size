@@ -1,0 +1,99 @@
+{
+  "title": "Split Audio by File Size vs Audacity",
+  "description": "A size cap is not a time cut. Compare hand-exporting parts in Audacity with splitting a recording to a byte limit and checking each MP3's actual bytes.",
+  "h1": "Split by a size cap without exporting each part in Audacity",
+  "heroText": "Compare Audacity with this site's browser handoff before you divide a recording a recipient will not take as one file. Leave knowing which job still belongs in the editor and which size-cap handoff you can check here.",
+  "ctas": [
+    {
+      "label": "Set the cap",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "size-cap-not-duration",
+      "title": "A size cap is not a time cut",
+      "body": "A recipient byte or file-size cap is not a duration cut. The recipient is limiting the file they will accept, not awarding a stretch of the interview. Cutting by minutes does not prove each part will fit, whether the cut sits on a round clock mark, a chapter you feel, or the end of a topic. This page never treats length as size.\n\nLength and size come apart as soon as a file is written. Two stretches that run for a similar time can leave as files of different size, and a stretch that looks short on the timeline can still miss the cap. This page has no conversion from minutes into an expected size, and no worked example that would let you skip the finished file. A tidy timeline is not evidence the recipient will accept the file. If you were hoping the clock could stand in for the cap, it cannot, and the rest of this comparison is about how the files are produced, not about how long they play."
+    },
+    {
+      "id": "ordered-handoff",
+      "title": "Hand export does not scale for the whole recording",
+      "body": "Manual export does not scale when the whole recording must be handed over in order. Order means the recipient can follow the original conversation from one part to the next. On an interview, a swapped part can put an answer before the question that prompted it. A single strong sample is not that delivery, even when the sample itself sounds excellent. The job is the whole recording, still in sequence, not a representative clip you liked.\n\nAudacity or another editor still means exporting parts one by one and checking each finished file. You are not done when the first file looks right, because the rest of the source is still waiting in the project. Familiarity with the editor does not change the shape of that work. The passes follow the parts, and they keep following the parts until every stretch has left and the set can be handed over as the original conversation."
+    },
+    {
+      "id": "editor-cost",
+      "title": "What a size-limited editor handoff costs",
+      "body": "A simple size-limited handoff in an editor costs install, menus, per-part export, and re-checks. Those are ordinary costs, not a hidden defect. Install means the editor has to be present before any part exists. Menus mean time in the editor's own interface, which you already know or still have to find. The list is the whole cost this comparison assigns to that path.\n\nA search for audacity split audio by size does not shrink that list. It usually means you are already willing to work inside Audacity, which is a fair place to work. Audacity can split audio. This page agrees with that. It does not treat a missing split as the reason to switch, because that claim would be false. Stay or move based on whether you want the editor loop for a handoff whose only rule is the size cap."
+    },
+    {
+      "id": "what-you-can-verify",
+      "title": "What you can verify in the browser",
+      "body": "What you can verify uses the existing browser tool only. These are properties of the parts that tool writes, not of an editor project you assemble beside it, and not a forecast you make before it runs.",
+      "items": [
+        {
+          "title": "Source and result",
+          "body": "MP3, WAV, or AAC M4A becomes numbered playable MP3 parts at or under the cap. You can open a part and play it; the names carry the sequence."
+        },
+        {
+          "title": "Label on each part",
+          "body": "Each part is labeled with its actual bytes, so the figure you trust is the one on that finished file."
+        },
+        {
+          "title": "Coverage and order",
+          "body": "Coverage and order are checked, which is how a full recording stays a full recording after it is divided."
+        },
+        {
+          "title": "Where it runs",
+          "body": "Processing is local, with no upload. The interview is divided on the device you are using rather than being sent away to be divided."
+        },
+        {
+          "title": "Not a pause cut",
+          "body": "It does not auto-split on speech pauses. A pause is not the rule it follows; the cap is. Silence is an editing choice, and this tool is not making that choice for you."
+        }
+      ]
+    },
+    {
+      "id": "where-an-editor-wins",
+      "title": "Where Audacity still wins",
+      "body": "Read a different guide when the job is not this comparison. Transcription intake is [Split audio for transcription](/split-audio-for-transcription/). A mailbox handoff is [Split MP3 for email](/split-mp3-for-email/). Whisper as the recipient is [Split audio for Whisper](/split-audio-under-25mb-for-whisper/). Those pages are for those recipient jobs. They are not a second copy of this Audacity comparison.",
+      "items": [
+        {
+          "title": "Trimming a highlight",
+          "body": "An editor is still right for trimming a highlight. You are choosing what to keep, and that choice is not a size-cap handoff."
+        },
+        {
+          "title": "General editing",
+          "body": "An editor is still right for general editing. Changing the recording is a different job from dividing it under a cap, and this page will not pretend otherwise."
+        },
+        {
+          "title": "No transcript",
+          "body": "This page does not transcribe. If you need the words rather than the parts, you are outside its job."
+        },
+        {
+          "title": "Devices and length",
+          "body": "This page does not promise every device or length. A long source or an unfamiliar device is not described here as guaranteed."
+        },
+        {
+          "title": "Other recipient limits",
+          "body": "This page does not claim to meet other recipient limits. A size-cap result is not a promise about rules that are not the cap."
+        }
+      ]
+    },
+    {
+      "id": "set-the-cap",
+      "title": "Set the cap and download the parts",
+      "body": "To split large audio without audacity, open [the tool](/), set the cap, and download all numbered parts."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this page show Audacity's clicks for a size-limited export?",
+      "answer": "No. It does not name menus or plugins. The comparison stops at the cost of that path and at what the browser tool lets you verify."
+    },
+    {
+      "question": "Should I run an editor pre-pass and then come back to judge the size?",
+      "answer": "This comparison does not add an editor pre-pass before the size-cap handoff. It also does not give you a minute cut to use as the size result."
+    }
+  ]
+}

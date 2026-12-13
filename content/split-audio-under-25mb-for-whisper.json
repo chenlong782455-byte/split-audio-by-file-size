@@ -34,7 +34,7 @@
     {
       "id": "handoff",
       "title": "Hand the parts to the transcript, not this page",
-      "body": "This page only prepares MP3 parts under the byte cap. For how to label the set and note each part's start time, follow the [transcription guide](/split-audio-for-transcription/). When the limit is a mailbox instead of Whisper, follow the [email guide](/split-mp3-for-email/). Open the [splitter](/) to set 25000000 and download the checked parts."
+      "body": "This page only prepares MP3 parts under the byte cap. For how to label the set and note each part's start time, follow the [transcription guide](/split-audio-for-transcription/). When the limit is a mailbox instead of Whisper, follow the [email guide](/split-mp3-for-email/). To split by a size cap without exporting each part in Audacity, read [Split by a size cap vs Audacity](/split-audio-by-file-size-vs-audacity/). Open the [splitter](/) to set 25000000 and download the checked parts."
     }
   ]
 }

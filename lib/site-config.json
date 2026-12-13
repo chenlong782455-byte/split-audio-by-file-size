@@ -279,6 +279,17 @@
       "navLabel": "Whisper 25 MB",
       "lastModified": "2026-12-10",
       "canonical": "/split-audio-under-25mb-for-whisper/"
+    },
+    {
+      "path": "/split-audio-by-file-size-vs-audacity/",
+      "contentKey": "split-audio-by-file-size-vs-audacity",
+      "role": "compare",
+      "title": "Split Audio by File Size vs Audacity",
+      "description": "A size cap is not a time cut. Compare hand-exporting parts in Audacity with splitting a recording to a byte limit and checking each MP3's actual bytes.",
+      "index": true,
+      "navLabel": "Vs Audacity",
+      "lastModified": "2026-12-13",
+      "canonical": "/split-audio-by-file-size-vs-audacity/"
     }
   ],
   "nav": [
@@ -306,6 +317,10 @@
         {
           "label": "Whisper 25 MB",
           "href": "/split-audio-under-25mb-for-whisper/"
+        },
+        {
+          "label": "Vs Audacity",
+          "href": "/split-audio-by-file-size-vs-audacity/"
         }
       ]
     }
@@ -969,6 +984,10 @@
         {
           "label": "Whisper 25 MB",
           "href": "/split-audio-under-25mb-for-whisper/"
+        },
+        {
+          "label": "Vs Audacity",
+          "href": "/split-audio-by-file-size-vs-audacity/"
         }
       ]
     },

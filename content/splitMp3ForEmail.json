@@ -52,7 +52,7 @@
     {
       "id": "handoff",
       "title": "Give the recipient context",
-      "body": "Say what the recording contains and who should receive it. For a transcript, use the [transcription handoff guide](/split-audio-for-transcription/) to supply extra context."
+      "body": "Say what the recording contains and who should receive it. For a transcript, use the [transcription handoff guide](/split-audio-for-transcription/) to supply extra context. To split by a size cap without exporting each part in Audacity, read [Split by a size cap vs Audacity](/split-audio-by-file-size-vs-audacity/)."
     }
   ],
   "faq": [

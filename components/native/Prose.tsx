@@ -16,7 +16,9 @@ export function ProseSection({ section }: { section: Section }) {
   return (
     <section id={section.id} className="block">
       <h2>{section.title}</h2>
-      {section.body ? <p>{inline(section.body)}</p> : null}
+      {section.body ? section.body.split(/\n\n+/).map((paragraph, i) => (
+        <p key={i}>{inline(paragraph)}</p>
+      )) : null}
       {section.items?.length ? (
         <ul className="facts">
           {section.items.map((item) => (
