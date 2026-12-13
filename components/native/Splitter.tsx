@@ -15,12 +15,14 @@ const FREE_LIMITS = {
   metered_units_per_month: { free: 0, batch: "the paid allowance" },
 } as const;
 
+// Entry offer only (Batch monthly, $3). Same id the pricing cards record as
+// paywall_shown. Free-first: the button goes to /pricing/, never checkout.
 const RESULT_OFFER = {
-  id: 'batch',
+  id: 'batch-monthly',
   tierId: 'batch',
-  button: 'Coming soon — Batch $3/month',
-  terms: null as string | null,
-  href: '',
+  button: 'Get Batch — $3/month',
+  terms: 'Cancel anytime. 14-day refund. Not open yet — free download still works.',
+  href: '/pricing/',
 };
 const RESULT_CLOSED = 'Paid plans are not open yet. Your free download still works.';
 
@@ -345,7 +347,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
       inputRef.current?.click();
       return;
     }
-    if (requestedBytes < 2880 || requestedBytes > 50 * MB) return;
+    if (!Number.isSafeInteger(requestedBytes) || requestedBytes < 2880 || requestedBytes > 4294967295) return;
     setError('');
     setParts([]);
     setZipUrl('');
@@ -549,7 +551,10 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
             <button className="text-link" type="button" onClick={() => inputRef.current?.click()}>{ui.multiDropReselect}</button>
           </div>
         ) : (<>
-        <img src="/images/cut-ribbon.png" alt="" className="ribbon"/><strong>{ui.dropRecording}</strong>
+        <button type="button" className="ribbon-hit" aria-label={ui.chooseFile} onClick={() => inputRef.current?.click()}>
+          <img src="/images/cut-ribbon.png" alt="" className="ribbon" />
+          <strong>{ui.dropRecording}</strong>
+        </button>
         <small className="selected-file">{file ? file.name : ui.fileHint}</small>
         <button className="file-button" type="button" onClick={() => inputRef.current?.click()}>{ui.chooseFile}</button>
         {file && (
@@ -671,36 +676,38 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
               <span className="receipt-limit"> · {ui.limitLabel}: {formatNumber(bytes, "en")} {ui.bytes}</span>
             </p>
             {zipUrl && <a className="button primary" data-zip-download href={zipUrl} download="split-recording.zip" onClick={() => reportJob('download')}>{ui.downloadZip}</a>}
+            {phase === 'done' && !limitPrompt && (
+              <OfferCard
+                moment="result"
+                offer={RESULT_OFFER}
+                title="Split several recordings without repeating the steps."
+                bullets={[
+                  'Free stays 1 recording per run, with the full download.',
+                  'Batch, coming soon: 5 recordings at once, 40 a month. Get Batch — $3/month.',
+                ]}
+                workaround="Free single-file download stays free."
+                comingSoon={{ closedNote: RESULT_CLOSED }}
+              />
+            )}
           </div>
           <p className="zip-note">{ui.zipNote}</p>
-          <ul className="receipt-list" data-output-list>
-            {parts.map((part, index) => (
-              <li className="receipt-row" key={part.name} data-output={part.name} data-verified-part={part.fits ? 'true' : 'false'}>
-                <span className="part-name">{part.name} · {formatMessage(ui.partOf, { index: index + 1, count: parts.length })}</span>
-                <span className="part-range">{clock(part.start)}–{clock(part.end)}</span>
-                <span className="part-bytes">{formatNumber(part.bytes, "en")} {ui.bytes}</span>
-                <span className={part.fits ? 'fit yes' : 'fit no'}>{part.fits ? ui.fits : ui.overLimit}</span>
-                <button className="play-button" type="button" data-part-play aria-pressed={playing === part.name} aria-label={playing === part.name ? ui.pause : ui.play} onClick={() => toggle(part)}>
-                  {playing === part.name ? ui.pause : ui.play}
-                </button>
-                <a className="download-link" data-part-download href={part.url} download={part.name} onClick={() => reportJob('download')}>{ui.download}</a>
-              </li>
-            ))}
-          </ul>
+          <div className="receipt-body">
+            <ul className="receipt-list" data-output-list>
+              {parts.map((part, index) => (
+                <li className="receipt-row" key={part.name} data-output={part.name} data-verified-part={part.fits ? 'true' : 'false'}>
+                  <span className="part-name">{part.name} · {formatMessage(ui.partOf, { index: index + 1, count: parts.length })}</span>
+                  <span className="part-range">{clock(part.start)}–{clock(part.end)}</span>
+                  <span className="part-bytes">{formatNumber(part.bytes, "en")} {ui.bytes}</span>
+                  <span className={part.fits ? 'fit yes' : 'fit no'}>{part.fits ? ui.fits : ui.overLimit}</span>
+                  <button className="play-button" type="button" data-part-play aria-pressed={playing === part.name} aria-label={playing === part.name ? ui.pause : ui.play} onClick={() => toggle(part)}>
+                    {playing === part.name ? ui.pause : ui.play}
+                  </button>
+                  <a className="download-link" data-part-download href={part.url} download={part.name} onClick={() => reportJob('download')}>{ui.download}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
-      )}
-      {phase === 'done' && parts.length > 0 && zipUrl && !limitPrompt && (
-        <OfferCard
-          moment="result"
-          offer={RESULT_OFFER}
-          title="Split several recordings without repeating the steps."
-          bullets={[
-            'Free: 1 recording per run, full download.',
-            'Batch, coming soon: up to 5 at once, 40 a month, $3/month.',
-          ]}
-          workaround="Not open yet. Free single-file download stays free."
-          comingSoon={{ closedNote: RESULT_CLOSED }}
-        />
       )}
       <audio ref={audioRef} hidden onEnded={() => setPlaying('')} />
       <JobLeave onLeave={() => reportJob('leave')} />
