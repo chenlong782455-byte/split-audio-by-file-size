@@ -221,26 +221,22 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
 }
 
 function ComingSoon({ moment, offer, marks, note }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; note: string }) {
-  const [busy, setBusy] = useState(false);
-  const [told, setTold] = useState(false);
   const sent = useRef(false);
+  const href = offer.href.startsWith("/") && !offer.href.startsWith("/api/") ? offer.href : "/pricing/";
   return (
     <>
-      <button
-        type="button"
+      <a
+        href={href}
         {...interestMarks(moment, offer, marks)}
         style={look.button}
-        aria-busy={busy || undefined}
         onClick={() => {
-          setBusy(true);
           if (!sent.current) {
             sent.current = true;
             track("plan_interest", { moment, offer: offer.id, tier: offer.tierId });
           }
-          setTold(true);
         }}
-      >{offer.button}</button>
-      {told ? <p role="status" style={look.terms}>{note}</p> : null}
+      >{offer.button}</a>
+      <p style={look.terms}>{note}</p>
     </>
   );
 }

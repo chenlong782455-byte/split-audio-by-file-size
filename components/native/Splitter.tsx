@@ -31,19 +31,19 @@ type LimitId = keyof typeof FREE_LIMITS;
 const LIMIT_COPY: Record<LimitId, { title: string; body: string }> = {
   files_per_run: {
     title: "Free splits one recording at a time",
-    body: "You added more than one file. Free handles 1 file per run. Batch handles 5. Paid plans are coming soon.",
+    body: "You added more than one file. Free handles 1 file per run, 0 a month, and 0 saved presets. Batch handles 5 files per run, 40 a month, and 5 saved presets.",
   },
   batch_files_per_month: {
     title: "Free has no monthly batch",
-    body: "A monthly batch is not on the free split. Free is 0 batch files per month. Batch is 40. Paid plans are coming soon.",
+    body: "A monthly batch is not on the free split. Free is 0 batch files per month and 1 file per run. Batch is 40 files a month and 5 files per run.",
   },
   saved_presets: {
     title: "Free does not save presets",
-    body: "Saving this cap is not on the free split. Free keeps 0 saved presets. Batch keeps 5. Paid plans are coming soon.",
+    body: "Saving this cap is not on the free split. Free keeps 0 saved presets. Batch keeps 5 saved presets, plus 5 files per run and 40 a month.",
   },
   metered_units_per_month: {
     title: "Free has no metered allowance",
-    body: "A metered run is not on the free split. Free is 0 metered units per month. Batch has the paid allowance. Paid plans are coming soon.",
+    body: "A metered run is not on the free split. Free is 0 metered units per month, 1 file per run, and 0 saved presets. Batch is 5 files per run, 40 a month, and 5 saved presets.",
   },
 };
 
@@ -641,13 +641,13 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           role="status"
           data-shipsite-paywall="limit"
           data-shipsite-moment="limit"
-          data-shipsite-offer="batch"
+          data-shipsite-offer="batch-monthly"
           data-shipsite-reason={limitPrompt.id}
           data-limit={limitPrompt.id}
         >
           <strong>{limitPrompt.title}</strong>
           <p>{limitPrompt.body}</p>
-          <a className="upgrade-link" href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="batch" data-shipsite-reason={limitPrompt.id}>See plans</a>
+          <a className="upgrade-link" href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="batch-monthly" data-shipsite-reason={limitPrompt.id}>Get Batch — $3/month</a>
         </div>
       )}
       {busy && (
@@ -682,8 +682,8 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
                 offer={RESULT_OFFER}
                 title="Split several recordings without repeating the steps."
                 bullets={[
-                  'Free stays 1 recording per run, with the full download.',
-                  'Batch, coming soon: 5 recordings at once, 40 a month. Get Batch — $3/month.',
+                  'Free stays 1 recording per run, 0 a month, and 0 saved presets. The full download stays free.',
+                  'Batch is 5 recordings at once, 40 a month, and 5 saved presets.',
                 ]}
                 workaround="Free single-file download stays free."
                 comingSoon={{ closedNote: RESULT_CLOSED }}

@@ -47,14 +47,15 @@ export default function PricingPage(p: NativeRouteProps) {
   }, [yearly]);
   const plans = p.content.sections.find((s) => s.id === "plans");
   const rest = p.content.sections.filter((s) => s.id !== "plans");
+  const ENTRY = "Get Batch — $3/month";
   const cards = [
-    { name: "Free", price: "$0", period: "no charge", note: "Prepare an individual recording without signing in.", cta: "Use the free splitter", href: "/", recommended: false, offer: "" },
+    { name: "Free", price: "$0", period: "no charge", note: "1 file per run. 0 batch files a month. 0 saved presets. No charge.", cta: "Use the free splitter", href: "/", recommended: false, offer: "", paid: false },
     yearly
-      ? { name: "Batch", price: "$2.50", period: "a month, billed $30 yearly", note: "Save about 17%. Reuse the same workflow throughout the year.", cta: "Coming soon", href: "", recommended: true, offer: "batch-yearly" }
-      : { name: "Batch", price: "$3", period: "billed monthly", note: "Prepare a set of recordings without repeating the same steps.", cta: "Coming soon", href: "", recommended: true, offer: "batch-monthly" },
+      ? { name: "Batch", price: "$2.50", period: "a month, billed $30 yearly", note: "5 files per run, 40 a month, 5 saved presets. Free stays 1 file per run, 0 a month, 0 presets.", cta: ENTRY, href: "", recommended: true, offer: "batch-yearly", paid: true }
+      : { name: "Batch", price: "$3", period: "billed monthly", note: "5 files per run, 40 a month, 5 saved presets. Free stays 1 file per run, 0 a month, 0 presets.", cta: ENTRY, href: "", recommended: true, offer: "batch-monthly", paid: true },
     yearly
-      ? { name: "Studio", price: "$4.17", period: "a month, billed $50 yearly", note: "Save about 17%. Choose one annual bill for recurring larger sets.", cta: "Coming soon", href: "", recommended: false, offer: "studio-yearly" }
-      : { name: "Studio", price: "$5", period: "billed monthly", note: "Prepare larger sets without breaking them into small batches.", cta: "Coming soon", href: "", recommended: false, offer: "studio-monthly" },
+      ? { name: "Studio", price: "$4.17", period: "a month, billed $50 yearly", note: "20 files per run, 160 a month, 20 saved presets. Free stays 1 file per run, 0 a month, 0 presets. Studio itself is $50 a year.", cta: ENTRY, href: "", recommended: false, offer: "studio-yearly", paid: true }
+      : { name: "Studio", price: "$5", period: "billed monthly", note: "20 files per run, 160 a month, 20 saved presets. Free stays 1 file per run, 0 a month, 0 presets. Studio itself is $5 a month.", cta: ENTRY, href: "", recommended: false, offer: "studio-monthly", paid: true },
   ];
   return (
     <>
@@ -78,9 +79,9 @@ export default function PricingPage(p: NativeRouteProps) {
                   <h3>{card.name}{card.recommended ? <span className="mark"> Recommended</span> : null}</h3>
                   <p className="price"><strong>{card.price}</strong> <span>{card.period}</span></p>
                   <p>{card.note}</p>
-                  {card.href
-                    ? <a className="btn" href={card.href}>{card.cta}</a>
-                    : <p className="soon" role="status">{card.cta}</p>}
+                  {card.paid
+                    ? <a className="btn" href="/pricing/#plans" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer={card.offer}>{card.cta}</a>
+                    : <a className="btn" href={card.href}>{card.cta}</a>}
                 </article>
               ))}
             </div>

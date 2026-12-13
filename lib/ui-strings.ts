@@ -15,7 +15,7 @@ export const en = {
   multiDropChoice: 'Choose a dropped recording to split',
   multiDropPlaceholder: 'Select a recording…',
   multiDropReselect: 'Choose a different file',
-  multiDropPlans: 'Paid plans (coming soon)',
+  multiDropPlans: 'Get Batch — $3/month',
   chooseFile: "Choose a recording",
   chooseRecording: "Choose recording",
   dropHint: "or drop an MP3, WAV, or M4A here",
