@@ -42,10 +42,19 @@ function post(event: Record<string, unknown>) {
   }).catch(() => undefined);
 }
 
+/** Notes a report the site already posted, so a later duplicate on the same path is dropped. Never writes the kit's watcher flag. */
+function markOwn(name: string, path: string) {
+  const w = window as Window & { __shipsiteOwnReportList?: Array<{ name: string; path: string; at: number }> };
+  if (!Array.isArray(w.__shipsiteOwnReportList)) return;
+  w.__shipsiteOwnReportList.push({ name, path, at: Date.now() });
+  if (w.__shipsiteOwnReportList.length > 12) w.__shipsiteOwnReportList.shift();
+}
+
 export function track(name: string, props: EventProps = {}) {
   if (typeof window === 'undefined') return;
   const path = window.location.pathname;
   const at = new Date().toISOString();
+  markOwn(name, path);
   window.__shipsiteEvents = window.__shipsiteEvents ?? [];
   window.__shipsiteEvents.push({ name, path, at });
   // Production only: the page's own analytics tags. The site's event stream is always sent.
@@ -75,9 +84,59 @@ export function track(name: string, props: EventProps = {}) {
   post(event);
 }
 
+/** A visit or an export cannot wait for the kit's deferred flush. */
+function postNow(name: string, props: EventProps = {}) {
+  if (typeof window === "undefined") return;
+  const path = window.location.pathname || "/";
+  markOwn(name, path);
+  const body = JSON.stringify({
+    event_id: globalThis.crypto.randomUUID(),
+    name,
+    path,
+    props,
+  });
+  try {
+    if (navigator.sendBeacon) {
+      const sent = navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
+      if (sent) return;
+    }
+  } catch {
+    /* fetch below */
+  }
+  void fetch("/api/_site/events", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body,
+    keepalive: true,
+  }).catch(() => undefined);
+}
+
 export function flushEvents() {
   // sendBeacon already leaves with the page. An empty envelope is not an event
   // and must not be posted on pagehide, or it can race the visit just sent.
+}
+
+const seenPaths = new Set<string>();
+
+/** The visit: a page_view whose props carry entrance: true on the first page of a tab. */
+export function trackPageView() {
+  if (typeof window === 'undefined') return;
+  const path = window.location.pathname || '/';
+  const props: EventProps = {};
+  if (!seenPaths.has('__entrance')) {
+    seenPaths.add('__entrance');
+    props.entrance = true;
+  }
+  if (seenPaths.has(path)) return;
+  seenPaths.add(path);
+  // One immediate report. A second page_view of the same path (the kit's own
+  // deferred send) would cancel this entrance in the brief's event record.
+  postNow("page_view", props);
+}
+
+/** The export, posted at the click so a file download cannot outrun the report. */
+export function trackExport(props: EventProps = {}) {
+  postNow("export", props);
 }
 
 // The one funnel delegate (owner-accounts.md). Copied exactly, unchanged.

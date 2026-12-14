@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { UiStrings } from '../../lib/ui-strings';
 import { formatMessage, formatNumber } from '../../lib/ui-strings';
-import { track } from '../../lib/analytics';
+import { track, trackExport } from '../../lib/analytics';
 import { OfferCard } from '../Paywall';
 
 // Free-tier facts from the site's own records (site-truth). Batch numbers are
@@ -454,7 +454,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
 
   function reportJob(next: 'play' | 'download' | 'adjust' | 'retry' | 'another' | 'leave') {
     if (next === 'download') {
-      track('export', { fmt: 'mp3', parts: parts.length, cap_bytes: bytes });
+      trackExport({ fmt: 'mp3', parts: parts.length, cap_bytes: bytes });
     }
     const job = jobRef.current;
     if (!job || jobSentRef.current) return;
@@ -675,7 +675,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
               {formatMessage(ui.partsVerified, { n: parts.filter((part) => part.fits).length })}
               <span className="receipt-limit"> · {ui.limitLabel}: {formatNumber(bytes, "en")} {ui.bytes}</span>
             </p>
-            {zipUrl && <a className="button primary" data-zip-download href={zipUrl} download="split-recording.zip" onClick={() => reportJob('download')}>{ui.downloadZip}</a>}
+            {zipUrl && <a className="button primary" data-zip-download data-shipsite-export="zip" href={zipUrl} download="split-recording.zip" onClick={() => reportJob('download')}>{ui.downloadZip}</a>}
             {phase === 'done' && !limitPrompt && (
               <OfferCard
                 moment="result"
@@ -702,7 +702,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
                   <button className="play-button" type="button" data-part-play aria-pressed={playing === part.name} aria-label={playing === part.name ? ui.pause : ui.play} onClick={() => toggle(part)}>
                     {playing === part.name ? ui.pause : ui.play}
                   </button>
-                  <a className="download-link" data-part-download href={part.url} download={part.name} onClick={() => reportJob('download')}>{ui.download}</a>
+                  <a className="download-link" data-part-download data-shipsite-export="part" href={part.url} download={part.name} onClick={() => reportJob('download')}>{ui.download}</a>
                 </li>
               ))}
             </ul>
