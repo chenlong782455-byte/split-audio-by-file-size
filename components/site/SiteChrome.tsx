@@ -6,6 +6,19 @@ import type { NativeRouteProps } from "../native/registry";
 
 type Props = Pick<NativeRouteProps, "config" | "route"> & { currentPath?: string };
 
+const barInk = {
+  color: "#301321",
+  backgroundColor: "#fff9fb",
+  backgroundImage: "linear-gradient(#fff9fb, #fff9fb)",
+  colorScheme: "light" as const,
+  forcedColorAdjust: "none" as const,
+};
+
+const linkInk = {
+  ...barInk,
+  WebkitTextFillColor: "#301321",
+};
+
 export function SiteHeader({ config, route, currentPath }: Props) {
   const [open, setOpen] = useState(false);
   const path = usePathname() || currentPath || route.path;
@@ -13,41 +26,41 @@ export function SiteHeader({ config, route, currentPath }: Props) {
   return (
     <>
     <a className="skip" href="#main">Skip to content</a>
-    <header className="site-header" data-surface="light" style={{ background: "#fff9fb", color: "#301321" }}>
-      <div className="bar">
-        <a href="/" className="brand" style={{ color: "#301321", backgroundColor: "#fff9fb" }}>
+    <header className="site-header" data-surface="light" style={{ backgroundColor: "#fff9fb", backgroundImage: "linear-gradient(#fff9fb,#fff9fb)", color: "#301321", colorScheme: "light only" }}>
+      <div className="bar" style={{ backgroundColor: "#fff9fb", backgroundImage: "linear-gradient(#fff9fb,#fff9fb)", color: "#301321", colorScheme: "light only" }}>
+        <a href="/" className="brand" style={linkInk}>
           <img src={config.brandLogo || "/brand/logo.svg"} alt="" width={28} height={28} />
           <span>{config.brandName}</span>
         </a>
-        <nav className="desk" aria-label="Primary" style={{ background: "#fff9fb", color: "#301321" }}>
+        <nav className="desk" aria-label="Primary" style={{ backgroundColor: "#fff9fb", backgroundImage: "linear-gradient(#fff9fb,#fff9fb)", color: "#301321", colorScheme: "light only" }}>
           {config.nav.map((n) => (
-            <a href={n.href} key={n.href} style={{ color: "#301321", background: "#fff9fb" }} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
+            <a href={n.href} key={n.href} style={linkInk} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
           ))}
           {guides.length ? (
             <details className="guides">
-              <summary>Guides</summary>
-              <div>
+              <summary style={linkInk}>Guides</summary>
+              <div style={{ backgroundColor: "#fff9fb", backgroundImage: "linear-gradient(#fff9fb,#fff9fb)", color: "#301321" }}>
                 {guides.map((n) => (
-                  <a href={n.href} key={n.href} style={{ color: "#301321", background: "#fff9fb" }} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
+                  <a href={n.href} key={n.href} style={linkInk} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
                 ))}
               </div>
             </details>
           ) : null}
         </nav>
-        <a className="header-cta" href="/#tool" style={{ color: "#301321", background: "#fff9fb" }}>Split recording</a>
-        <button type="button" className="menu-btn" aria-expanded={open} aria-controls="phone-menu" onClick={() => setOpen((v) => !v)}>
+        <a className="header-cta" href="/#tool" style={linkInk}>Split recording</a>
+        <button type="button" className="menu-btn" style={linkInk} aria-expanded={open} aria-controls="phone-menu" onClick={() => setOpen((v) => !v)}>
           {open ? "Close" : "Menu"}
         </button>
       </div>
       {open ? (
-        <nav id="phone-menu" className="phone-menu" aria-label="Mobile">
+        <nav id="phone-menu" className="phone-menu" aria-label="Mobile" style={{ backgroundColor: "#fff9fb", backgroundImage: "linear-gradient(#fff9fb,#fff9fb)", color: "#301321" }}>
           {config.nav.map((n) => (
-            <a href={n.href} key={n.href} style={{ color: "#301321", background: "#fff9fb" }} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
+            <a href={n.href} key={n.href} style={linkInk} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
           ))}
           {guides.map((n) => (
-            <a href={n.href} key={n.href} style={{ color: "#301321", background: "#fff9fb" }} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
+            <a href={n.href} key={n.href} style={linkInk} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
           ))}
-          <a href="/contact/" style={{ color: "#301321", background: "#fff9fb" }}>Contact</a>
+          <a href="/contact/" style={linkInk}>Contact</a>
         </nav>
       ) : null}
     </header>

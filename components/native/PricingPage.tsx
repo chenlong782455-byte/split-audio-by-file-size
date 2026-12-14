@@ -47,15 +47,14 @@ export default function PricingPage(p: NativeRouteProps) {
   }, [yearly]);
   const plans = p.content.sections.find((s) => s.id === "plans");
   const rest = p.content.sections.filter((s) => s.id !== "plans");
-  const ENTRY = "Get Batch — $3/month";
   const cards = [
     { name: "Free", price: "$0", period: "no charge", note: "Set a byte cap, split one recording, and download the parts. Nothing is stored.", cta: "Use the free splitter", href: "/", recommended: false, offer: "", paid: false },
     yearly
-      ? { name: "Batch", price: "$2.50", period: "a month, billed $30 yearly", note: "Save the byte cap you reuse, then run a set without resetting it each time. One yearly invoice.", cta: ENTRY, href: "", recommended: true, offer: "batch-yearly", paid: true }
-      : { name: "Batch", price: "$3", period: "billed monthly", note: "Save the byte cap you reuse, then run a set without resetting it each time. Cancel before the next month.", cta: ENTRY, href: "", recommended: true, offer: "batch-monthly", paid: true },
+      ? { name: "Batch", price: "$2.50", period: "a month, billed $30 yearly", note: "Save the byte cap you reuse, then run a set without resetting it each time. One yearly invoice.", cta: "Get Batch — $30/year", href: "", recommended: true, offer: "batch-yearly", paid: true }
+      : { name: "Batch", price: "$3", period: "billed monthly", note: "Save the byte cap you reuse, then run a set without resetting it each time. Cancel before the next month.", cta: "Get Batch — $3/month", href: "", recommended: true, offer: "batch-monthly", paid: true },
     yearly
-      ? { name: "Studio", price: "$4.17", period: "a month, billed $50 yearly", note: "Keep a library of caps for different recipients and run the whole set in one pass. One yearly invoice.", cta: ENTRY, href: "", recommended: false, offer: "studio-yearly", paid: true }
-      : { name: "Studio", price: "$5", period: "billed monthly", note: "Keep a library of caps for different recipients and run the whole set in one pass. Cancel before the next month.", cta: ENTRY, href: "", recommended: false, offer: "studio-monthly", paid: true },
+      ? { name: "Studio", price: "$4.17", period: "a month, billed $50 yearly", note: "Keep a library of caps for different recipients and run the whole set in one pass. One yearly invoice.", cta: "Get Studio — $50/year", href: "", recommended: false, offer: "studio-yearly", paid: true }
+      : { name: "Studio", price: "$5", period: "billed monthly", note: "Keep a library of caps for different recipients and run the whole set in one pass. Cancel before the next month.", cta: "Get Studio — $5/month", href: "", recommended: false, offer: "studio-monthly", paid: true },
   ];
   return (
     <>
@@ -80,7 +79,7 @@ export default function PricingPage(p: NativeRouteProps) {
                   <p className="price"><strong>{card.price}</strong> <span>{card.period}</span></p>
                   <p>{card.note}</p>
                   {card.paid
-                    ? <a className="btn" href="/pricing/#plans" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer={card.offer}>{card.cta}</a>
+                    ? <button type="button" className="btn" disabled aria-disabled="true">{`Opening soon · ${card.cta}`}</button>
                     : <a className="btn" href={card.href}>{card.cta}</a>}
                 </article>
               ))}
