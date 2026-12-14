@@ -135,7 +135,12 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 		  .phone-menu a{color:#301321;background:#fff9fb;text-decoration:none;min-height:44px;display:flex;align-items:center}
 	}
 .page{width:100%;max-width:none;margin:0;padding:24px 0;box-sizing:border-box}
-.lede{font-size:18px;line-height:1.5;max-width:68ch}
+	/* Reading measure sits on main (globals.css) so it beats main{width:min(1120px)}.
+	   68ch of Public Sans 17px is about 72 characters a line, inside 45–90. */
+	main:has(.page.reading),main:has(section.first.narrow){width:min(58ch,calc(100% - 40px))}
+	main:has(.page.reading) .page.reading,main:has(section.first.narrow) section.first.narrow,main:has(.page.reading) :is(p,li){max-width:none;width:auto}
+	.page .block,section.first .lede,section.first > .hint,.page .facts li,.page .faq p{max-width:58ch}
+.lede{font-size:18px;line-height:1.5;max-width:58ch}
 section.first{cursor:pointer}
 	section.first .splitter,section.first a,section.first input,section.first select,section.first label{cursor:auto}
 	section.first a,section.first button,section.first summary,section.first [role="button"]{cursor:pointer}
