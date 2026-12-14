@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { NativeRouteProps } from "../native/registry";
+import { SiteEvents } from "../SiteEvents";
+import { trackPageView } from "../../lib/analytics";
 
 type Props = Pick<NativeRouteProps, "config" | "route"> & { currentPath?: string };
 
@@ -22,10 +24,12 @@ const linkInk = {
 export function SiteHeader({ config, route, currentPath }: Props) {
   const [open, setOpen] = useState(false);
   const path = usePathname() || currentPath || route.path;
+  useEffect(() => { trackPageView(); }, [path]);
   const guides = (config.footerGroups ?? []).find((g) => g.title === "Guides")?.links ?? [];
   return (
     <>
     <a className="skip" href="#main">Skip to content</a>
+    <SiteEvents />
     <header className="site-header" data-surface="light" style={{ backgroundColor: "#fff9fb", backgroundImage: "linear-gradient(#fff9fb,#fff9fb)", color: "#301321", colorScheme: "light only" }}>
       <div className="bar" style={{ backgroundColor: "#fff9fb", backgroundImage: "linear-gradient(#fff9fb,#fff9fb)", color: "#301321", colorScheme: "light only" }}>
         <a href="/" className="brand" style={linkInk}>
@@ -70,6 +74,8 @@ export function SiteHeader({ config, route, currentPath }: Props) {
 
 export function SiteFooter({ config }: Props) {
   return (
+    <>
+    <SiteEvents />
     <footer className="site-footer" style={{ background: "#301321", color: "#fff9fb" }}>
       <div className="foot">
         {(config.footerGroups ?? []).map((g) => (
@@ -82,5 +88,6 @@ export function SiteFooter({ config }: Props) {
         <a className="shipsite" href="https://shipsite.ai" style={{ color: "#fff9fb", backgroundColor: "#301321", WebkitTextFillColor: "#fff9fb" }}>Built with ShipSite</a>
       </div>
     </footer>
+    </>
   );
 }
