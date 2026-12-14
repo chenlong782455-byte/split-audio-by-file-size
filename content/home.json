@@ -129,7 +129,7 @@
     {
       "id": "closing",
       "title": "Ready to split?",
-      "body": "Use the limit from your destination. To compare this with exporting each part in Audacity, read [split audio by file size vs audacity](/split-audio-by-file-size-vs-audacity/)."
+      "body": "Use the limit from your destination. If Whisper rejects a file over 25 MB, follow [split audio under 25mb for whisper](/split-audio-under-25mb-for-whisper/). To compare this with exporting each part in Audacity, read [split audio by file size vs audacity](/split-audio-by-file-size-vs-audacity/)."
     }
   ],
   "faq": [

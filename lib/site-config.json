@@ -42,7 +42,7 @@
       "copyContractRef": "copy:45a65d3cfed31161ef87122b84d6190990df8db0f9d085a7bf2889fa5ff9d660",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-14"
     },
     {
       "path": "/pricing/",
@@ -239,7 +239,7 @@
       "copyContractRef": "copy:16fb5bf61579c2033cffe834f6384503993c0080b55bbd34b32d8f18021c0684",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-14"
     },
     {
       "path": "/split-mp3-for-email/",
