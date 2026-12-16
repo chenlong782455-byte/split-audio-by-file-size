@@ -24,7 +24,7 @@ export function ProseSection({ section }: { section: Section }) {
           {section.items.map((item) => (
             <li key={item.title}>
               <strong>{item.title}</strong>
-              <span>{inline(item.body)}</span>
+              <span className="fact-body">{inline(item.body)}</span>
             </li>
           ))}
         </ul>
@@ -34,7 +34,7 @@ export function ProseSection({ section }: { section: Section }) {
           {section.steps.map((step) => (
             <li key={step.title}>
               <strong>{step.title}</strong>
-              <span>{inline(step.body)}</span>
+              <span className="step-body">{inline(step.body)}</span>
             </li>
           ))}
         </ol>

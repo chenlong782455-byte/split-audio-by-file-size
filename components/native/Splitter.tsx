@@ -524,7 +524,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
   const stage = phase === 'reading' ? ui.reading : phase === 'encoding' ? ui.encoding : phase === 'verifying' ? ui.verifying : phase === 'packing' ? ui.packing : '';
 
   return (
-    <div className={`splitter${bandDrop ? " band-drop" : ""}`} id="splitter" data-capability="split-recording" data-operation="split-recording" data-tool="split-recording" ref={stageRef}>
+    <div className={`splitter tool-card${bandDrop ? " band-drop" : ""}`} id="splitter" data-capability="split-recording" data-operation="split-recording" data-tool="split-recording" ref={stageRef}>
       <div className="tool-form">
       <div
         className={`drop-zone${drag ? ' drag-over' : ''}`}

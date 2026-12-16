@@ -147,6 +147,17 @@ section.first{cursor:pointer}
 section.first:has(.band-drop){outline:3px dashed var(--accent);outline-offset:-6px}
 h1{font-size:clamp(32px,4vw,48px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}
 h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
+.facts,.steps{display:grid;gap:12px;margin:12px 0;padding:0;list-style:none}
+.facts li,.steps li{display:grid;gap:4px;margin:0}
+.facts li strong,.steps li strong{display:block}
+.fact-body,.step-body{display:block}
+.table-wrap{overflow-x:auto;margin:12px 0}
+.table-wrap table{width:100%;border-collapse:collapse;background:var(--surface)}
+.table-wrap caption{text-align:left;font-weight:700;padding:0 0 8px}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--surface-alt)}
+.table-wrap tbody tr:nth-child(even){background:var(--accent-soft)}
+.splitter.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px #30132122;padding:16px;display:grid;gap:14px}
 .prose{max-width:72ch;font-size:17px;line-height:1.55}
 .prose p{margin:0 0 14px}
 .section{padding:28px 0}
