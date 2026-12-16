@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Split Audio By File Size — Free Online Tool",
-      "description": "Split Audio By File Size for free. Prepare a whole recording as playable MP3 parts under your chosen cap, with exact byte counts and ordered downloads.",
+      "title": "Split Audio Online Free by File Size",
+      "description": "Free audio splitter online. Split a recording into playable MP3 parts under your file-size cap, then check each part’s exact byte count. No account.",
       "index": true,
       "canonical": "/",
       "navLabel": "Audio Splitter",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:45a65d3cfed31161ef87122b84d6190990df8db0f9d085a7bf2889fa5ff9d660",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-14"
+      "lastModified": "2026-12-15"
     },
     {
       "path": "/pricing/",
