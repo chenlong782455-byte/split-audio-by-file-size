@@ -216,8 +216,8 @@
     {
       "path": "/split-audio-for-transcription/",
       "contentKey": "splitAudioForTranscription",
-      "title": "Split Audio for Transcription | Split Audio By File Size",
-      "description": "Split audio for transcription, check the parts and submit a complete recording in order.",
+      "title": "Split audio for transcription",
+      "description": "Split a large audio file for transcription to your own byte cap, then check each playable MP3 part's exact bytes before you submit the ordered set.",
       "index": true,
       "canonical": "/split-audio-for-transcription/",
       "navLabel": "Transcription Guide",

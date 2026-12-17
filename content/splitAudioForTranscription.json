@@ -1,104 +1,48 @@
 {
-  "title": "Split Audio for Transcription | Split Audio By File Size",
-  "description": "Split audio for transcription, check the parts and submit a complete recording in order.",
-  "h1": "Split Audio for Transcription: Guide",
-  "heroText": "Split audio for transcription when a full interview or meeting will not fit the receiving service. Prepare one ordered set so the transcript can follow the original conversation.",
-  "ctas": [
-    {
-      "label": "Split a recording",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Split Audio for Transcription",
+  "description": "Split large audio file for transcription into playable MP3 parts under your own byte cap. Check each part's exact bytes, listen across joins, and hand off an ordered set.",
+  "h1": "Split audio for transcription",
+  "heroText": "Split large audio file for transcription on this page. Set your own byte cap, cut one recording into playable MP3 parts, and check each part's exact byte count before you hand the set off.",
+  "ctas": [],
   "sections": [
     {
-      "id": "check-intake",
-      "title": "Check the intake rules",
-      "body": "Before splitting, check what the recipient accepts. A service can reject a valid file for a reason unrelated to its size.",
-      "steps": [
-        {
-          "title": "Read the format list",
-          "body": "Confirm the service accepts MP3. If your client specifies a different delivery format, agree on the format before processing the source."
-        },
-        {
-          "title": "Separate size from time",
-          "body": "A file size cap and a maximum duration are different rules. A small file can still run too long, so inspect the duration of each exported part if both rules apply."
-        },
-        {
-          "title": "Check the job allowance",
-          "body": "Find out whether your service counts each file as a separate job. If several recordings need preparation, see the [batch processing plans](/pricing/) for availability."
-        }
-      ]
+      "id": "split-to-cap",
+      "title": "Split to the cap first",
+      "body": "Use the splitter above. Type the recipient's ceiling in Maximum bytes per part, then split the original recording once. Suppose the recipient accepts 10,000,000 bytes and the recording is 27,400,000 bytes. A passing set might read part 01 at 9,840,000 bytes, part 02 at 9,910,000 bytes, and part 03 at 7,650,000 bytes. Each part is at or under the number you typed. Start from the original. Do not split an exported part again: a second cut can drift the join and still miss the cap."
     },
     {
-      "id": "split",
-      "title": "Prepare the parts",
-      "body": "Split the original using a byte limit no higher than the receiving service’s cap. If you need to try a different limit, start again from the original rather than splitting an exported part."
+      "id": "check-parts",
+      "title": "Check each part before you submit",
+      "body": "Read the exact byte count printed on each part, not a rounded folder size. One MB means 1,000,000 bytes and one MiB means 1,048,576 bytes, so a file a manager calls 10 MB can already be over a 10,000,000-byte cap. A part of 10,000,001 bytes fails even if the folder still says 10 MB. Keep the numbers in filename order, then submit only a set where every part is at or under the cap you set."
     },
     {
-      "id": "audit",
-      "title": "Audit the handoff",
-      "body": "For an interview with a guest and a host, keep all parts under one project name. Use a short delivery note so a reviewer can spot a missing part without listening through the set.",
-      "steps": [
-        {
-          "title": "Make a manifest",
-          "body": "List the parts in playback order and give the total count, such as four parts for Monday's interview. Keep the numbered suffixes intact when adding a project prefix."
-        },
-        {
-          "title": "Listen across a join",
-          "body": "Play the end of one part and the beginning of the next. If a sentence crosses the boundary, tell the transcriber to read those lines together rather than treating the second file as a new topic."
-        },
-        {
-          "title": "Mark the time origin",
-          "body": "If a transcript starts each file at zero, note where each part starts in the original. A marker at 00:01:10 in a part starting at 00:18:00 belongs at 00:19:10 in the full interview."
-        },
-        {
-          "title": "Keep a review copy",
-          "body": "Save the source separately until the finished transcript is checked. Use it to resolve unclear words at a join rather than guessing from the text alone."
-        }
-      ]
+      "id": "listen-joins",
+      "title": "Listen across joins in order",
+      "body": "Play the end of one part and the start of the next. The cut should continue the same sentence, not repeat it or leave a hole. A marker you hear at 00:01:10 in a part that starts at 00:18:00 belongs at 00:19:10 in the original. Note each part's start time that way so a later correction lands on the full recording, not only inside the part."
     },
     {
-      "id": "submit",
-      "title": "Submit and reconcile",
-      "body": "Compare the exported byte counts with the service's cap before sending. Once submitted, match the service's job list against your manifest before retrying any file. For delivery through a mailbox, use the [email attachment guide](/split-mp3-for-email/). When Whisper rejects a recording over 25 MB, follow [split audio under 25mb for whisper](/split-audio-under-25mb-for-whisper/). To split by a size cap without exporting each part in Audacity, read [split audio by file size vs audacity](/split-audio-by-file-size-vs-audacity/)."
+      "id": "size-duration",
+      "title": "Treat size and duration separately",
+      "body": "A byte cap is not a minute limit. The same length of speech can land well under or over the cap depending on the encoding, so a duration guess cannot prove a part will be accepted. Splitting does not produce a transcript. It only prepares playable MP3 parts you can hand to the person or service that does. MP3 is the handoff format this splitter writes."
+    },
+    {
+      "id": "handoff",
+      "title": "Check the set before you hand it off",
+      "body": "Before you send the set, confirm four things: the parts are in order, each exact byte count is at or under the cap, you listened across at least one join, and you have a short manifest (part number, exact bytes, and that part's start time in the original). When the ceiling is Whisper's upload limit, follow the [Whisper guide](/split-audio-under-25mb-for-whisper/). When it is a mailbox attachment limit, follow the [email guide](/split-mp3-for-email/). To see why a size cap is not a hand export in an editor, read [Split by a size cap vs Audacity](/split-audio-by-file-size-vs-audacity/)."
     }
   ],
   "faq": [
     {
-      "question": "Should I send speaker names separately?",
-      "answer": "Yes, if the recipient needs a speaker list or spelling guide. Send it alongside the recording and include how each person is introduced so the reviewer can match names to voices."
+      "question": "Does splitting produce a transcript?",
+      "answer": "No. Splitting only prepares playable MP3 parts under the byte cap you set. Transcription happens after you hand the ordered set to the service or person who writes it."
     },
     {
-      "question": "Does splitting produce a transcript?",
-      "answer": "No. It prepares files for a separate service or person to transcribe."
+      "question": "How do I place a time I hear inside one part?",
+      "answer": "Add the time inside the part to that part's start in the original. A marker at 00:01:10 in a part that starts at 00:18:00 belongs at 00:19:10."
+    },
+    {
+      "question": "Why check exact bytes instead of the folder size?",
+      "answer": "A file manager rounds. One MB is 1,000,000 bytes and one MiB is 1,048,576 bytes, so a part shown as 10 MB can already be over a 10,000,000-byte cap. The count on each part is the number to trust."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": [
-      "Article",
-      "FAQPage"
-    ],
-    "headline": "Split Audio for Transcription",
-    "url": "https://audiosizesplit.app/split-audio-for-transcription/",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Should I send speaker names separately?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, if the recipient needs a speaker list or spelling guide. Send it alongside the recording and include how each person is introduced so the reviewer can match names to voices."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does splitting produce a transcript?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. It prepares files for a separate service or person to transcribe."
-        }
-      }
-    ]
-  }
+  ]
 }

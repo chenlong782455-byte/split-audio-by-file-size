@@ -62,11 +62,11 @@ export function ProseSection({ section }: { section: Section }) {
   );
 }
 
-export function FaqList({ faq }: { faq: PageContent["faq"] }) {
+export function FaqList({ faq, title = "Questions" }: { faq: PageContent["faq"]; title?: string }) {
   if (!faq?.length) return null;
   return (
     <section className="block" id="questions">
-      <h2>Questions</h2>
+      <h2>{title}</h2>
       <div className="faq">
         {faq.map((item) => (
           <details key={item.question}>
