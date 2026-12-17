@@ -164,7 +164,7 @@ function readAudio(file: File) {
   });
 }
 
-export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
+export default function Splitter({ ui, offers = true }: { ui: UiStrings; language?: string; offers?: boolean }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const chooseRef = useRef<(list: FileList | null) => void>((list) => {
@@ -635,7 +635,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
           <label className="check-label"><input type="checkbox" checked={pause} onChange={(event) => { setPause(event.target.checked); reportJob('adjust'); }} /> {ui.pauseSearch}</label>
         </div>
       )}
-      {limitPrompt && (
+      {offers && limitPrompt && (
         <div
           className="upgrade-prompt"
           role="status"
@@ -676,7 +676,7 @@ export default function Splitter({ ui }: { ui: UiStrings; language?: string }) {
               <span className="receipt-limit"> · {ui.limitLabel}: {formatNumber(bytes, "en")} {ui.bytes}</span>
             </p>
             {zipUrl && <a className="button primary" data-zip-download data-shipsite-export="zip" href={zipUrl} download="split-recording.zip" onClick={() => reportJob('download')}>{ui.downloadZip}</a>}
-            {phase === 'done' && !limitPrompt && (
+            {offers && phase === 'done' && !limitPrompt && (
               <OfferCard
                 moment="result"
                 offer={RESULT_OFFER}
