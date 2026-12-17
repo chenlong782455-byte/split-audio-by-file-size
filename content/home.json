@@ -38,24 +38,16 @@
       "id": "verified-example",
       "title": "Check the finished parts",
       "body": "Use the byte counts beside the finished files to check them against your cap. The numbers below illustrate the check; they are not from a processed recording.",
-      "steps": [
-        {
-          "title": "Start with the ceiling",
-          "body": "Suppose the recipient accepts files of up to 5,000,000 bytes. That is the threshold for each output, not the amount of audio or the combined size of the set."
-        },
-        {
-          "title": "Read the exact counts",
-          "body": "If part 01 is 4,980,000 bytes and part 02 is 2,160,000 bytes, each passes on its own. A file of 5,000,001 bytes fails even if your file manager rounds it to the same display size."
-        },
-        {
-          "title": "Confirm the sequence",
-          "body": "Open adjacent parts in order and listen across the join. For a spoken interview, use a phrase near the boundary as a landmark so you can tell where to resume."
-        },
-        {
-          "title": "Save the set together",
-          "body": "Extract the archive before handing off individual audio files. Store the parts in a folder named for the source recording so part 01 from another session does not get mixed in."
-        }
-      ]
+      "table": {
+        "caption": "Worked check against a 5,000,000-byte ceiling",
+        "columns": ["Check", "What to read", "A pass"],
+        "rows": [
+          {"cells": ["Ceiling", "The number typed in Maximum bytes per part", "5,000,000 bytes for each output, not the combined size of the set"]},
+          {"cells": ["Exact counts", "The byte count beside each finished file", "Part 01 at 4,980,000 bytes and part 02 at 2,160,000 bytes each pass. 5,000,001 bytes fails even when a file manager rounds it to the same display size."]},
+          {"cells": ["Sequence", "Adjacent parts opened in order", "A spoken phrase near the join is a landmark, so you can tell where to resume."]},
+          {"cells": ["Set together", "The ZIP extracted before handoff", "Parts sit in a folder named for the source recording, so part 01 from another session is not mixed in."]}
+        ]
+      }
     },
     {
       "id": "size-and-limits",

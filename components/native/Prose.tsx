@@ -51,7 +51,7 @@ export function ProseSection({ section }: { section: Section }) {
                 <tr key={row.cells.join("|")}>
                   {row.cells.map((cell, i) => i === 0
                     ? <th key={cell} scope="row">{cell}</th>
-                    : <td key={cell}>{cell}</td>)}
+                    : <td key={cell} data-label={table.columns[i]}>{cell}</td>)}
                 </tr>
               ))}
             </tbody>
