@@ -138,24 +138,33 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .page{width:100%;max-width:none;margin:0;padding:24px 0;box-sizing:border-box}
 	/* Reading measure sits on main (globals.css) so it beats main{width:min(1120px)}.
 	   68ch of Public Sans 17px is about 72 characters a line, inside 45–90. */
-	main:has(.page.reading),main:has(section.first.narrow){width:min(58ch,calc(100% - 40px))}
-	main:has(.page.reading) .page.reading,main:has(section.first.narrow) section.first.narrow,main:has(.page.reading) :is(p,li){max-width:none;width:auto}
-	.page .block,section.first .lede,section.first > .hint,.page .facts li,.page .faq p{max-width:58ch}
-.lede{font-size:18px;line-height:1.5;max-width:58ch}
+	main:has(.page.reading),main:has(section.first.narrow){width:min(1120px,calc(100% - 40px))}
+	main:has(.page.reading) .page.reading,main:has(section.first.narrow) section.first.narrow{max-width:none;width:auto}
+	.page .block,section.first .lede,section.first > .hint,.page .facts li,.page .faq p{max-width:none}
+.lede{font-size:18px;line-height:1.5;max-width:none}
 section.first{cursor:pointer}
 	section.first .splitter,section.first a,section.first input,section.first select,section.first label{cursor:auto}
 	section.first a,section.first button,section.first summary,section.first [role="button"]{cursor:pointer}
 section.first:has(.band-drop){outline:3px dashed var(--accent);outline-offset:-6px}
 h1{font-size:clamp(32px,4vw,48px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}
 h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
-.facts,.steps{display:grid;gap:12px;margin:12px 0;padding:0;list-style:none}
-.facts li,.steps li{display:grid;gap:4px;margin:0}
-.facts li strong,.steps li strong{display:block}
-.fact-body,.step-body{display:block}
+.facts,.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0;padding:0;list-style:none}
+.facts li,.steps li{display:grid;gap:4px;margin:0;line-height:1.45;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.facts li strong,.steps li strong{display:block;line-height:1.3}
+.fact-body,.step-body{display:block;line-height:1.45}
 .table-wrap{overflow-x:auto;margin:12px 0}
 .table-wrap table{width:100%;border-collapse:collapse;background:var(--surface)}
 .table-wrap caption{text-align:left;font-weight:700;padding:0 0 8px}
 .table-wrap th,.table-wrap td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.table-wrap tbody th{min-width:11rem;white-space:nowrap}
+	@media(max-width:800px){
+	  .facts,.steps{grid-template-columns:1fr}
+	  .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+	  .table-wrap,.table-wrap table,.table-wrap tbody,.table-wrap tr{display:block;min-width:0;width:100%}
+	  .table-wrap tr{border:1px solid var(--line);margin:0 0 12px}
+	  .table-wrap tbody th,.table-wrap td{display:block;border:0;border-bottom:1px solid var(--line);min-width:0;white-space:normal}
+	  .table-wrap td::before{content:attr(data-label);display:block;font-weight:700;font-size:13px}
+	}
 .table-wrap thead th{background:var(--surface-alt)}
 .table-wrap tbody tr:nth-child(even){background:var(--accent-soft)}
 .splitter.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px #30132122;padding:16px;display:grid;gap:14px}

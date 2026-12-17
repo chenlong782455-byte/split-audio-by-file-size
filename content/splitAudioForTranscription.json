@@ -6,9 +6,9 @@
   "ctas": [],
   "sections": [
     {
-      "id": "split-to-cap",
+      "id": "check-intake",
       "title": "Split to the cap first",
-      "body": "Use the splitter above. Type the recipient's ceiling in Maximum bytes per part, then split the original recording once. Suppose the recipient accepts 10,000,000 bytes and the recording is 27,400,000 bytes. A passing set might read part 01 at 9,840,000 bytes, part 02 at 9,910,000 bytes, and part 03 at 7,650,000 bytes. Each part is at or under the number you typed. Start from the original. Do not split an exported part again: a second cut can drift the join and still miss the cap."
+      "body": "Use the splitter above. Type the recipient's ceiling in Maximum bytes per part, then split the original recording once. Suppose the recipient accepts 10,000,000 bytes and the recording is 27,400,000 bytes. A passing set might read part 01 at 9,840,000 bytes, part 02 at 9,910,000 bytes, and part 03 at 7,650,000 bytes. Each part is at or under the number you typed. Start from the original. Do not split an exported part again: a second cut can drift the join and still miss the cap. The [SI brochure](https://www.bipm.org/en/publications/si-brochure) defines the decimal mega (10^6 bytes) separately from the binary mebi (2^20 bytes), and the [NIST guide to binary prefixes](https://physics.nist.gov/cuu/Units/binary.html) shows the same distinction, so a rounded MB field is not the same number as the upload cap."
     },
     {
       "id": "check-parts",
@@ -16,7 +16,7 @@
       "body": "Read the exact byte count printed on each part, not a rounded folder size. One MB means 1,000,000 bytes and one MiB means 1,048,576 bytes, so a file a manager calls 10 MB can already be over a 10,000,000-byte cap. A part of 10,000,001 bytes fails even if the folder still says 10 MB. Keep the numbers in filename order, then submit only a set where every part is at or under the cap you set."
     },
     {
-      "id": "listen-joins",
+      "id": "audit",
       "title": "Listen across joins in order",
       "body": "Play the end of one part and the start of the next. The cut should continue the same sentence, not repeat it or leave a hole. A marker you hear at 00:01:10 in a part that starts at 00:18:00 belongs at 00:19:10 in the original. Note each part's start time that way so a later correction lands on the full recording, not only inside the part."
     },
@@ -26,7 +26,7 @@
       "body": "A byte cap is not a minute limit. The same length of speech can land well under or over the cap depending on the encoding, so a duration guess cannot prove a part will be accepted. Splitting does not produce a transcript. It only prepares playable MP3 parts you can hand to the person or service that does. MP3 is the handoff format this splitter writes."
     },
     {
-      "id": "handoff",
+      "id": "submit",
       "title": "Check the set before you hand it off",
       "body": "Before you send the set, confirm four things: the parts are in order, each exact byte count is at or under the cap, you listened across at least one join, and you have a short manifest (part number, exact bytes, and that part's start time in the original). When the ceiling is Whisper's upload limit, follow the [Whisper guide](/split-audio-under-25mb-for-whisper/). When it is a mailbox attachment limit, follow the [email guide](/split-mp3-for-email/). To see why a size cap is not a hand export in an editor, read [Split by a size cap vs Audacity](/split-audio-by-file-size-vs-audacity/)."
     }
