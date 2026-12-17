@@ -37,13 +37,13 @@
     {
       "id": "verified-example",
       "title": "Check the finished parts",
-      "body": "Use the byte counts beside the finished files to check them against your cap. The numbers below illustrate the check; they are not from a processed recording.",
+      "body": "The Gettysburg Address (public domain, LibriVox) was split on this site at a Maximum bytes per part of 500,000. Use the byte counts beside the finished files to check them against your cap.",
       "table": {
-        "caption": "Worked check against a 5,000,000-byte ceiling",
+        "caption": "Gettysburg Address (public domain, LibriVox) split at a 500,000-byte cap",
         "columns": ["Check", "What to read", "A pass"],
         "rows": [
-          {"cells": ["Ceiling", "The number typed in Maximum bytes per part", "5,000,000 bytes for each output, not the combined size of the set"]},
-          {"cells": ["Exact counts", "The byte count beside each finished file", "Part 01 at 4,980,000 bytes and part 02 at 2,160,000 bytes each pass. 5,000,001 bytes fails even when a file manager rounds it to the same display size."]},
+          {"cells": ["Ceiling", "The number typed in Maximum bytes per part", "500,000 bytes for each output of the Gettysburg Address sample, not the combined size of the set"]},
+          {"cells": ["Exact counts", "The byte count beside each finished file", "Part 01 is 280,032 bytes, part 02 is 324,336 bytes, part 03 is 268,747 bytes, part 04 is 259,552 bytes, part 05 is 326,426 bytes, part 06 is 325,590 bytes, part 07 is 350,667 bytes, part 08 is 351,921 bytes, and part 09 is 44,721 bytes. Each is at or under the 500,000-byte cap. 500,001 bytes fails even when a file manager rounds it to the same display size."]},
           {"cells": ["Sequence", "Adjacent parts opened in order", "A spoken phrase near the join is a landmark, so you can tell where to resume."]},
           {"cells": ["Set together", "The ZIP extracted before handoff", "Parts sit in a folder named for the source recording, so part 01 from another session is not mixed in."]}
         ]

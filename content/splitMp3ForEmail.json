@@ -1,12 +1,12 @@
 {
   "title": "Split MP3 for Email | Split Audio By File Size",
   "description": "Split MP3 for email with room for message overhead, then check delivery one numbered attachment at a time.",
-  "h1": "Split MP3 for Email: Guide",
+  "h1": "Split MP3 for Email",
   "heroText": "Split MP3 for email by budgeting for the whole message, not just the attachment. Leave enough room to send the recording in separate messages when needed.",
   "ctas": [
     {
       "label": "Split an MP3",
-      "href": "/",
+      "href": "#tool",
       "primary": true
     }
   ],
