@@ -15,11 +15,11 @@ export default function TranscriptionPage(p: NativeRouteProps) {
         <section className="first tool-first" id="tool">
           <div className="lede">
             <h1>{c.h1}</h1>
-            <p>{c.heroText}</p>
           </div>
           <Splitter ui={uiStringsFor("en")} language="en" offers={false} />
         </section>
         <article className="page reading">
+          <p>{c.heroText}</p>
           {c.sections.map((s) => (
             <ProseSection key={s.id} section={s} />
           ))}

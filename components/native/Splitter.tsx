@@ -524,6 +524,7 @@ export default function Splitter({ ui, offers = true }: { ui: UiStrings; languag
   const stage = phase === 'reading' ? ui.reading : phase === 'encoding' ? ui.encoding : phase === 'verifying' ? ui.verifying : phase === 'packing' ? ui.packing : '';
 
   return (
+    <>
     <div className={`splitter tool-card${bandDrop ? " band-drop" : ""}`} id="splitter" data-capability="split-recording" data-operation="split-recording" data-tool="split-recording" ref={stageRef}>
       <div className="tool-form">
       <div
@@ -555,7 +556,7 @@ export default function Splitter({ ui, offers = true }: { ui: UiStrings; languag
           <img src="/images/cut-ribbon.png" alt="" className="ribbon" />
           <strong>{ui.dropRecording}</strong>
         </button>
-        <small className="selected-file">{file ? file.name : ui.fileHint}</small>
+        <small className="selected-file">{file ? file.name : ""}</small>
         <button className="file-button" type="button" onClick={() => inputRef.current?.click()}>{ui.chooseFile}</button>
         {file && (
           <button type="button" className="button secondary" data-continue-one onClick={() => continueWith(file)}>
@@ -616,13 +617,11 @@ export default function Splitter({ ui, offers = true }: { ui: UiStrings; languag
           {label}
         </button>
       </div>
-      <div className="tool-notes">
+      <div className="capability-actions">
       <button id="load-sample" className="text-link sample-action" type="button" data-shipsite-example disabled={busy || sampleBusy} onClick={() => void sample()}>
         {sampleBusy ? ui.sampleLoading : ui.sample}
       </button>
       <button className="text-link" type="button" aria-expanded={more} onClick={() => setMore((value) => !value)}>{ui.moreOptions}</button>
-      <p className="sample-credit" data-shipsite-example-credit>{ui.sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox</a>.</p>
-      <p className="privacy-line">{ui.staysOnDevice}</p>
       </div>
       {more && (
         <div className="more-options">
@@ -711,6 +710,8 @@ export default function Splitter({ ui, offers = true }: { ui: UiStrings; languag
       )}
       <audio ref={audioRef} hidden onEnded={() => setPlaying('')} />
       <JobLeave onLeave={() => reportJob('leave')} />
-      </div>
+    </div>
+    <p className="sample-credit" data-shipsite-example-credit>{ui.sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox</a>. {ui.fileHint}. {ui.staysOnDevice}</p>
+    </>
   );
 }

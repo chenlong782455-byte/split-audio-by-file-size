@@ -16,11 +16,11 @@ export default function HomePage(p: NativeRouteProps) {
         <section className="first" id="tool">
           <div className="lede">
             <h1>{p.content.h1}</h1>
-            <p>{p.content.heroText}</p>
           </div>
           <Splitter ui={uiStringsFor("en")} />
-          {tool ? <p className="hint">{tool.body}</p> : null}
         </section>
+        <p className="lede">{p.content.heroText}</p>
+        {tool ? <p className="hint">{tool.body}</p> : null}
         <div className="page">
           {rest.map((s) => <ProseSection key={s.id} section={s} />)}
           <FaqList faq={p.content.faq} />
