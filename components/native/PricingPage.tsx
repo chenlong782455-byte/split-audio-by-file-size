@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { Section } from "../Layout";
 import type { NativeRouteProps } from "./registry";
 import { FaqList, ProseSection } from "./Prose";
 import "./funnel";
@@ -66,8 +67,24 @@ export default function PricingPage(p: NativeRouteProps) {
         </section>
         <div className="page">
           <section className="block" id="plans">
-            <h2>{plans?.title}</h2>
-            <p>{plans?.body}</p>
+            <Section
+              title={plans?.title || "Choose a plan"}
+              aside={
+            <table>
+              <caption>What each plan is for</caption>
+              <thead>
+                <tr><th scope="col">Plan</th><th scope="col">Charge</th><th scope="col">Use it when</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Free</th><td>$0</td><td>One recording, no sign-in</td></tr>
+                <tr><th scope="row">Batch</th><td>$3 / month or $30 / year</td><td>A set, without repeating the steps</td></tr>
+                <tr><th scope="row">Studio</th><td>$5 / month or $50 / year</td><td>Larger sets in one pass</td></tr>
+              </tbody>
+            </table>
+              }
+            >
+              {plans?.body ? <p>{plans.body}</p> : null}
+            </Section>
             <div className="period" role="group" aria-label="Billing period">
               <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Monthly</button>
               <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly</button>

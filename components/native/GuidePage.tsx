@@ -18,7 +18,7 @@ export default function GuidePage(p: NativeRouteProps) {
       <main id="main">
         <section className="first narrow">
           <h1>{p.content.h1}</h1>
-          <p>{p.content.heroText}</p>
+          <p className="lead">{p.content.heroText}</p>
           <p><a className="btn" href="/">{verb}</a></p>
         </section>
         <div className="page reading">

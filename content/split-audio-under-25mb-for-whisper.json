@@ -2,7 +2,7 @@
   "title": "Split Audio Under 25 MB for Whisper",
   "description": "Split a recording under Whisper's 25 MB upload cap. Treat 25 MB as 25,000,000 bytes, cut the original once, and check each part's exact bytes before you upload.",
   "h1": "Split audio under 25 MB for Whisper",
-  "heroText": "Whisper turns away a file over 25,000,000 bytes. Open the splitter, set that byte cap on the original recording, and check each numbered part before you upload.",
+  "heroText": "Whisper turns away a file over 25,000,000 bytes. Set that byte cap, then check each numbered part before you upload.",
   "ctas": [
     {
       "label": "Split under 25,000,000 bytes",

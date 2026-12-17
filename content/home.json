@@ -53,6 +53,16 @@
       "id": "size-and-limits",
       "title": "Set the right limit",
       "body": "Start with the destination’s upload limit and check what it applies to. A limit per file is different from a limit per message or submission.",
+      "table": {
+        "caption": "How to read the limit before you type a cap",
+        "columns": ["Check", "What the destination says", "What to type"],
+        "rows": [
+          {"cells": ["Unit", "One MB is 1,000,000 bytes; one MiB is 1,048,576 bytes (NIST binary prefixes).", "The destination’s exact byte figure when it gives one."]},
+          {"cells": ["Strict under", "Files must be smaller than the limit, not at or below it.", "A cap below that figure, also useful when only a rounded size is shown."]},
+          {"cells": ["Message, not file", "An email provider can reject the whole message even when each attachment looks small.", "Budget the message, then follow the MP3 email guide."]},
+          {"cells": ["Browser memory", "A small output cap does not make a large source easier to open.", "Close other tabs, or use a device with more memory, if the export fails."]}
+        ]
+      },
       "items": [
         {
           "title": "Read the unit",
@@ -76,6 +86,16 @@
       "id": "handoff",
       "title": "Label the handoff",
       "body": "Downstream tools may show the files in the order you add them, rather than in the order they are named.",
+      "table": {
+        "caption": "What to keep on a labelled handoff",
+        "columns": ["Piece", "Keep", "Why"],
+        "rows": [
+          {"cells": ["Part numbers", "A short project label ahead of the number, same width.", "A missing piece shows up in the list."]},
+          {"cells": ["Source session", "Recording date or interview identifier in the note.", "Several interviews do not get mixed."]},
+          {"cells": ["Transcripts", "Audio only in the download; text comes back per upload.", "The transcription guide covers separate transcripts."]},
+          {"cells": ["A replacement", "The part number to replace, said plainly.", "An incomplete copy is not mistaken for a second segment."]}
+        ]
+      },
       "items": [
         {
           "title": "Keep the part numbers",
@@ -99,6 +119,16 @@
       "id": "file-decisions",
       "title": "Before you split",
       "body": "Choose an approach based on what the recipient expects to receive.",
+      "table": {
+        "caption": "When a byte split is the wrong job",
+        "columns": ["The brief", "A byte split", "Do this instead"],
+        "rows": [
+          {"cells": ["Exactly one attachment", "Several pieces are not a substitute.", "Ask whether a smaller re-encoded single file, or another delivery method, is accepted."]},
+          {"cells": ["Equal listening intervals", "A byte cap is not a time target.", "Use a time-based split, then check each result’s size separately."]},
+          {"cells": ["One answer or a short clip", "This tool delivers the recording you give it, in full.", "Trim the source to that material first."]},
+          {"cells": ["The original format", "An MP3 export may not replace the source format.", "Check the requested format before you spend time on a split."]}
+        ]
+      },
       "items": [
         {
           "title": "One file required",
