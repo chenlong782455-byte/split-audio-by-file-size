@@ -16,7 +16,6 @@ export default function EmailPage(p: NativeRouteProps) {
         <section className="first tool-first" id="tool">
           <div className="lede">
             <h1>{c.h1}</h1>
-            {primary ? <a className="btn" href={primary.href}>{primary.label}</a> : null}
           </div>
           <Splitter ui={uiStringsFor("en")} language="en" offers={false} />
         </section>
@@ -26,6 +25,7 @@ export default function EmailPage(p: NativeRouteProps) {
             <ProseSection key={s.id} section={s} />
           ))}
           <FaqList faq={c.faq} title="Common questions" />
+          {primary ? <p className="return"><a className="text-link" href={primary.href}>{primary.label}</a></p> : null}
         </article>
       </main>
       <SiteFooter {...p} />
