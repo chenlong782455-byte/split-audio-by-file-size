@@ -1,8 +1,9 @@
 html,body{color-scheme:light only;background-color:#efabc2;color:#301321}
-header.site-header,header.site-header .bar,header.site-header nav,header.site-header .desk,header.site-header .guides,header.site-header .guides div,header.site-header .phone-menu,header.site-header .header-cta,header.ss-header,header.ss-header .ss-header-row,header.ss-header nav,header.ss-header .ss-header-drop,header.ss-header .ss-header-drawer,header.ss-header .ss-header-actions,header.ss-header .ss-header-group,header.ss-header .ss-header-menu{background-color:#fff9fb !important;background-image:linear-gradient(#fff9fb,#fff9fb) !important;color:#301321 !important;color-scheme:light only !important;forced-color-adjust:none !important}
-header.site-header a,header.site-header a:link,header.site-header a:visited,header.site-header a:hover,header.site-header a:active,header.site-header summary,header.site-header button,header.site-header span,header.site-header strong,header.ss-header a,header.ss-header a:link,header.ss-header a:visited,header.ss-header a:hover,header.ss-header a:active,header.ss-header summary,header.ss-header button,header.ss-header span,header.ss-header strong{background-color:#fff9fb !important;background-image:linear-gradient(#fff9fb,#fff9fb) !important;color:#301321 !important;-webkit-text-fill-color:#301321 !important;color-scheme:light only !important;forced-color-adjust:none !important}
-footer.ss-footer,footer.ss-footer .ss-container,footer.ss-footer .ss-footer-columns,footer.ss-footer .ss-footer-small,footer.ss-footer div,footer.ss-footer p{background-color:#301321 !important;color:#fff9fb !important;color-scheme:light !important;forced-color-adjust:none}
-footer.ss-footer a,footer.ss-footer a:link,footer.ss-footer a:visited,footer.ss-footer a:hover,footer.ss-footer a:active,footer.ss-footer strong,footer.ss-footer span{color:#fff9fb !important;-webkit-text-fill-color:#fff9fb !important;background-color:#301321 !important;forced-color-adjust:none}
+header.site-header,header.site-header .bar,header.site-header nav,header.site-header .desk,header.site-header .guides,header.site-header .guides div,header.site-header .phone-menu,header.site-header .header-cta{background-color:#fff9fb;background-image:linear-gradient(#fff9fb,#fff9fb);color:#301321;color-scheme:light only;forced-color-adjust:none}
+header.site-header a,header.site-header a:link,header.site-header a:visited,header.site-header a:hover,header.site-header a:active,header.site-header summary,header.site-header button,header.site-header span,header.site-header strong{background-color:#fff9fb;background-image:linear-gradient(#fff9fb,#fff9fb);color:#301321;-webkit-text-fill-color:#301321;color-scheme:light only;forced-color-adjust:none}
+footer.site-footer,footer.site-footer .foot,footer.site-footer .foot div,footer.site-footer p{background-color:#301321;color:#fff9fb;color-scheme:light only;forced-color-adjust:none}
+footer.site-footer a,footer.site-footer strong{background-color:#301321;color:#fff9fb;-webkit-text-fill-color:#fff9fb;color-scheme:light only}
+footer.ss-footer a,footer.ss-footer a:link,footer.ss-footer a:visited,footer.ss-footer a:hover,footer.ss-footer a:active,footer.ss-footer strong,footer.ss-footer span{color:#fff9fb;-webkit-text-fill-color:#fff9fb;background-color:#301321;forced-color-adjust:none}
 :root {
   --background: #efabc2;
   --surface: #fff9fb;
@@ -38,7 +39,9 @@ html { scroll-behavior: smooth; color-scheme: light; background: #efabc2; color:
    The visitor header is header.ss-header. This rule is unlayered and follows the
    layout kit so it wins over header:where(.ss-header) a { color: inherit }. */
 header.site-header, header.ss-header, header.site-header .bar, header.site-header nav.desk, header.site-header .guides div, header.site-header .phone-menu { background-color: #fff9fb; color: #301321; color-scheme: light; forced-color-adjust: none; }
-header.site-header a, header.site-header a:visited, header.site-header a:hover, header.site-header .brand, header.site-header .desk a, header.site-header .guides summary, header.site-header .header-cta, header.site-header .phone-menu a, header.site-header .menu-btn, header.ss-header a, header.ss-header a:visited, header.ss-header a:hover, header.ss-header summary { color: #301321; -webkit-text-fill-color: #301321; background-color: transparent; }
+header.site-header a, header.site-header a:visited, header.site-header a:hover, header.site-header .brand, header.site-header .desk a, header.site-header .guides summary, header.site-header .header-cta, header.site-header .phone-menu a, header.site-header .menu-btn, header.ss-header a, header.ss-header a:visited, header.ss-header a:hover, header.ss-header summary { color: #301321; -webkit-text-fill-color: #301321; background-color: #fff9fb; background-image: linear-gradient(#fff9fb, #fff9fb); }
+footer.site-footer, footer.site-footer div, footer.site-footer p, footer.ss-footer, footer.ss-footer div, footer.ss-footer p { background-color: #301321; color: #fff9fb; }
+footer.site-footer a, footer.site-footer a:visited, footer.site-footer a:hover, footer.ss-footer a, footer.ss-footer a:visited, footer.ss-footer a:hover { color: #fff9fb; -webkit-text-fill-color: #fff9fb; background-color: #301321; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.08; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(34px, 4.4vw, 56px); }
 h2 { font-size: clamp(26px, 3vw, 36px); }
@@ -137,24 +140,34 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .page{width:100%;max-width:none;margin:0;padding:24px 0;box-sizing:border-box}
 	/* Reading measure sits on main (globals.css) so it beats main{width:min(1120px)}.
 	   68ch of Public Sans 17px is about 72 characters a line, inside 45–90. */
-	main:has(.page.reading),main:has(section.first.narrow){width:min(58ch,calc(100% - 40px))}
-	main:has(.page.reading) .page.reading,main:has(section.first.narrow) section.first.narrow,main:has(.page.reading) :is(p,li){max-width:none;width:auto}
-	.page .block,section.first .lede,section.first > .hint,.page .facts li,.page .faq p{max-width:58ch}
-.lede{font-size:18px;line-height:1.5;max-width:58ch}
+	main:has(.page.reading),main:has(section.first.narrow){width:min(1120px,calc(100% - 40px))}
+	main:has(.page.reading) .page.reading,main:has(section.first.narrow) section.first.narrow{max-width:none;width:auto}
+	.page .block,section.first .lede,section.first > .hint,.page .facts li,.page .faq p{max-width:none}
+.lede{font-size:18px;line-height:1.5;max-width:none}
 section.first{cursor:pointer}
+.hero-intro,.sample-credit{width:min(1120px,calc(100% - 40px));margin:12px auto 0;max-width:68ch;font-size:16px;line-height:1.45}
 	section.first .splitter,section.first a,section.first input,section.first select,section.first label{cursor:auto}
 	section.first a,section.first button,section.first summary,section.first [role="button"]{cursor:pointer}
 section.first:has(.band-drop){outline:3px dashed var(--accent);outline-offset:-6px}
 h1{font-size:clamp(32px,4vw,48px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}
 h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
-.facts,.steps{display:grid;gap:12px;margin:12px 0;padding:0;list-style:none}
-.facts li,.steps li{display:grid;gap:4px;margin:0}
-.facts li strong,.steps li strong{display:block}
-.fact-body,.step-body{display:block}
+.facts,.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0;padding:0;list-style:none}
+.facts li,.steps li{display:grid;gap:4px;margin:0;line-height:1.45;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.facts li strong,.steps li strong{display:block;line-height:1.3}
+.fact-body,.step-body{display:block;line-height:1.45}
 .table-wrap{overflow-x:auto;margin:12px 0}
 .table-wrap table{width:100%;border-collapse:collapse;background:var(--surface)}
 .table-wrap caption{text-align:left;font-weight:700;padding:0 0 8px}
 .table-wrap th,.table-wrap td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.table-wrap tbody th{min-width:11rem;white-space:nowrap}
+	@media(max-width:800px){
+	  .facts,.steps{grid-template-columns:1fr}
+	  .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+	  .table-wrap,.table-wrap table,.table-wrap tbody,.table-wrap tr{display:block;min-width:0;width:100%}
+	  .table-wrap tr{border:1px solid var(--line);margin:0 0 12px}
+	  .table-wrap tbody th,.table-wrap td{display:block;border:0;border-bottom:1px solid var(--line);min-width:0;white-space:normal}
+	  .table-wrap td::before{content:attr(data-label);display:block;font-weight:700;font-size:13px}
+	}
 .table-wrap thead th{background:var(--surface-alt)}
 .table-wrap tbody tr:nth-child(even){background:var(--accent-soft)}
 .splitter.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px #30132122;padding:16px;display:grid;gap:14px}

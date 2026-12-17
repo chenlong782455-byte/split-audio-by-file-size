@@ -19,6 +19,7 @@ export default function HomePage(p: NativeRouteProps) {
           </div>
           <Splitter ui={uiStringsFor("en")} />
         </section>
+        <p className="lede sample-credit" data-shipsite-example-credit>{uiStringsFor("en").sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox</a>. {uiStringsFor("en").fileHint}. {uiStringsFor("en").staysOnDevice}</p>
         <p className="lede">{p.content.heroText}</p>
         {tool ? <p className="hint">{tool.body}</p> : null}
         <div className="page">

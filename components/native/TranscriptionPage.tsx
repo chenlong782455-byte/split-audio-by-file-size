@@ -12,14 +12,15 @@ export default function TranscriptionPage(p: NativeRouteProps) {
     <>
       <SiteHeader {...p} />
       <main id="main">
-        <section className="first tool-first" id="tool">
+        <section className="first" id="tool">
           <div className="lede">
             <h1>{c.h1}</h1>
           </div>
           <Splitter ui={uiStringsFor("en")} language="en" offers={false} />
         </section>
+        <p className="lede sample-credit" data-shipsite-example-credit>{uiStringsFor("en").sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox</a>. {uiStringsFor("en").fileHint}. {uiStringsFor("en").staysOnDevice}</p>
+        <p className="lede">{c.heroText}</p>
         <article className="page reading">
-          <p>{c.heroText}</p>
           {c.sections.map((s) => (
             <ProseSection key={s.id} section={s} />
           ))}

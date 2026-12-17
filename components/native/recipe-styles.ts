@@ -145,6 +145,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 	.page .block,section.first .lede,section.first > .hint,.page .facts li,.page .faq p{max-width:none}
 .lede{font-size:18px;line-height:1.5;max-width:none}
 section.first{cursor:pointer}
+.hero-intro,.sample-credit{width:min(1120px,calc(100% - 40px));margin:12px auto 0;max-width:68ch;font-size:16px;line-height:1.45}
 	section.first .splitter,section.first a,section.first input,section.first select,section.first label{cursor:auto}
 	section.first a,section.first button,section.first summary,section.first [role="button"]{cursor:pointer}
 section.first:has(.band-drop){outline:3px dashed var(--accent);outline-offset:-6px}

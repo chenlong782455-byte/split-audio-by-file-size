@@ -711,7 +711,6 @@ export default function Splitter({ ui, offers = true }: { ui: UiStrings; languag
       <audio ref={audioRef} hidden onEnded={() => setPlaying('')} />
       <JobLeave onLeave={() => reportJob('leave')} />
     </div>
-    <p className="sample-credit" data-shipsite-example-credit>{ui.sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox</a>. {ui.fileHint}. {ui.staysOnDevice}</p>
     </>
   );
 }
