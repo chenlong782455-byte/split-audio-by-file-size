@@ -62,8 +62,9 @@ export function ProseSection({ section }: { section: PageSection }) {
     </>
   );
   return (
-    <Section id={section.id} title={section.title} aside={table ? tableEl(table) : undefined}>
+    <Section id={section.id} title={section.title}>
       {body}
+      {table ? tableEl(table) : null}
     </Section>
   );
 }

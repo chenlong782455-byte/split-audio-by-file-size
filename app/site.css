@@ -145,6 +145,9 @@ section.first > .lede,section.first > .hint,main > p.lede{width:min(1120px,calc(
 h1{font-size:clamp(32px,4vw,48px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}
 h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
 .prose{max-width:72ch;font-size:17px;line-height:1.55}
+	.ss-scroll{overflow-x:auto;max-width:100%}
+	.ss-scroll table{width:max-content;min-width:100%;border-collapse:collapse}
+	.ss-scroll th,.ss-scroll td{min-width:12rem;max-width:28rem;text-align:left;vertical-align:top;padding:8px 12px}
 .prose p{margin:0 0 14px}
 .section{padding:28px 0}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
