@@ -12,29 +12,39 @@
   ],
   "sections": [
     {
-      "id": "byte-cap",
-      "title": "Read 25 MB as 25,000,000 bytes",
-      "body": "Whisper and the OpenAI transcription API reject an upload over 25 MB. On this page, 25 MB means 25,000,000 bytes, the decimal megabyte, not the binary mebibyte. A file manager that rounds 25,100,000 bytes to 25 MB is not a pass. One MiB is 1,048,576 bytes, so a 25 MiB file is 26,214,400 bytes and is already over the cap. Count the file's own bytes, not the disk allocation a folder view may show beside it. The [SI brochure](https://www.bipm.org/en/publications/si-brochure) defines that decimal mega separately from the binary mebi, so a rounded MB reading is not the number the upload field checks. A 25.0 MB label on a 25,100,000-byte file is still over the field."
+      "id": "measure-sample",
+      "title": "Measure the sample at 25000000",
+      "body": "The only published measured run on this site is the Gettysburg Address (public domain, LibriVox), split here at a Maximum bytes per part of 500,000. The tool reported part 01 at 280,032 bytes, part 02 at 324,336, part 03 at 268,747, part 04 at 259,552, part 05 at 326,426, part 06 at 325,590, part 07 at 350,667, part 08 at 351,921, and part 09 at 44,721. Each is at or under 500,000. This page does not publish an assumed set for a 25,000,000-byte cap. To measure your own recording, open the [splitter](/), type 25000000 in Maximum bytes per part, and read the byte count beside each finished file. Splitting runs in the browser and does not upload the recording. A tight memory estimate only warns.",
+      "table": {
+        "caption": "Measured Gettysburg Address parts at a 500,000-byte cap",
+        "columns": ["Part", "Measured bytes", "At or under 500,000"],
+        "rows": [
+          { "cells": ["01", "280,032", "Yes"] },
+          { "cells": ["02", "324,336", "Yes"] },
+          { "cells": ["03", "268,747", "Yes"] },
+          { "cells": ["04", "259,552", "Yes"] },
+          { "cells": ["05", "326,426", "Yes"] },
+          { "cells": ["06", "325,590", "Yes"] },
+          { "cells": ["07", "350,667", "Yes"] },
+          { "cells": ["08", "351,921", "Yes"] },
+          { "cells": ["09", "44,721", "Yes"] }
+        ]
+      }
     },
     {
-      "id": "set-the-cap",
-      "title": "Set the cap, then split the original",
-      "body": "On the splitter, type 25000000 in Maximum bytes per part, or a lower number if you want a margin. Start from the original recording. Do not split an exported part again: a second cut can drift the join and still miss the cap. A margin of a few hundred thousand bytes helps when the form says files must be smaller than the limit, not at or below it. Keep the original until every numbered part has been checked. If the form rejects a file at the printed ceiling, type a lower cap such as 24000000 so each part lands clearly under 25,000,000 bytes. Split the recording you will upload, not a compressed preview, because a preview's byte count is not the file the form will receive."
+      "id": "pass-under-cap",
+      "title": "A pass is at or under the cap",
+      "body": "A part passes only when the byte count beside that finished file is at or under the number you typed. On the published sample, 500,001 bytes would fail even if a file manager rounds it to the same display size. For Whisper, type 25000000, or a lower margin such as 24000000 when the form says files must be smaller than the limit, not at or below it. Start from the original recording. Do not split an exported part again: a second cut can drift the join and still miss the cap. Keep the original until every numbered part has been checked."
     },
     {
-      "id": "check-before-upload",
-      "title": "Check each part against the cap",
-      "body": "Suppose the original is 61,200,000 bytes and the cap is 25,000,000.\n\nA passing set might read:\n\n- Part 01 at 24,860,000 bytes.\n- Part 02 at 24,910,000 bytes.\n- Part 03 at 11,430,000 bytes.\n\nEach number is at or under the cap. A part of 25,000,001 bytes fails even if the folder view still says 25 MB.\n\nBefore you leave the page:\n\n1. Keep the numbers in filename order.\n2. Listen across one join.\n3. Download the set.\n4. Write the measured byte count next to each filename.\n\nA later upload form will not show the number this splitter measured."
+      "id": "rounded-label",
+      "title": "25.0 MB on screen can still fail",
+      "body": "Whisper and the OpenAI transcription API reject an upload over 25 MB. On this page, 25 MB means 25,000,000 bytes, the decimal megabyte, not the binary mebibyte. One MiB is 1,048,576 bytes, so a 25 MiB file is 26,214,400 bytes and is already over the cap. A file manager that rounds 25,100,000 bytes to 25.0 MB is not a pass. A part of 25,000,001 bytes fails even if the folder view still says 25 MB. Count the file's own bytes, not the disk allocation a folder view may show beside it. The [SI brochure](https://www.bipm.org/en/publications/si-brochure) defines that decimal mega separately from the binary mebi."
     },
     {
-      "id": "local-processing",
-      "title": "The recording stays on this device",
-      "body": "Splitting runs in the browser and does not upload the recording. A tight memory estimate only warns. This page does not promise every device can finish every length, and it does not transcribe. Close other heavy tabs if the estimate warns, then try the same original again. A failed attempt does not change the file on disk."
-    },
-    {
-      "id": "handoff",
-      "title": "Hand the parts to the transcript, not this page",
-      "body": "This page only prepares MP3 parts under the byte cap. For how to label the set and note each part's start time, follow the [transcription guide](/split-audio-for-transcription/). When the limit is a mailbox instead of Whisper, follow the [email guide](/split-mp3-for-email/). To split by a size cap without exporting each part in Audacity, read [Split by a size cap vs Audacity](/split-audio-by-file-size-vs-audacity/). Open the [splitter](/) to set 25000000 and download the checked parts. After the download, compare each part's measured bytes with the cap before you upload, and keep the parts in filename order so a later transcript can be joined back to the recording."
+      "id": "one-cut-handoff",
+      "title": "One cut from the original, then hand off",
+      "body": "Split the recording you will upload, not a compressed preview, because a preview's byte count is not the file the form will receive. After the download, compare each part's measured bytes with the cap before you upload, and keep the parts in filename order so a later transcript can be joined back to the recording. This page does not transcribe. For how to label the set and note each part's start time, follow the [transcription guide](/split-audio-for-transcription/). When the limit is a mailbox instead of Whisper, follow the [email guide](/split-mp3-for-email/). To split by a size cap without exporting each part in Audacity, read [Split by a size cap vs Audacity](/split-audio-by-file-size-vs-audacity/). Open the [splitter](/) to set 25000000 and download the checked parts."
     }
   ]
 }

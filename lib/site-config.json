@@ -277,8 +277,14 @@
       "description": "Split a recording under Whisper's 25 MB upload cap. Treat 25 MB as 25,000,000 bytes, cut the original once, and check each part's exact bytes before you upload.",
       "index": true,
       "navLabel": "Whisper 25 MB",
-      "lastModified": "2026-12-10",
-      "canonical": "/split-audio-under-25mb-for-whisper/"
+      "lastModified": "2026-12-16",
+      "canonical": "/split-audio-under-25mb-for-whisper/",
+      "sections": [
+        { "id": "measure-sample", "title": "Measure the sample at 25000000" },
+        { "id": "pass-under-cap", "title": "A pass is at or under the cap" },
+        { "id": "rounded-label", "title": "25.0 MB on screen can still fail" },
+        { "id": "one-cut-handoff", "title": "One cut from the original, then hand off" }
+      ]
     },
     {
       "path": "/split-audio-by-file-size-vs-audacity/",
