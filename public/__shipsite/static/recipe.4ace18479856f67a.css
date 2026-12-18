@@ -1,6 +1,6 @@
 html,body{color-scheme:light only;background-color:#efabc2;color:#301321}
-header.site-header,header.site-header .bar,header.site-header nav,header.site-header .desk,header.site-header .guides,header.site-header .guides div,header.site-header .phone-menu,header.site-header .header-cta{background-color:#fff9fb;background-image:linear-gradient(#fff9fb,#fff9fb);color:#301321;color-scheme:light only;forced-color-adjust:none}
-header.site-header a,header.site-header a:link,header.site-header a:visited,header.site-header a:hover,header.site-header a:active,header.site-header summary,header.site-header button,header.site-header span,header.site-header strong{background-color:#fff9fb;background-image:linear-gradient(#fff9fb,#fff9fb);color:#301321;-webkit-text-fill-color:#301321;color-scheme:light only;forced-color-adjust:none}
+header.ss-header,header.ss-header .ss-header-row,header.ss-header nav,header.site-header,header.site-header .bar,header.site-header nav,header.site-header .desk,header.site-header .guides,header.site-header .guides div,header.site-header .phone-menu,header.site-header .header-cta{background-color:#fff9fb;background-image:linear-gradient(#fff9fb,#fff9fb);color:#301321;color-scheme:light only;forced-color-adjust:none}
+header.ss-header a,header.ss-header a:link,header.ss-header a:visited,header.ss-header a:hover,header.ss-header a:active,header.ss-header summary,header.ss-header button,header.ss-header span,header.ss-header strong,header.site-header a,header.site-header a:link,header.site-header a:visited,header.site-header a:hover,header.site-header a:active,header.site-header summary,header.site-header button,header.site-header span,header.site-header strong{background-color:#fff9fb;background-image:linear-gradient(#fff9fb,#fff9fb);color:#301321;-webkit-text-fill-color:#301321;color-scheme:light only;forced-color-adjust:none}
 footer.site-footer,footer.site-footer .foot,footer.site-footer .foot div,footer.site-footer p{background-color:#301321;color:#fff9fb;color-scheme:light only;forced-color-adjust:none}
 footer.site-footer a,footer.site-footer strong{background-color:#301321;color:#fff9fb;-webkit-text-fill-color:#fff9fb;color-scheme:light only}
 footer.ss-footer a,footer.ss-footer a:link,footer.ss-footer a:visited,footer.ss-footer a:hover,footer.ss-footer a:active,footer.ss-footer strong,footer.ss-footer span{color:#fff9fb;-webkit-text-fill-color:#fff9fb;background-color:#301321;forced-color-adjust:none}
@@ -137,7 +137,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 	  .phone-menu{display:flex;flex-direction:column;background:#fff9fb;color:#301321;padding:12px 16px}
 		  .phone-menu a{color:#301321;background:#fff9fb;text-decoration:none;min-height:44px;display:flex;align-items:center}
 	}
-.page{width:100%;max-width:none;margin:0;padding:24px 0;box-sizing:border-box}
+.page{width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box}
 	/* Reading measure sits on main (globals.css) so it beats main{width:min(1120px)}.
 	   68ch of Public Sans 17px is about 72 characters a line, inside 45–90. */
 	main:has(.page.reading),main:has(section.first.narrow){width:min(1120px,calc(100% - 40px))}
@@ -176,7 +176,7 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
 .splitter.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px #30132122;padding:16px;display:grid;gap:14px}
 .prose{max-width:72ch;font-size:17px;line-height:1.55}
 .prose p{margin:0 0 14px}
-.section{padding:28px 0}
+.section{padding:0}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .plan{background:var(--surface);border-radius:16px;padding:20px}
 .plan.rec{outline:3px solid var(--accent)}
@@ -192,13 +192,13 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
   .nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--surface);flex-direction:column;padding:12px}
   .nav.open{display:flex}
   .plans,.guide-grid,.foot{grid-template-columns:1fr}
-	  .page{width:100%;padding:16px 0;box-sizing:border-box}
+	  .page{width:100%;padding:0;box-sizing:border-box}
 	}
 	/* Last in the sheet so it wins over a { color: var(--accent) }. Dark scheme
 	   was painting footer links #301321 on the #301321 footer (text-invisible). */
 	html,body{color-scheme:light;background-color:#efabc2;color:#301321}
 	header.site-header,header.site-header .bar,header.site-header nav,header.site-header .guides div,header.site-header .phone-menu,header.ss-header,header.ss-header .ss-header-row,header.ss-header nav{background-color:#fff9fb;color:#301321;color-scheme:light;forced-color-adjust:none}
-		header.site-header a,header.site-header a:link,header.site-header a:visited,header.site-header a:hover,header.site-header a:active,header.site-header summary,header.site-header button,header.ss-header a,header.ss-header a:link,header.ss-header a:visited,header.ss-header a:hover,header.ss-header a:active,header.ss-header summary{color:#301321;-webkit-text-fill-color:#301321;background-color:#fff9fb;forced-color-adjust:none}
+		header.site-header a,header.site-header a:link,header.site-header a:visited,header.site-header a:hover,header.site-header a:active,header.site-header summary,header.site-header button,header.site-header div,header.ss-header a,header.ss-header a:link,header.ss-header a:visited,header.ss-header a:hover,header.ss-header a:active,header.ss-header summary,header.ss-header div,header.ss-header div a{color:#301321;-webkit-text-fill-color:#301321;background-color:#fff9fb;background-image:linear-gradient(#fff9fb,#fff9fb);forced-color-adjust:none;color-scheme:light only}
 	footer.site-footer,footer.site-footer .foot,footer.site-footer div,footer.site-footer p{background-color:#301321;color:#fff9fb;color-scheme:light;forced-color-adjust:none}
 	footer.site-footer a,footer.site-footer a:link,footer.site-footer a:visited,footer.site-footer a:hover,footer.site-footer a:active,footer.site-footer strong,footer.site-footer span{color:#fff9fb;-webkit-text-fill-color:#fff9fb;background-color:#301321;forced-color-adjust:none}
 	

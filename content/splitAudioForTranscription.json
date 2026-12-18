@@ -2,13 +2,13 @@
   "title": "Split Audio for Transcription",
   "description": "Split large audio file for transcription into playable MP3 parts under your own byte cap. Check each part's exact bytes, listen across joins, and hand off an ordered set.",
   "h1": "Split audio for transcription",
-  "heroText": "Split large audio file for transcription on this page. Set your own byte cap, cut one recording into playable MP3 parts, and check each part's exact byte count before you hand the set off.",
+  "heroText": "Split large audio file for transcription, then hand the ordered set off. Set your own byte cap on the splitter, cut one recording into playable MP3 parts, and check each part's exact byte count before you hand the set off.",
   "ctas": [],
   "sections": [
     {
       "id": "check-intake",
       "title": "Split to the cap first",
-      "body": "Use the splitter above. Type the recipient's ceiling in Maximum bytes per part, then split the original recording once. Suppose the recipient accepts 10,000,000 bytes and the recording is 27,400,000 bytes. A passing set might read part 01 at 9,840,000 bytes, part 02 at 9,910,000 bytes, and part 03 at 7,650,000 bytes. Each part is at or under the number you typed. Start from the original. Do not split an exported part again: a second cut can drift the join and still miss the cap. The [SI brochure](https://www.bipm.org/en/publications/si-brochure) defines the decimal mega (10^6 bytes) separately from the binary mebi (2^20 bytes), and the [NIST guide to binary prefixes](https://physics.nist.gov/cuu/Units/binary.html) shows the same distinction, so a rounded MB field is not the same number as the upload cap."
+      "body": "Open the [splitter](/) and type the recipient's ceiling in Maximum bytes per part, then split the original recording once. Suppose the recipient accepts 10,000,000 bytes and the recording is 27,400,000 bytes. A passing set might read part 01 at 9,840,000 bytes, part 02 at 9,910,000 bytes, and part 03 at 7,650,000 bytes. Each part is at or under the number you typed. Start from the original. Do not split an exported part again: a second cut can drift the join and still miss the cap. The [SI brochure](https://www.bipm.org/en/publications/si-brochure) defines the decimal mega (10^6 bytes) separately from the binary mebi (2^20 bytes), and the [NIST guide to binary prefixes](https://physics.nist.gov/cuu/Units/binary.html) shows the same distinction, so a rounded MB field is not the same number as the upload cap."
     },
     {
       "id": "check-parts",

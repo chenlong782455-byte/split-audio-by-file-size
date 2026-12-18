@@ -134,18 +134,15 @@ export default function LegalPage(p: NativeRouteProps) {
     <>
       <SiteHeader {...p} />
       <main id="main">
-        <section className="first narrow">
-          <h1>{p.content.h1}</h1>
+        <Section id="page" title={p.content.h1}>
           <p className="lead">{p.content.heroText}</p>
-        </section>
-        <div className="page reading">
+        </Section>
           {sections.map((s) => (
             <Section key={s.id} title={s.title} aside={anchor(s)}>
               {(s.body || "").split(/\n\n+/).filter(Boolean).map((para) => <p key={para.slice(0, 48)}>{para}</p>)}
             </Section>
           ))}
           <p className="return"><a className="text-link" href="/">Back to the splitter</a></p>
-        </div>
       </main>
       <SiteFooter {...p} />
     </>

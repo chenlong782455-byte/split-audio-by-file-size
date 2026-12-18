@@ -61,13 +61,12 @@ export default function PricingPage(p: NativeRouteProps) {
     <>
       <SiteHeader {...p} />
       <main id="main">
-        <section className="first narrow">
+        <Section>
           <h1>{p.content.h1}</h1>
-          <p>{p.content.heroText}</p>
-        </section>
-        <div className="page">
-          <section className="block" id="plans">
+          <p className="lead">{p.content.heroText}</p>
+        </Section>
             <Section
+              id="plans"
               title={plans?.title || "Choose a plan"}
               aside={
             <table>
@@ -84,8 +83,7 @@ export default function PricingPage(p: NativeRouteProps) {
               }
             >
               {plans?.body ? <p>{plans.body}</p> : null}
-            </Section>
-            <div className="period" role="group" aria-label="Billing period">
+              <div className="period" role="group" aria-label="Billing period">
               <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Monthly</button>
               <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly</button>
             </div>
@@ -101,10 +99,9 @@ export default function PricingPage(p: NativeRouteProps) {
                 </article>
               ))}
             </div>
-          </section>
+            </Section>
           {rest.map((s) => <ProseSection key={s.id} section={s} />)}
           <FaqList faq={p.content.faq} />
-        </div>
       </main>
       <SiteFooter {...p} />
     </>

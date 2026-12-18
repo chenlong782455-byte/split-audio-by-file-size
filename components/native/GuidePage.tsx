@@ -1,4 +1,5 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { Section } from "../Layout";
 import type { NativeRouteProps } from "./registry";
 import { FaqList, ProseSection } from "./Prose";
 
@@ -16,16 +17,16 @@ export default function GuidePage(p: NativeRouteProps) {
     <>
       <SiteHeader {...p} />
       <main id="main">
-        <section className="first narrow">
+        <Section>
           <h1>{p.content.h1}</h1>
           <p className="lead">{p.content.heroText}</p>
           <p><a className="btn" href="/">{verb}</a></p>
-        </section>
-        <div className="page reading">
+        </Section>
+        <article>
           {p.content.sections.map((s) => <ProseSection key={s.id} section={s} />)}
           <FaqList faq={p.content.faq} />
           <p className="return"><a className="text-link" href="/">{verb}</a></p>
-        </div>
+        </article>
       </main>
       <SiteFooter {...p} />
     </>

@@ -18,15 +18,13 @@ export default function HomePage(p: NativeRouteProps) {
             <h1>{p.content.h1}</h1>
           </div>
           <Splitter ui={uiStringsFor("en")} />
+          <p className="lede sample-credit" data-shipsite-example-credit>{uiStringsFor("en").sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox</a>. {uiStringsFor("en").fileHint}. {uiStringsFor("en").staysOnDevice}</p>
+          <p className="lede">{p.content.heroText}</p>
+          {tool ? <p className="hint">{tool.body}</p> : null}
         </section>
-        <p className="lede sample-credit" data-shipsite-example-credit>{uiStringsFor("en").sampleCredit} <a href="https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/" target="_blank" rel="noreferrer">LibriVox</a>. {uiStringsFor("en").fileHint}. {uiStringsFor("en").staysOnDevice}</p>
-        <p className="lede">{p.content.heroText}</p>
-        {tool ? <p className="hint">{tool.body}</p> : null}
-        <div className="page">
-          {rest.map((s) => <ProseSection key={s.id} section={s} />)}
-          <FaqList faq={p.content.faq} />
-          <p className="return"><a className="text-link" href="#tool">Split a recording</a></p>
-        </div>
+        {rest.map((s) => <ProseSection key={s.id} section={s} />)}
+        <FaqList faq={p.content.faq} />
+        <p className="return"><a className="text-link" href="#tool">Split a recording</a></p>
       </main>
       <SiteFooter {...p} />
     </>

@@ -121,8 +121,7 @@ export function ProseSection({ section }: { section: PageSection }) {
 export function FaqList({ faq, title = "Questions" }: { faq: PageContent["faq"]; title?: string }) {
   if (!faq?.length) return null;
   return (
-    <section className="block" id="questions">
-      <h2>{title}</h2>
+    <Section id="questions" title={title}>
       <div className="faq">
         {faq.map((item) => (
           <details key={item.question}>
@@ -131,6 +130,6 @@ export function FaqList({ faq, title = "Questions" }: { faq: PageContent["faq"];
           </details>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

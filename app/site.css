@@ -135,7 +135,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 	  .phone-menu{display:flex;flex-direction:column;background:var(--surface);padding:12px 16px}
 	  .phone-menu a{color:#301321;text-decoration:none;min-height:44px;display:flex;align-items:center;background-color:#fff9fb}
 	}
-.page{width:100%;max-width:none;margin:0;padding:24px 0;box-sizing:border-box}
+.page{width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box}
 .lede{font-size:18px;line-height:1.5;max-width:68ch}
 .tool-first{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:20px;align-items:start;width:min(1120px,calc(100% - 40px));margin:12px auto 0}
 .tool-first .lede h1{font-size:clamp(28px,3vw,40px);margin:0 0 8px}
@@ -149,7 +149,7 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
 	.ss-scroll table{width:max-content;min-width:100%;border-collapse:collapse}
 	.ss-scroll th,.ss-scroll td{min-width:12rem;max-width:28rem;text-align:left;vertical-align:top;padding:8px 12px}
 .prose p{margin:0 0 14px}
-	.section{padding:28px 0}
+	.section{padding:0}
 
 /* A point's title and body are one paragraph. The kit stacks them with a section gap, which QA reads as one line box looser than 2.2. */
 .ss-point{display:block;line-height:1.55}
@@ -173,5 +173,5 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
 	  .nav.open{display:flex}
 	  .plans,.guide-grid,.foot,.tool-first{grid-template-columns:1fr}
 	  .tool-first{width:min(1120px,calc(100% - 40px));margin-inline:auto}
-	  .page{width:min(1120px,calc(100% - 40px));padding:16px 0}
+	  .page{width:min(1120px,calc(100% - 40px));padding:0}
 	}

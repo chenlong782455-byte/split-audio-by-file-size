@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { Section } from "../Layout";
 import type { NativeRouteProps } from "./registry";
 import { ProseSection } from "./Prose";
 
@@ -38,11 +39,8 @@ export default function ContactPage(p: NativeRouteProps) {
     <>
       <SiteHeader {...p} />
       <main id="main">
-        <section className="first narrow">
-          <h1>{p.content.h1}</h1>
+        <Section id="contact" title={p.content.h1}>
           <p>{p.content.heroText}</p>
-        </section>
-        <div className="page">
           <form className="contact" data-shipsite-contact onSubmit={onSubmit}>
             <label>Name <input name="name" type="text" autoComplete="name" /></label>
             <label>Email <input name="email" type="email" required autoComplete="email" /></label>
@@ -50,8 +48,8 @@ export default function ContactPage(p: NativeRouteProps) {
             <button type="submit" className="btn" aria-busy={busy}>{busy ? "Sending…" : "Send message"}</button>
             <p data-shipsite-status role="status" aria-live="polite">{status}</p>
           </form>
+        </Section>
           {p.content.sections.map((s) => <ProseSection key={s.id} section={s} />)}
-        </div>
       </main>
       <SiteFooter {...p} />
     </>

@@ -137,7 +137,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 	  .phone-menu{display:flex;flex-direction:column;background:#fff9fb;color:#301321;padding:12px 16px}
 		  .phone-menu a{color:#301321;background:#fff9fb;text-decoration:none;min-height:44px;display:flex;align-items:center}
 	}
-.page{width:100%;max-width:none;margin:0;padding:24px 0;box-sizing:border-box}
+.page{width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box}
 	/* Reading measure sits on main (globals.css) so it beats main{width:min(1120px)}.
 	   68ch of Public Sans 17px is about 72 characters a line, inside 45–90. */
 	main:has(.page.reading),main:has(section.first.narrow){width:min(1120px,calc(100% - 40px))}
@@ -176,7 +176,7 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
 .splitter.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px #30132122;padding:16px;display:grid;gap:14px}
 .prose{max-width:72ch;font-size:17px;line-height:1.55}
 .prose p{margin:0 0 14px}
-.section{padding:28px 0}
+.section{padding:0}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .plan{background:var(--surface);border-radius:16px;padding:20px}
 .plan.rec{outline:3px solid var(--accent)}
@@ -192,7 +192,7 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
   .nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--surface);flex-direction:column;padding:12px}
   .nav.open{display:flex}
   .plans,.guide-grid,.foot{grid-template-columns:1fr}
-	  .page{width:100%;padding:16px 0;box-sizing:border-box}
+	  .page{width:100%;padding:0;box-sizing:border-box}
 	}
 	/* Last in the sheet so it wins over a { color: var(--accent) }. Dark scheme
 	   was painting footer links #301321 on the #301321 footer (text-invisible). */
