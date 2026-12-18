@@ -24,7 +24,7 @@
     {
       "id": "check-before-upload",
       "title": "Check each part against the cap",
-      "body": "Suppose the original is 61,200,000 bytes and the cap is 25,000,000. A passing set might read part 01 at 24,860,000 bytes, part 02 at 24,910,000 bytes, and part 03 at 11,430,000 bytes. Each number is at or under the cap. A part of 25,000,001 bytes fails even if the folder view still says 25 MB. Keep the numbers in filename order, listen across one join, then download the set. Write the measured byte count next to each filename before you leave the page. A later upload form will not show the number this splitter measured."
+      "body": "Suppose the original is 61,200,000 bytes and the cap is 25,000,000.\n\nA passing set might read:\n\n- Part 01 at 24,860,000 bytes.\n- Part 02 at 24,910,000 bytes.\n- Part 03 at 11,430,000 bytes.\n\nEach number is at or under the cap. A part of 25,000,001 bytes fails even if the folder view still says 25 MB.\n\nBefore you leave the page:\n\n1. Keep the numbers in filename order.\n2. Listen across one join.\n3. Download the set.\n4. Write the measured byte count next to each filename.\n\nA later upload form will not show the number this splitter measured."
     },
     {
       "id": "local-processing",

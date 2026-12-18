@@ -152,9 +152,12 @@ section.first:has(.band-drop){outline:3px dashed var(--accent);outline-offset:-6
 h1{font-size:clamp(32px,4vw,48px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}
 h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
 .facts,.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0;padding:0;list-style:none}
-.facts li,.steps li{display:grid;gap:4px;margin:0;line-height:1.45;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
-.facts li strong,.steps li strong{display:block;line-height:1.3}
-.fact-body,.step-body{display:block;line-height:1.45}
+.facts li,.steps li{display:block;margin:0;line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+			.facts li strong,.steps li strong{display:inline;font-weight:700;line-height:1.55;margin:0}
+			.facts li strong::after,.steps li strong::after{content:" "}
+			.fact-body,.step-body{display:inline;line-height:1.55;margin:0}
+	ul.scan,ol.scan{margin:0 0 14px;padding:0 0 0 1.25em;max-width:68ch;line-height:1.5}
+	ul.scan li,ol.scan li{margin:0 0 6px;line-height:1.5}
 .table-wrap{overflow-x:auto;margin:12px 0}
 .table-wrap table{width:100%;border-collapse:collapse;background:var(--surface)}
 .table-wrap caption{text-align:left;font-weight:700;padding:0 0 8px}

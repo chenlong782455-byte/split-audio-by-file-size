@@ -149,7 +149,14 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
 	.ss-scroll table{width:max-content;min-width:100%;border-collapse:collapse}
 	.ss-scroll th,.ss-scroll td{min-width:12rem;max-width:28rem;text-align:left;vertical-align:top;padding:8px 12px}
 .prose p{margin:0 0 14px}
-.section{padding:28px 0}
+	.section{padding:28px 0}
+
+/* A point's title and body are one paragraph. The kit stacks them with a section gap, which QA reads as one line box looser than 2.2. */
+.ss-point{display:block;line-height:1.55}
+.ss-point-title{display:inline;font-weight:650;line-height:1.55}
+.ss-point-title::after{content:" "}
+.ss-point > :not(.ss-point-title){display:inline;margin:0;line-height:1.55}
+.ss-points > li{align-items:baseline;line-height:1.55}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .plan{background:var(--surface);border-radius:16px;padding:20px}
 .plan.rec{outline:3px solid var(--accent)}
