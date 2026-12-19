@@ -137,10 +137,29 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 	}
 .page{width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box}
 .lede{font-size:18px;line-height:1.5;max-width:68ch}
-.tool-first{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:20px;align-items:start;width:min(1120px,calc(100% - 40px));margin:12px auto 0}
-.tool-first .lede h1{font-size:clamp(28px,3vw,40px);margin:0 0 8px}
-.tool-first .lede p{margin:0;font-size:16px;line-height:1.4}
-.tool-first .hero-intro{grid-column:1/-1;margin:0;max-width:68ch}
+/* Comparison route only: title and one hint sit above the same splitter as home.
+   The decorative ribbon is hidden here so the file button stays above the fold at 320x568. */
+.compare-first{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:min(1120px,calc(100% - 40px));margin:0 auto}
+.compare-first > h1{font-size:clamp(20px,4.6vw,32px);line-height:1.05;margin:0}
+.compare-first > .hint{margin:0;max-width:68ch;font-size:13px;line-height:1.25}
+.compare-first .splitter{margin-top:0}
+.compare-first .ribbon{display:none}
+.compare-first .ribbon-hit{padding:0;min-height:0;border:0;background:transparent;gap:0}
+.compare-first .ribbon-hit strong{font-size:14px;line-height:1.2}
+.compare-first .drop-zone{padding:4px 8px;min-height:0}
+.compare-first .tool-form{gap:6px}
+.compare-first .file-button{margin-top:2px;min-height:44px}
+.compare-first .size-controls,.compare-first .capability-actions{margin-top:2px}
+@media (max-width: 760px) {
+  body:has(.compare-first) .site-header{position:static}
+  body:has(.compare-first) .bar{min-height:36px;padding:0;gap:8px}
+  body:has(.compare-first) .brand{min-height:32px;font-size:14px}
+  body:has(.compare-first) .brand img{width:22px;height:22px}
+  body:has(.compare-first) .header-cta,.body:has(.compare-first) .menu-btn{min-height:32px;padding:0 8px;font-size:13px}
+  .compare-first{width:min(1120px,calc(100% - 16px))}
+  .compare-first > h1{font-size:18px;line-height:1.05;margin:0}
+  .compare-first > .hint{font-size:12px;line-height:1.15}
+}
 section.first > .lede,section.first > .hint,main > p.lede{width:min(1120px,calc(100% - 40px));margin-left:auto;margin-right:auto}
 h1{font-size:clamp(32px,4vw,48px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}
 h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
@@ -171,7 +190,6 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
 	  .menu-btn{display:inline-flex}
 	  .nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--surface);flex-direction:column;padding:12px}
 	  .nav.open{display:flex}
-	  .plans,.guide-grid,.foot,.tool-first{grid-template-columns:1fr}
-	  .tool-first{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+	  .plans,.guide-grid,.foot{grid-template-columns:1fr}
 	  .page{width:min(1120px,calc(100% - 40px));padding:0}
 	}

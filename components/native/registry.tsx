@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import LegalPage from "./LegalPage";
 import PricingPage from "./PricingPage";
 import GuidePage from "./GuidePage";
+import CompareAudacityPage from "./CompareAudacityPage";
 import TranscriptionPage from "./TranscriptionPage";
 import EmailPage from "./EmailPage";
 
@@ -31,7 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": LegalPage,
   "/split-audio-for-transcription/": TranscriptionPage,
   "/split-audio-under-25mb-for-whisper/": GuidePage,
-  "/split-audio-by-file-size-vs-audacity/": GuidePage,
+  "/split-audio-by-file-size-vs-audacity/": CompareAudacityPage,
   "/split-mp3-for-email/": EmailPage,
   "/terms/": LegalPage,
 };
