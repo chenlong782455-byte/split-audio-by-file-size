@@ -20,7 +20,7 @@ export default function TranscriptionPage(p: NativeRouteProps) {
           {c.sections.map((s) => (
             <ProseSection key={s.id} section={s} />
           ))}
-          <FaqList faq={c.faq} title="Common questions" />
+          <FaqList faq={c.faq} />
           <Closing
             id="start"
             title="Split the recording"

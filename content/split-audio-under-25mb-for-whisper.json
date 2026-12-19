@@ -14,17 +14,17 @@
     {
       "id": "why-25mb",
       "title": "Why the 25 MB cap is a byte count",
-      "body": "Whisper's upload form counts bytes, not a rounded folder label."
+      "body": "Whisper's upload form counts bytes, not a rounded folder label.\n\nThe byte cap is 25,000,000 bytes. That is the decimal megabyte, not 26,214,400, and it is the number to type into Maximum bytes per part."
     },
     {
       "id": "what-changes",
       "title": "What changes when you split locally",
-      "body": "Splitting runs in the browser and does not upload the recording. It does not transcribe, and a second cut of an exported part can drift the join and still miss the cap. A tight memory estimate only warns. Start from the original and keep it until every numbered part has been checked."
+      "body": "Set the cap before you split. Type 25000000 into Maximum bytes per part, then split the original recording once. A second cut of an exported part can drift the join and still miss the cap. A tight memory estimate only warns. Start from the original and keep it until every numbered part has been checked.\n\nLocal processing means the recording stays on this device. Splitting runs in the browser and does not upload the recording, and it does not transcribe."
     },
     {
       "id": "before-you-upload",
       "title": "Check each part before you upload",
-      "body": "A file manager that rounds 25,100,000 bytes to 25.0 MB is not a pass, and 25,000,001 bytes fails even if the folder still says 25 MB."
+      "body": "Check each part before you upload. A file manager that rounds 25,100,000 bytes to 25.0 MB is not a pass, and 25,000,001 bytes fails even if the folder still says 25 MB.\n\nHand off the checked parts in filename order. After the download, compare each part's measured bytes with the cap, then upload that set. Keep the parts in order so a later transcript can be joined back to the recording. This page does not transcribe. For how to label the set and note each part's start time, follow the [transcription guide](/split-audio-for-transcription/). When the limit is a mailbox instead of Whisper, follow the [email guide](/split-mp3-for-email/). To split by a size cap without exporting each part in Audacity, read [Split by a size cap vs Audacity](/split-audio-by-file-size-vs-audacity/). Open the [splitter](/) to set 25000000 and download the checked parts."
     },
     {
       "id": "measure-sample",
@@ -59,7 +59,7 @@
     {
       "id": "one-cut-handoff",
       "title": "One cut from the original, then hand off",
-      "body": "Split the recording you will upload, not a compressed preview, because a preview's byte count is not the file the form will receive. After the download, compare each part's measured bytes with the cap before you upload, and keep the parts in filename order so a later transcript can be joined back to the recording. This page does not transcribe. For how to label the set and note each part's start time, follow the [transcription guide](/split-audio-for-transcription/). When the limit is a mailbox instead of Whisper, follow the [email guide](/split-mp3-for-email/). To split by a size cap without exporting each part in Audacity, read [Split by a size cap vs Audacity](/split-audio-by-file-size-vs-audacity/). Open the [splitter](/) to set 25000000 and download the checked parts."
+      "body": "Split the recording you will upload, not a compressed preview, because a preview's byte count is not the file the form will receive."
     }
   ]
 }
