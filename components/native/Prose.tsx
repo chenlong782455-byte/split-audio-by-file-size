@@ -83,10 +83,11 @@ function tableEl(table: NonNullable<PageSection["table"]>) {
   );
 }
 
-export function ProseSection({ section }: { section: PageSection }) {
+export function ProseSection({ section, anchors }: { section: PageSection; anchors?: string[] }) {
   const table = section.table;
   const body = (
     <>
+      {anchors?.map((id) => <span key={id} id={id} />)}
       {section.body ? bodyBlocks(section.body) : null}
       {section.items?.length && !section.table ? (
         <ul className="facts">

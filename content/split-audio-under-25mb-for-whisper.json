@@ -12,6 +12,21 @@
   ],
   "sections": [
     {
+      "id": "why-25mb",
+      "title": "Why the 25 MB cap is a byte count",
+      "body": "Whisper's upload form counts bytes, not a rounded folder label."
+    },
+    {
+      "id": "what-changes",
+      "title": "What changes when you split locally",
+      "body": "Splitting runs in the browser and does not upload the recording. It does not transcribe, and a second cut of an exported part can drift the join and still miss the cap. A tight memory estimate only warns. Start from the original and keep it until every numbered part has been checked."
+    },
+    {
+      "id": "before-you-upload",
+      "title": "Check each part before you upload",
+      "body": "A file manager that rounds 25,100,000 bytes to 25.0 MB is not a pass, and 25,000,001 bytes fails even if the folder still says 25 MB."
+    },
+    {
       "id": "measure-sample",
       "title": "Measure the sample at 25000000",
       "body": "The only published measured run on this site is the Gettysburg Address (public domain, LibriVox), split here at a Maximum bytes per part of 500,000. The tool reported part 01 at 280,032 bytes, part 02 at 324,336, part 03 at 268,747, part 04 at 259,552, part 05 at 326,426, part 06 at 325,590, part 07 at 350,667, part 08 at 351,921, and part 09 at 44,721. Each is at or under 500,000. This page does not publish an assumed set for a 25,000,000-byte cap. To measure your own recording, open the [splitter](/), type 25000000 in Maximum bytes per part, and read the byte count beside each finished file. Splitting runs in the browser and does not upload the recording. A tight memory estimate only warns.",

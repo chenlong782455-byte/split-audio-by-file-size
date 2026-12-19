@@ -2,7 +2,7 @@
 
 import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { Section } from "../Layout";
+import { Closing, Section } from "../Layout";
 import { FaqList, ProseSection } from "./Prose";
 
 export default function EmailPage(p: NativeRouteProps) {
@@ -22,7 +22,12 @@ export default function EmailPage(p: NativeRouteProps) {
             <ProseSection key={s.id} section={s} />
           ))}
           <FaqList faq={c.faq} title="Common questions" />
-          {primary ? <p className="return"><a className="text-link" href={primary.href}>{primary.label}</a></p> : null}
+          <Closing
+            id="start"
+            title="Split the recording"
+            line="Add the MP3, set the mailbox byte cap, and check each part before you attach it."
+            action={<a className="btn" href="/#splitter">Add a recording to split</a>}
+          />
         </article>
       </main>
       <SiteFooter {...p} />

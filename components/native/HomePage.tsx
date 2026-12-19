@@ -1,4 +1,5 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { Closing } from "../Layout";
 import type { NativeRouteProps } from "./registry";
 import { uiStringsFor } from "../../lib/ui-strings";
 import "./funnel";
@@ -14,6 +15,7 @@ export default function HomePage(p: NativeRouteProps) {
       <SiteHeader {...p} />
       <main id="main">
         <section className="first" id="tool">
+          <span id="splitter" />
           <div className="lede">
             <h1>{p.content.h1}</h1>
           </div>
@@ -24,7 +26,12 @@ export default function HomePage(p: NativeRouteProps) {
         </section>
         {rest.map((s) => <ProseSection key={s.id} section={s} />)}
         <FaqList faq={p.content.faq} />
-        <p className="return"><a className="text-link" href="#tool">Split a recording</a></p>
+        <Closing
+          id="start"
+          title="Split the recording"
+          line="Add the recording, set the byte cap, and check each part before you send it."
+          action={<a className="btn" href="#splitter">{uiStringsFor("en").addRecording}</a>}
+        />
       </main>
       <SiteFooter {...p} />
     </>
