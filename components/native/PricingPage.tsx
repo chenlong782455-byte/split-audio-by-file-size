@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { Section } from "../Layout";
+import { Closing, Section } from "../Layout";
 import type { NativeRouteProps } from "./registry";
 import { FaqList, ProseSection } from "./Prose";
 import "./funnel";
@@ -102,6 +102,12 @@ export default function PricingPage(p: NativeRouteProps) {
             </Section>
           {rest.map((s) => <ProseSection key={s.id} section={s} />)}
           <FaqList faq={p.content.faq} />
+          <Closing
+            id="start"
+            title="Split the recording"
+            line="Add the recording, set the byte cap, and check each part before you send it."
+            action={<a className="btn" href="/#splitter">Add a recording to split</a>}
+          />
       </main>
       <SiteFooter {...p} />
     </>

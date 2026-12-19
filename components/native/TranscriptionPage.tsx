@@ -2,7 +2,7 @@
 
 import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { Section } from "../Layout";
+import { Closing, Section } from "../Layout";
 import { FaqList, ProseSection } from "./Prose";
 
 export default function TranscriptionPage(p: NativeRouteProps) {
@@ -20,8 +20,13 @@ export default function TranscriptionPage(p: NativeRouteProps) {
           {c.sections.map((s) => (
             <ProseSection key={s.id} section={s} />
           ))}
-          <FaqList faq={c.faq} title="Common questions" />
-          <p className="return"><a className="text-link" href="/">Split audio by file size</a></p>
+          <FaqList faq={c.faq} />
+          <Closing
+            id="start"
+            title="Split the recording"
+            line="Add the recording, set the byte cap, and check each part before you transcribe it."
+            action={<a className="btn" href="/#splitter">Add a recording to split</a>}
+          />
         </article>
       </main>
       <SiteFooter {...p} />
