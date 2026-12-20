@@ -1,3 +1,4 @@
+import { handleAuth } from "./auth.mjs";
 import { handleEvents, recordCheckoutCompleted } from "./events.mjs";
 
 export { recordCheckoutCompleted };
@@ -45,6 +46,11 @@ export async function handleApi(request, env) {
       createdAt,
     ).run();
     return json({ ok: true, id });
+  }
+
+  if (path.startsWith("/api/auth/")) {
+    const auth = await handleAuth(request, env, url);
+    if (auth) return auth;
   }
 
   const events = await handleEvents(request, env);
