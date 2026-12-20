@@ -19,16 +19,14 @@ export default function CompareAudacityPage(p: NativeRouteProps) {
           <p className="hint">{p.content.heroText}</p>
           <Splitter ui={uiStringsFor("en")} offers={false} />
         </section>
-        <article>
-          {sections.map((s) => <ProseSection key={s.id} section={s} />)}
-          <FaqList faq={p.content.faq} />
-          <Closing
-            id="start"
-            title="Split the recording"
-            line="Add the recording, set the byte cap, and check each part before you send it."
-            action={<a className="btn" href="#splitter">Add a recording to split</a>}
-          />
-        </article>
+        {sections.map((s) => <ProseSection key={s.id} section={s} />)}
+        <FaqList faq={p.content.faq} />
+        <Closing
+          id="start"
+          title="Split the recording"
+          line="Add the recording, set the byte cap, and check each part before you send it."
+          action={<a className="btn" href="#splitter">Add a recording to split</a>}
+        />
       </main>
       <SiteFooter {...p} />
     </>

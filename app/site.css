@@ -30,9 +30,10 @@
 }
 html { scroll-behavior: smooth; color-scheme: light; background: #efabc2; color: #301321; }
 body { margin: 0; background: #efabc2; color: #301321; font: 17px/1.55 var(--font); color-scheme: light; }
-h1, h2, h3, .lead { font-family: var(--display); line-height: 1.08; text-wrap: balance; margin: 0; }
-p, li { text-wrap: pretty; }
-.lead, .first.narrow > p { max-width: 55rem; margin-inline: auto; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; max-inline-size: 42rem; }
+.lead { font-family: var(--display); line-height: 1.55; text-wrap: pretty; margin: 0; }
+p, li { text-wrap: pretty; line-height: 1.55; }
+.lead, .first.narrow > p { max-width: 42rem; margin-inline: 0; }
 .legal-anchor { margin: 0; display: grid; gap: 10px; }
 .legal-anchor svg { width: 100%; height: auto; display: block; }
 .legal-anchor figcaption { font-size: 14px; color: var(--text-muted); }
@@ -163,7 +164,13 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 section.first > .lede,section.first > .hint,main > p.lede{width:min(1120px,calc(100% - 40px));margin-left:auto;margin-right:auto}
 h1{font-size:clamp(32px,4vw,48px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}
 h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
-.prose{max-width:72ch;font-size:17px;line-height:1.55}
+.prose{max-width:42rem;font-size:17px;line-height:1.55}
+/* One measure for reading text, one for headings. Body line height is the type system above. */
+main .ss-head, main .ss-flow, main .ss-flow > :where(p, ul, ol, dl, blockquote), main .lead{max-inline-size:42rem}
+main .ss-section .ss-scroll, main .ss-section table, main .ss-section .plans{max-width:none}
+/* A short legal paragraph beside a wide table leaves an empty column. Stack them. */
+main .ss-body[data-aside]{display:flex;flex-direction:column;gap:16px}
+main .ss-body[data-aside] > .ss-flow, main .ss-body[data-aside] > aside{max-inline-size:42rem;width:100%}
 	.ss-scroll{overflow-x:auto;max-width:100%}
 	.ss-scroll table{width:max-content;min-width:100%;border-collapse:collapse}
 	.ss-scroll th,.ss-scroll td{min-width:12rem;max-width:28rem;text-align:left;vertical-align:top;padding:8px 12px}

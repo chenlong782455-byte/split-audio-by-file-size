@@ -1,6 +1,6 @@
 {
   "title": "Split Audio by File Size vs Audacity",
-  "description": "A size cap is not a time cut. Compare hand-exporting parts in Audacity with splitting a recording to a byte limit and checking each MP3's actual bytes.",
+  "description": "Compare hand-exporting parts in Audacity with splitting a recording to a byte limit and checking each MP3's actual bytes.",
   "h1": "Split by a size cap without exporting each part in Audacity",
   "heroText": "Compare Audacity with this site's browser handoff before you divide a recording a recipient will not take as one file. Leave knowing which job still belongs in the editor and which size-cap handoff you can check here.",
   "ctas": [
@@ -13,7 +13,7 @@
   "sections": [
     {
       "id": "size-cap-not-duration",
-      "title": "A size cap is not a time cut",
+      "title": "Check the finished file, not the clock",
       "body": "A recipient byte or file-size cap is not a duration cut. The recipient is limiting the file they will accept, not awarding a stretch of the interview. Cutting by minutes does not prove each part will fit, whether the cut sits on a round clock mark, a chapter you feel, or the end of a topic. This page never treats length as size.\n\nLength and size come apart as soon as a file is written. Two stretches that run for a similar time can leave as files of different size, and a stretch that looks short on the timeline can still miss the cap. This page has no conversion from minutes into an expected size, and no worked example that would let you skip the finished file. A tidy timeline is not evidence the recipient will accept the file. If you were hoping the clock could stand in for the cap, it cannot, and the rest of this comparison is about how the files are produced, not about how long they play."
     },
     {
