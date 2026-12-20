@@ -18,7 +18,11 @@ export default function TranscriptionPage(p: NativeRouteProps) {
         </Section>
         <article>
           {c.sections.map((s) => (
-            <ProseSection key={s.id} section={s} />
+            <ProseSection
+              key={s.id}
+              section={s}
+              anchors={s.id === "check-intake" ? ["split"] : undefined}
+            />
           ))}
           <FaqList faq={c.faq} />
           <Closing
