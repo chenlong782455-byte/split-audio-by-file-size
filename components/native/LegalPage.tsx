@@ -138,7 +138,7 @@ export default function LegalPage(p: NativeRouteProps) {
           <p className="lead">{p.content.heroText}</p>
         </Section>
           {sections.map((s) => (
-            <Section key={s.id} title={s.title} aside={anchor(s)}>
+            <Section key={s.id} id={s.id} title={s.title} aside={anchor(s)}>
               {(s.body || "").split(/\n\n+/).filter(Boolean).map((para) => <p key={para.slice(0, 48)}>{para}</p>)}
             </Section>
           ))}
