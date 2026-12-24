@@ -19,7 +19,7 @@
     {
       "id": "what-changes",
       "title": "What changes when you split locally",
-      "body": "Set the cap before you split. Type 25000000 into Maximum bytes per part, then split the original recording once. A second cut of an exported part can drift the join and still miss the cap. A tight memory estimate only warns. Start from the original and keep it until every numbered part has been checked.\n\nLocal processing means the recording stays on this device. Splitting runs in the browser and does not upload the recording, and it does not transcribe."
+      "body": "Set the cap before you split. Type 25000000 into Maximum bytes per part, then split the original recording once. A tight memory estimate only warns.\n\nLocal processing means the recording stays on this device. Splitting runs in the browser and does not upload the recording, and it does not transcribe."
     },
     {
       "id": "before-you-upload",

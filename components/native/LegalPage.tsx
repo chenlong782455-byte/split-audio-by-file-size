@@ -75,7 +75,7 @@ function anchor(section: Section) {
       </table>
     );
   }
-  if (id === "liability" || id === "warranty-boundary") {
+  if (id === "liability") {
     return (
       <table>
         <caption>What the site does not promise</caption>

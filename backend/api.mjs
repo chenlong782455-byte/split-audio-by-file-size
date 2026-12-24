@@ -1,3 +1,4 @@
+import { webhook } from "./stripe.mjs";
 import { handleAuth } from "./auth.mjs";
 import { handleEvents, recordCheckoutCompleted } from "./events.mjs";
 
@@ -18,6 +19,10 @@ export async function handleApi(request, env) {
   const path = url.pathname;
   if (!path.startsWith("/api/")) return null;
 
+  if (path === "/api/pay/webhook" && request.method === "POST") return webhook(request, env);
+  if (path === "/api/pay/status" && request.method === "GET") {
+    return json({ ready: false, keysBound: false, mode: "setup", project: env.SHIPSITE_PROJECT_ID, products: [] });
+  }
   if (path === "/api/batch/authorize" && request.method === "POST") {
     return json({ allowed: false, reason: "batch_requires_plan" }, 402);
   }

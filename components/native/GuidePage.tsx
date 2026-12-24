@@ -27,18 +27,16 @@ export default function GuidePage(p: NativeRouteProps) {
           <p className="lead">{p.content.heroText}</p>
           <p><a className="btn" href="/#splitter">{verb}</a></p>
         </Section>
-        <article>
-          {p.content.sections.map((s) => (
-            <ProseSection key={s.id} section={s} anchors={anchors[s.id]} />
-          ))}
-          <FaqList faq={p.content.faq} />
-          <Closing
-            id="start"
-            title="Split the recording"
-            line="Set the byte cap on the original recording, then check each part before you hand it off."
-            action={<a className="btn" href="/#splitter">{en.addRecording}</a>}
-          />
-        </article>
+        {p.content.sections.map((s) => (
+          <ProseSection key={s.id} section={s} anchors={anchors[s.id]} />
+        ))}
+        <FaqList faq={p.content.faq} />
+        <Closing
+          id="start"
+          title="Split the recording"
+          line="Set the byte cap on the original recording, then check each part before you hand it off."
+          action={<a className="btn" href="/#splitter">{en.addRecording}</a>}
+        />
       </main>
       <SiteFooter {...p} />
     </>

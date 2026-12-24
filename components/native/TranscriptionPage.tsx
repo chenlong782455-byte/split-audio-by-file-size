@@ -16,22 +16,20 @@ export default function TranscriptionPage(p: NativeRouteProps) {
           <p className="lead">{c.heroText}</p>
           <p><a className="btn" href="/">Split audio by file size</a></p>
         </Section>
-        <article>
-          {c.sections.map((s) => (
-            <ProseSection
-              key={s.id}
-              section={s}
-              anchors={s.id === "check-intake" ? ["split"] : undefined}
-            />
-          ))}
-          <FaqList faq={c.faq} />
-          <Closing
-            id="start"
-            title="Split the recording"
-            line="Add the recording, set the byte cap, and check each part before you transcribe it."
-            action={<a className="btn" href="/#splitter">Add a recording to split</a>}
+        {c.sections.map((s) => (
+          <ProseSection
+            key={s.id}
+            section={s}
+            anchors={s.id === "check-intake" ? ["split"] : undefined}
           />
-        </article>
+        ))}
+        <FaqList faq={c.faq} />
+        <Closing
+          id="start"
+          title="Split the recording"
+          line="Add the recording, set the byte cap, and check each part before you transcribe it."
+          action={<a className="btn" href="/#splitter">Add a recording to split</a>}
+        />
       </main>
       <SiteFooter {...p} />
     </>

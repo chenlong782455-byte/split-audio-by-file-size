@@ -192,7 +192,7 @@ h2{font-size:28px;margin:0 0 12px;text-wrap:balance}
   .nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--surface);flex-direction:column;padding:12px}
   .nav.open{display:flex}
   .plans,.guide-grid,.foot{grid-template-columns:1fr}
-	  .page{width:100%;padding:0;box-sizing:border-box}
+	  .page{width:100%;max-width:none;padding:0;box-sizing:border-box}
 	}
 	/* Last in the sheet so it wins over a { color: var(--accent) }. Dark scheme
 	   was painting footer links #301321 on the #301321 footer (text-invisible). */
