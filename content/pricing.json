@@ -116,11 +116,11 @@
     },
     {
       "question": "Can I cancel my subscription?",
-      "answer": "Yes. Cancel anytime to stop future renewals. Review the [subscription terms](/terms/) for details."
+      "answer": "When subscriptions open, you can cancel anytime from your account. Renewal stops and access continues through the paid period. See the [subscription terms](/terms/)."
     },
     {
       "question": "How do I request a refund?",
-      "answer": "Check the [refund policy](/refund/) for eligibility and timing, then send your purchase details through the [contact form](/contact/)."
+      "answer": "For a full refund, use the [contact form](/contact/) within 14 days of a charge if the paid allowance is unused. Used periods or allowances are not refundable unless required by law. If our fault prevents a paid feature from working, you can request a proportional refund. See the [refund policy](/refund/)."
     }
   ],
   "schema": {
@@ -150,7 +150,7 @@
         "name": "Can I cancel my subscription?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Cancel anytime to stop future renewals. Review the subscription terms for details."
+          "text": "When subscriptions open, you can cancel anytime from your account. Renewal stops and access continues through the paid period. See the subscription terms."
         }
       },
       {
@@ -158,7 +158,7 @@
         "name": "How do I request a refund?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Check the refund policy for eligibility and timing, then send your purchase details through the contact form."
+          "text": "For a full refund, use the contact form within 14 days of a charge if the paid allowance is unused. Used periods or allowances are not refundable unless required by law. If our fault prevents a paid feature from working, you can request a proportional refund. See the refund policy."
         }
       }
     ]

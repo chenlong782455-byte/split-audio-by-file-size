@@ -20,8 +20,8 @@ const FREE_LIMITS = {
 const RESULT_OFFER = {
   id: 'batch-monthly',
   tierId: 'batch',
-  button: 'Get Batch — $3/month',
-  terms: 'Cancel anytime. 14-day refund. Not open yet — free download still works.',
+  button: 'Batch — $3/month · Coming soon',
+  terms: 'Coming soon. Your downloads are free.',
   href: '/pricing/',
 };
 const RESULT_CLOSED = 'Paid plans are not open yet. Your free download still works.';
@@ -646,7 +646,7 @@ export default function Splitter({ ui, offers = true }: { ui: UiStrings; languag
         >
           <strong>{limitPrompt.title}</strong>
           <p>{limitPrompt.body}</p>
-          <a className="upgrade-link" href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="batch-monthly" data-shipsite-reason={limitPrompt.id}>Get Batch — $3/month</a>
+          <a className="upgrade-link" href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="batch-monthly" data-shipsite-reason={limitPrompt.id}>Batch — $3/month · Coming soon</a>
         </div>
       )}
       {busy && (
@@ -681,7 +681,7 @@ export default function Splitter({ ui, offers = true }: { ui: UiStrings; languag
                 offer={RESULT_OFFER}
                 title="Split several recordings without repeating the steps."
                 bullets={[
-                  'Free stays 1 recording per run, 0 a month, and 0 saved presets. The full download stays free.',
+                  'Free splits one recording per run without saved presets.',
                   'Batch is 5 recordings at once, 40 a month, and 5 saved presets.',
                 ]}
                 workaround="Free single-file download stays free."
@@ -706,6 +706,9 @@ export default function Splitter({ ui, offers = true }: { ui: UiStrings; languag
               ))}
             </ul>
           </div>
+          {parts.every(part => part.fits && part.bytes === part.blob.size && part.bytes > 0 && part.bytes <= bytes) && (
+            <p className="zip-note">How did the split work for you? <a href="/contact/">Leave an optional review</a> without sharing your recording.</p>
+          )}
         </section>
       )}
       <audio ref={audioRef} hidden onEnded={() => setPlaying('')} />
