@@ -1,3 +1,6 @@
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/stripe.mjs";
 import { handleApi } from "./backend/api.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
@@ -169,6 +172,13 @@ export default {
         return Response.redirect(url.href, 301);
       }
     }
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
     const api = await handleApi(request, env);
     if (api) return api;
     const canonical = publicHostRedirect(request, env);
