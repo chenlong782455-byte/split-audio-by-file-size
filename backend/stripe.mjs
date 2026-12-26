@@ -170,9 +170,29 @@ async function stripe(env,path,fields) {
   return response.json();
 }
 
+async function latestCustomer(env, buyer) {
+  const order = await env.DB.prepare(`SELECT customer FROM stripe_orders
+    WHERE project=? AND live=? AND buyer=? AND customer IS NOT NULL
+    ORDER BY rowid DESC LIMIT 1`).bind(env.SHIPSITE_PROJECT_ID,live(env),buyer).first();
+  return order?.customer;
+}
+
+export async function openPortal(env, buyer, origin) {
+  const customer = await latestCustomer(env,buyer);
+  if (!customer) return Response.redirect(origin+'/pricing/#manage',303);
+  if (!catalog(env).status.keysBound) return json({error:'payments_unavailable'},503);
+  try {
+    const session = await stripe(env,'billing_portal/sessions',{customer,return_url:origin+'/pricing/'});
+    return new Response(null,{status:303,headers:{Location:new URL(session.url).href,'Cache-Control':'no-store'}});
+  } catch {
+    return json({error:'portal_unavailable'},502);
+  }
+}
+
 export async function startPayment(env,buyer,email,tier,origin,prices) {
   if (!plans.has(tier)) return json({error:'unknown_plan'},400);
-  const {id:customer} = await stripe(env,'customers',{email,'metadata[shipsite_project_id]':env.SHIPSITE_PROJECT_ID});
+  // A later abandoned checkout must not hide an existing subscription in the portal.
+  const customer = await latestCustomer(env,buyer) || (await stripe(env,'customers',{email,'metadata[shipsite_project_id]':env.SHIPSITE_PROJECT_ID})).id;
   const session = await prepareCheckout(env,buyer,customer,tier,plans.get(tier)[0],prices,async params=>{
     const fields = {customer,mode:params.mode,client_reference_id:params.client_reference_id,
       'line_items[0][price]':prices[tier],'line_items[0][quantity]':'1',

@@ -51,7 +51,7 @@ export default function PricingPage(p: NativeRouteProps) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     fetch('/api/pay/status', { cache: 'no-store' }).then(r => r.json()).then(status => {
-      setReady(status.keysBound && status.ready !== false && ['test','live'].includes(status.mode));
+      setReady(status.keysBound && status.ready === true && ['test','live'].includes(status.mode));
     }).catch(() => setReady(false));
   }, []);
   const cardsFor = (yearly: boolean) => [
@@ -108,9 +108,13 @@ export default function PricingPage(p: NativeRouteProps) {
                 </article>
               ))}
             </div>
+            <p id="manage"><a data-shipsite-billing-portal="true" href="/api/pay/portal">Manage or cancel subscription</a></p>
             </Section>
           {rest.map((s) => <ProseSection key={s.id} section={s} />)}
-          <FaqList faq={p.content.faq} />
+          <FaqList faq={p.content.faq?.map(item => ({
+            ...item,
+            answer: item.answer.replace("Manage or cancel subscription on this page (/api/pay/portal)", "[Manage or cancel subscription](/api/pay/portal) on this page"),
+          }))} />
           <Closing
             id="start"
             title="Split the recording"

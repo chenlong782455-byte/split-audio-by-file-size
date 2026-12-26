@@ -116,7 +116,7 @@
     },
     {
       "question": "Can I cancel my subscription?",
-      "answer": "When subscriptions open, you can cancel anytime from your account. Renewal stops and access continues through the paid period. See the [subscription terms](/terms/)."
+      "answer": "Cancel anytime from Manage or cancel subscription on this page (/api/pay/portal). Renewal stops and access continues through the paid period. See the [subscription terms](/terms/)."
     },
     {
       "question": "How do I request a refund?",
@@ -150,7 +150,7 @@
         "name": "Can I cancel my subscription?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "When subscriptions open, you can cancel anytime from your account. Renewal stops and access continues through the paid period. See the subscription terms."
+          "text": "Cancel anytime from Manage or cancel subscription on this page (/api/pay/portal). Renewal stops and access continues through the paid period. See the subscription terms."
         }
       },
       {
