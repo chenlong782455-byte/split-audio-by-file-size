@@ -48,7 +48,13 @@ export default function PricingPage(p: NativeRouteProps) {
   }, [yearly]);
   const plans = p.content.sections.find((s) => s.id === "plans");
   const rest = p.content.sections.filter((s) => s.id !== "plans");
-  const cards = [
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    fetch('/api/pay/status', { cache: 'no-store' }).then(r => r.json()).then(status => {
+      setReady(status.keysBound && status.ready !== false && ['test','live'].includes(status.mode));
+    }).catch(() => setReady(false));
+  }, []);
+  const cardsFor = (yearly: boolean) => [
     { name: "Free", price: "$0", period: "no charge", note: "Set a byte cap, split one recording, and download the parts. Nothing is stored.", cta: "Use the free splitter", href: "/", recommended: false, offer: "", paid: false },
     yearly
       ? { name: "Batch", price: "$2.50", period: "a month, billed $30 yearly", note: "Save the byte cap you reuse, then run a set without resetting it each time. One yearly invoice.", cta: "Get Batch — $30/year", href: "", recommended: true, offer: "batch-yearly", paid: true }
@@ -57,6 +63,7 @@ export default function PricingPage(p: NativeRouteProps) {
       ? { name: "Studio", price: "$4.17", period: "a month, billed $50 yearly", note: "Keep a library of caps for different recipients and run the whole set in one pass. One yearly invoice.", cta: "Get Studio — $50/year", href: "", recommended: false, offer: "studio-yearly", paid: true }
       : { name: "Studio", price: "$5", period: "billed monthly", note: "Keep a library of caps for different recipients and run the whole set in one pass.", cta: "Get Studio — $5/month", href: "", recommended: false, offer: "studio-monthly", paid: true },
   ];
+  const tier = (offer: string) => offer.replace("-monthly", "").replace("-yearly", "-annual");
   return (
     <>
       <SiteHeader {...p} />
@@ -64,7 +71,7 @@ export default function PricingPage(p: NativeRouteProps) {
         <Section>
           <h1>{p.content.h1}</h1>
           <p className="lead">{p.content.heroText}</p>
-          <p><strong>Five recordings, one byte cap.</strong> Free takes five separate runs. Based on plan limits, Batch would take one run instead of five. That comparison is an estimate, not a batch test. Batch is coming soon.</p>
+          <p><strong>Five recordings, one byte cap.</strong> Free takes five separate runs. Based on plan limits, Batch would take one run instead of five. That comparison is an estimate, not a batch test.</p>
           <p><strong>Measured on one recording:</strong> the public-domain Gettysburg Address (LibriVox) produced nine MP3s, the largest 351,921 bytes. <a href="/#splitter">Open the free splitter</a>, load the sample, enter <strong>500000</strong> in Maximum bytes per part and split at 128 kbps. Check each file against the cap.</p>
         </Section>
             <Section
@@ -90,13 +97,13 @@ export default function PricingPage(p: NativeRouteProps) {
               <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly</button>
             </div>
             <div className="plan-grid" ref={gridRef}>
-              {cards.map((card) => (
-                <article key={card.name} className={card.recommended ? "plan recommended" : "plan"} data-offer={card.offer || undefined} data-shipsite-paywall={card.offer && qualified[card.offer] ? "" : undefined} data-shipsite-moment={card.offer && qualified[card.offer] ? "page" : undefined} data-shipsite-offer={card.offer && qualified[card.offer] ? card.offer : undefined}>
+              {[...cardsFor(false), ...cardsFor(true).slice(1)].map((card) => (
+                <article key={card.offer || card.name} style={card.paid && card.offer.endsWith("yearly") !== yearly ? { display: "none" } : undefined} className={card.recommended ? "plan recommended" : "plan"} data-offer={card.offer || undefined} data-shipsite-paywall={card.offer && qualified[card.offer] ? "" : undefined} data-shipsite-moment={card.offer && qualified[card.offer] ? "page" : undefined} data-shipsite-offer={card.offer && qualified[card.offer] ? card.offer : undefined}>
                   <h3>{card.name}{card.recommended ? <span className="mark"> Recommended</span> : null}</h3>
                   <p className="price"><strong>{card.price}</strong> <span>{card.period}</span></p>
                   <p>{card.note}</p>
                   {card.paid
-                    ? <button type="button" className="btn" disabled aria-disabled="true">{`Opening soon · ${card.cta}`}</button>
+                    ? <a className="btn" data-shipsite-checkout="" data-product={tier(card.offer)} href={`/api/pay/checkout?plan=${tier(card.offer)}`} aria-disabled={!ready} onClick={event => { if (!ready) event.preventDefault(); }}>{card.cta}</a>
                     : <a className="btn" href={card.href}>{card.cta}</a>}
                 </article>
               ))}

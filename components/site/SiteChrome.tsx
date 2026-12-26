@@ -51,7 +51,7 @@ export function SiteHeader({ config, route, currentPath }: Props) {
             </details>
           ) : null}
         </nav>
-        <a className="header-cta" href="/#tool" style={linkInk}>Split recording</a>
+        <a data-shipsite-google-login="" href="/api/auth/google/start" style={linkInk}>Sign in with Google</a>
         <button type="button" className="menu-btn" style={linkInk} aria-expanded={open} aria-controls="phone-menu" onClick={() => setOpen((v) => !v)}>
           {open ? "Close" : "Menu"}
         </button>

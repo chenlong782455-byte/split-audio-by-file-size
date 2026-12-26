@@ -1,6 +1,6 @@
 {
   "title": "Split Audio By File Size Pricing",
-  "description": "Compare Free, Batch, and Studio for preparing recordings. See monthly and annual billing and what each plan includes. Sales opening soon.",
+  "description": "Compare Free, Batch, and Studio for preparing recordings. See monthly and annual billing and what each plan includes.",
   "h1": "Pricing",
   "heroText": "Use Free for occasional work. Choose a paid plan if you regularly prepare sets of recordings for someone else to upload or transcribe.",
   "ctas": [
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Choose a plan",
-      "body": "Sales opening soon. No payments are being taken yet.",
+      "body": "",
       "items": [
         {
           "title": "Free",

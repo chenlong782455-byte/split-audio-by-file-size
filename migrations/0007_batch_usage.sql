@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS batch_usage(buyer TEXT NOT NULL, month TEXT NOT NULL, files INTEGER NOT NULL, PRIMARY KEY(buyer,month));

@@ -280,10 +280,22 @@
       "lastModified": "2026-12-16",
       "canonical": "/split-audio-under-25mb-for-whisper/",
       "sections": [
-        { "id": "measure-sample", "title": "Measure the sample at 25000000" },
-        { "id": "pass-under-cap", "title": "A pass is at or under the cap" },
-        { "id": "rounded-label", "title": "25.0 MB on screen can still fail" },
-        { "id": "one-cut-handoff", "title": "One cut from the original, then hand off" }
+        {
+          "id": "measure-sample",
+          "title": "Measure the sample at 25000000"
+        },
+        {
+          "id": "pass-under-cap",
+          "title": "A pass is at or under the cap"
+        },
+        {
+          "id": "rounded-label",
+          "title": "25.0 MB on screen can still fail"
+        },
+        {
+          "id": "one-cut-handoff",
+          "title": "One cut from the original, then hand off"
+        }
       ]
     },
     {
@@ -821,9 +833,9 @@
       "Split a recording at a chosen byte limit into independently playable MP3 files that cover the full recording, then show verified byte counts and provide ordered individual and ZIP downloads."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1022,12 +1034,6 @@
   "footerNote": "An independent site run by its owner.",
   "contactEmail": "hello@audiosizesplit.app",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-8RHQMCDH24",
     "clarity": "zpujq6vj0a",

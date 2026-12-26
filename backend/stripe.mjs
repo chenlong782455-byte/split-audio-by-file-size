@@ -8,7 +8,6 @@ const live = env => Number(env.SHIPSITE_ENVIRONMENT === 'production');
 const id = value => value?.id ?? value;
 const accepted = { received:true };
 
-// Provider adapter only. No public checkout during free-first launch.
 export async function prepareCheckout(env, buyer, customer, tier, period, prices, provider) {
   const price = prices[tier];
   const plan = plans.get(tier);
@@ -139,4 +138,62 @@ export async function fulfillStripeEvent(event, env) {
   const results = await db.batch(statements);
   if (results.some(r => !r.success)) return false;
   return accepted;
+}
+
+export function catalog(env) {
+  const production = env.SHIPSITE_ENVIRONMENT === 'production';
+  const key = production ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
+  const mode = production ? 'live' : 'test';
+  const keysBound = !!key && new RegExp(`^[sr]k_${mode}_`).test(key);
+  const products = ['prod_VkN9dYbQkDybFL','prod_VkN9xqDskwETEW',...(production ? ['prod_VsaCUKTyMDoNzH','prod_VsaCZkdLdQtHqk'] : ['prod_VsaCg3N2qT1NNf','prod_VsaC2cLls9ISwA'])];
+  const prices = production ? {
+    batch:'price_1UkFoOFFhX6zCE3HZcYAmmlv', 'batch-annual':'price_1Uqp2DFFhX6zCE3HFqtJZTQd',
+    studio:'price_1UkFoNFFhX6zCE3HPOBsUreF', 'studio-annual':'price_1Uqp2DFFhX6zCE3HQql7m61P'
+  } : {
+    batch:'price_1Uqp2AFbBTgBQqABQh8WWi2e', 'batch-annual':'price_1Uqp2BFbBTgBQqAB0yEEmGrt',
+    studio:'price_1Uqp2BFbBTgBQqABOWwsZBkO', 'studio-annual':'price_1Uqp2CFbBTgBQqABVbhfeC2d'
+  };
+  return { key, prices, status:{keysBound,mode:keysBound ? mode : 'setup',ready:keysBound && !!env.SHIPSITE_PROJECT_ID && !!env.DB,project:env.SHIPSITE_PROJECT_ID,products} };
+}
+
+async function stripe(env,path,fields) {
+  const key = live(env) ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
+  const response = await fetch('https://api.stripe.com/v1/'+path,{
+    headers:{Authorization:`Bearer ${key}`,'Stripe-Version':'2024-06-20'},
+    method:fields?'POST':'GET',body:fields?new URLSearchParams(fields):undefined
+  });
+  if (!response.ok) throw Error('Stripe request failed');
+  return response.json();
+}
+
+export async function startPayment(env,buyer,email,tier,origin,prices) {
+  if (!plans.has(tier)) return json({error:'unknown_plan'},400);
+  const {id:customer} = await stripe(env,'customers',{email,'metadata[shipsite_project_id]':env.SHIPSITE_PROJECT_ID});
+  const session = await prepareCheckout(env,buyer,customer,tier,plans.get(tier)[0],prices,async params=>{
+    const fields = {customer,mode:params.mode,client_reference_id:params.client_reference_id,
+      'line_items[0][price]':prices[tier],'line_items[0][quantity]':'1',
+      success_url:origin+'/api/pay/return?session={CHECKOUT_SESSION_ID}',cancel_url:origin+'/pricing/'};
+    for(const [key,value] of Object.entries(params.metadata)) {
+      fields[`metadata[${key}]`]=value;
+      fields[`subscription_data[metadata][${key}]`]=value;
+    }
+    return stripe(env,'checkout/sessions',fields);
+  });
+  return Response.redirect(session.url,303);
+}
+
+export async function refreshPayment(env,buyer,session) {
+  const orders = await env.DB.prepare(`SELECT * FROM stripe_orders WHERE buyer=? AND project=? AND live=? AND session IS NOT NULL
+    AND (? IS NULL OR session=?) AND NOT EXISTS(SELECT 1 FROM stripe_effects WHERE order_id=stripe_orders.id AND effect='purchase') ORDER BY rowid DESC LIMIT 3`)
+    .bind(buyer,env.SHIPSITE_PROJECT_ID,live(env),session,session).all();
+  for(const row of orders.results) {
+    const s = await stripe(env,`checkout/sessions/${encodeURIComponent(row.session)}?expand[]=line_items&expand[]=subscription.latest_invoice.payment_intent`);
+    const invoice = s.subscription?.latest_invoice;
+    if(s.id!==row.session || s.status!=='complete' || s.payment_status!=='paid' || s.subscription.status!=='active' ||
+       s.client_reference_id!==row.id || s.metadata?.shipsite_project_id!==row.project || s.metadata.order_id!==row.id || s.metadata.shipsite_tier_id!==row.tier ||
+       s.total_details?.amount_discount!==0 || invoice?.amount_paid!==row.amount || invoice.payment_intent?.status!=='succeeded' ||
+       s.line_items?.data?.[0]?.price?.id!==row.price) continue;
+    await fulfillStripeEvent({type:'checkout.session.completed',id:'verified_'+s.id,created:s.created,livemode:s.livemode,
+      data:{object:{...s,payment_intent:invoice.payment_intent.id}}},env);
+  }
 }

@@ -1,5 +1,6 @@
+import { catalog, startPayment, refreshPayment, currentPlan } from "./stripe.mjs";
 import { webhook } from "./stripe.mjs";
-import { handleAuth } from "./auth.mjs";
+import { handleAuth, sha256hex } from "./auth.mjs";
 import { handleEvents, recordCheckoutCompleted } from "./events.mjs";
 
 export { recordCheckoutCompleted };
@@ -21,10 +22,37 @@ export async function handleApi(request, env) {
 
   if (path === "/api/pay/webhook" && request.method === "POST") return webhook(request, env);
   if (path === "/api/pay/status" && request.method === "GET") {
-    return json({ ready: false, keysBound: false, mode: "setup", project: env.SHIPSITE_PROJECT_ID, products: [] });
+    return json(catalog(env).status);
   }
-  if (path === "/api/batch/authorize" && request.method === "POST") {
-    return json({ allowed: false, reason: "batch_requires_plan" }, 402);
+  if (["/api/pay/checkout", "/api/pay/return", "/api/pay/plan", "/api/batch/authorize"].includes(path)) {
+    const {status,prices} = catalog(env);
+    const token = request.headers.get('cookie')?.match(/(?:^|;\s*)shipsite_session=([A-Za-z0-9_-]{16,128})(?:;|$)/)?.[1];
+    const row = token && await env.DB.prepare('SELECT user_sub,user_email,expires_at FROM shipsite_sessions WHERE token_hash=?').bind(await sha256hex(token)).first();
+    const expiry = Number(row?.expires_at) || Date.parse(row?.expires_at);
+    if (!row || !((expiry < 1e12 ? expiry*1000 : expiry)>Date.now())) {
+      if(path==='/api/pay/checkout' || path==='/api/pay/return') return Response.redirect(url.origin+'/api/auth/google/start?returnTo='+encodeURIComponent(path+url.search),303);
+      return path==='/api/pay/plan' ? json({plan:'free'}) : json({allowed:false,reason:'batch_requires_plan'},402);
+    }
+    const buyer = row.user_sub;
+    const origin = url.origin;
+    if(path==='/api/pay/checkout') {
+      if(!status.ready) return json({error:'payments_unavailable'},503);
+      return startPayment(env,buyer,row.user_email,url.searchParams.get('plan'),origin,prices);
+    }
+    if(path==='/api/pay/return' || path==='/api/pay/plan') {
+      if(status.ready) await refreshPayment(env,buyer,url.searchParams.get('session')).catch(()=>{});
+      if(path==='/api/pay/return') return Response.redirect(origin+'/',303);
+      return json({plan:await currentPlan(env,buyer)});
+    }
+    const plan = await currentPlan(env,buyer);
+    if(plan==='free') return json({allowed:false,reason:'batch_requires_plan'},402);
+    if(request.method!=='POST' || request.headers.get('origin')!==url.origin) return json({allowed:false},403);
+    const count = (await request.json().catch(()=>null))?.count;
+    const studio = plan.startsWith('studio');
+    if(!Number.isInteger(count)||count<2||count>(studio?20:5)) return json({allowed:false},400);
+    const result = await env.DB.prepare(`INSERT INTO batch_usage(buyer,month,files) VALUES(?,strftime('%Y-%m','now'),?)
+      ON CONFLICT(buyer,month) DO UPDATE SET files=files+excluded.files WHERE files+excluded.files<=?`).bind(buyer,count,studio?160:40).run();
+    return json({allowed:result.meta.changes===1},result.meta.changes?200:429);
   }
 
   if (path === "/api/_site/contact" && request.method === "POST") {
