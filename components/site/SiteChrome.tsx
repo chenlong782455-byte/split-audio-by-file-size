@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { NativeRouteProps } from "../native/registry";
 import { SiteEvents } from "../SiteEvents";
+import { AccountArea } from "../AccountArea";
 import { trackPageView } from "../../lib/analytics";
 
 type Props = Pick<NativeRouteProps, "config" | "route"> & { currentPath?: string };
@@ -51,7 +52,7 @@ export function SiteHeader({ config, route, currentPath }: Props) {
             </details>
           ) : null}
         </nav>
-        <a data-shipsite-google-login="" href="/api/auth/google/start" style={linkInk}>Sign in with Google</a>
+        <AccountArea labels={{ signIn: "Sign in with Google" }} />
         <button type="button" className="menu-btn" style={linkInk} aria-expanded={open} aria-controls="phone-menu" onClick={() => setOpen((v) => !v)}>
           {open ? "Close" : "Menu"}
         </button>
@@ -65,6 +66,7 @@ export function SiteHeader({ config, route, currentPath }: Props) {
             <a href={n.href} key={n.href} style={linkInk} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
           ))}
           <a href="/contact/" style={linkInk}>Contact</a>
+          <AccountArea layout="list" labels={{ signIn: "Sign in with Google" }} />
         </nav>
       ) : null}
     </header>

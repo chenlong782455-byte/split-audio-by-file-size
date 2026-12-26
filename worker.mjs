@@ -173,14 +173,14 @@ export default {
       }
     }
     const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
-    if (authResponse) return authResponse;
+    if (authResponse) return finish(authResponse, request, env);
     const relayResponse = await handleShipsiteRelay(request, env, {
       projectId: env.SHIPSITE_PROJECT_ID,
       fulfill: (event, e) => fulfillStripeEvent(event, e),
     });
     if (relayResponse) return relayResponse;
     const api = await handleApi(request, env);
-    if (api) return api;
+    if (api) return finish(api, request, env);
     const canonical = publicHostRedirect(request, env);
     if (canonical) {
       return finish(new Response(null, { status: 301, headers: { Location: canonical, "Cache-Control": "no-store" } }), request, env);

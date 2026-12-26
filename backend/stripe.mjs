@@ -54,9 +54,13 @@ async function signed(raw, header, secret) {
 }
 
 export async function webhook(request, env) {
-  if (!env.STRIPE_WEBHOOK_SECRET) return json({error:'not_configured'},503);
   const raw = await request.text();
-  if (!await signed(raw, request.headers.get('Stripe-Signature') || '', env.STRIPE_WEBHOOK_SECRET)) {
+  const header = request.headers.get('Stripe-Signature') || '';
+  const secret = env.STRIPE_WEBHOOK_SECRET;
+  // Signature first, always. A missing or mismatched signature is a refusal
+  // (400), including when the signing secret is not bound yet: 503 would make
+  // the provider retry a request this site has already rejected.
+  if (!header || !secret || !await signed(raw, header, secret)) {
     return json({error:'invalid_signature'},400);
   }
   let event;

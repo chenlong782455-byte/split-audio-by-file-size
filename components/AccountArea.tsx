@@ -190,9 +190,19 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
   if (account.status !== "signed-in") {
-    // Free-first launch: no Sign in control and no "coming soon" control.
-    // The platform turns Google sign-in on once the owner connects it.
-    return null;
+    const ready = account.status === "signed-out" && account.signInReady;
+    if (!ready) {
+      return (
+        <button type="button" className={className} disabled style={{ ...look.signIn, ...look.disabled }}>
+          {words.comingSoon}
+        </button>
+      );
+    }
+    return (
+      <a className={className} data-shipsite-google-login="" href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} style={look.signIn}>
+        {words.signIn}
+      </a>
+    );
   }
 
   const { user, plan, subscription } = account;
