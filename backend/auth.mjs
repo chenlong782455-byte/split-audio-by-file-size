@@ -67,9 +67,24 @@ export async function sha256hex(value) {
   return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+async function sessionHash(request) {
+  const token = request.headers.get("cookie")?.match(/(?:^|;\s*)shipsite_session=([^;]+)/)?.[1];
+  return  token && await sha256hex(token);
+}
+
+export async function readSession(request, env) {
+  const hash = await sessionHash(request);
+  const row = hash && env.DB && await env.DB.prepare(
+    "SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1",
+  ).bind(hash).first();
+  const expiry = Number(row?.expires_at) || Date.parse(row?.expires_at);
+  return row?.user_sub && (expiry < 1e12 ? expiry * 1000 : expiry) > Date.now() ? row : null;
+}
+
 export async function handleAuth(request, env, url) {
+  if (request.method === "GET" && directReady(env) && ["/api/auth/google/start", "/api/auth/google/callback"].includes(url.pathname)) return googleLogin(request, env, url);
   if (url.pathname === "/api/auth/config" && request.method === "GET") {
-    const signInReady = Boolean(env.SHIPSITE_AUTH_BROKER && env.SHIPSITE_AUTH_BROKER_KEY);
+    const signInReady = directReady(env) || Boolean(env.SHIPSITE_AUTH_BROKER && env.SHIPSITE_AUTH_BROKER_KEY);
     return json({ sign_in_ready: signInReady });
   }
   if (url.pathname === "/api/auth/google/start" && request.method === "GET") {
@@ -77,9 +92,8 @@ export async function handleAuth(request, env, url) {
   }
   const logout = url.pathname === "/api/auth/logout" && ["POST", "GET"].includes(request.method);
   if (!logout && !(url.pathname === "/api/auth/me" && request.method === "GET")) return null;
-  const token = request.headers.get("cookie")?.match(/(?:^|;\s*)shipsite_session=([^;]+)/)?.[1];
-  const hash = token && await sha256hex(token);
   if (logout) {
+    const hash = await sessionHash(request);
     const headers = new Headers({ "Cache-Control": "no-store" });
     const clear = `=; Path=/; SameSite=Lax; Max-Age=0${url.protocol === "https:" ? "; Secure" : ""}`;
     headers.append("Set-Cookie", `shipsite_session${clear}; HttpOnly`);
@@ -96,10 +110,8 @@ export async function handleAuth(request, env, url) {
     }
     return Response.json({ ok: true }, { headers });
   }
-  const row = hash && env.DB && await env.DB.prepare(
-    "SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1",
-  ).bind(hash).first();
-  if (!row || !(Date.parse(row.expires_at) > Date.now())) return json({ signedIn: false }, 401);
+  const row = await readSession(request, env);
+  if (!row) return json({ signedIn: false }, 401);
   let profile;
   try {
     profile = await env.DB.prepare(`SELECT name, picture FROM shipsite_auth_identities
@@ -111,4 +123,44 @@ export async function handleAuth(request, env, url) {
   const user = { email: row.user_email, name: profile?.name ?? null, picture: profile?.picture ?? null };
   const plan = await currentPlan(env, row.user_sub);
   return json({ signedIn: true, user, plan, subscription: plan !== "free" });
+}
+
+const directReady = env => Boolean(env.DB && env.GOOGLE_CLIENT_ID?.trim() && env.GOOGLE_CLIENT_SECRET?.trim());
+async function googleLogin(request,env,url) {
+  const encode = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+  const random = () => encode(crypto.getRandomValues(new Uint8Array(32)));
+  const cookie = (name,value,seconds) => `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${seconds}`;
+  const redirect = (location,cookies) => {
+    const headers = new Headers({location,'cache-control':'no-store'});
+    for (const v of cookies) headers.append('set-cookie',v);
+    return new Response(null,{status:302,headers});
+  };
+  const redirect_uri = url.origin + '/api/auth/google/callback';
+  const client_id = env.GOOGLE_CLIENT_ID.trim();
+  const params = url.searchParams;
+  if (url.pathname.endsWith('/start')) {
+    const state = random(), verifier = random(), nonce = random();
+    const code_challenge = encode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
+    const next = params.get('returnTo') || '/';
+    const pending = encodeURIComponent(JSON.stringify({state,verifier,nonce,next:next.length<800?next:'/',until:Date.now()+600000}));
+    const query = new URLSearchParams({client_id,redirect_uri,state,nonce,response_type:'code',scope:'openid email profile',code_challenge,code_challenge_method:'S256'});
+    return redirect('https://accounts.google.com/o/oauth2/v2/auth?'+query,[cookie('__Host-oauth',pending,600)]);
+  }
+  const invalid = () => json({error:'invalid_sign_in'},400);
+  try {
+    const raw = request.headers.get('cookie')?.match(/(?:^|;\s*)__Host-oauth=([^;]+)/)?.[1];
+    if (!raw || !params.get('code')) return invalid();
+    const pending = JSON.parse(decodeURIComponent(raw));
+    if (!pending.state || pending.state!==params.get('state') || !(pending.until>Date.now())) return invalid();
+    const target = new URL(pending.next,url.origin);
+    if (target.origin!==url.origin || target.username || target.password) return invalid();
+    const response = await fetch('https://oauth2.googleapis.com/token', {method:'POST',redirect: 'manual',body:new URLSearchParams({client_id,redirect_uri,client_secret:env.GOOGLE_CLIENT_SECRET.trim(),code:params.get('code'),code_verifier:pending.verifier,grant_type:'authorization_code'})});
+    if (!response.ok) return invalid();
+    const {id_token} = await response.json();
+    const p = JSON.parse(atob(id_token.split('.')[1].replaceAll('-','+').replaceAll('_','/')));
+    if (!['accounts.google.com','https://accounts.google.com'].includes(p.iss) || p.aud!==client_id || !(p.exp*1000>Date.now()) || !pending.nonce || p.nonce!==pending.nonce || !p.sub || !p.email || p.email_verified!==true) return invalid();
+    const token = random(), ttl = 604800;
+    await env.DB.prepare('INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?,?,?,?,?)').bind(crypto.randomUUID(),await sha256hex(token),p.sub,p.email,new Date(Date.now()+ttl*1000).toISOString()).run();
+    return redirect(target.href,[cookie('__Host-oauth','',0),cookie('shipsite_session',token,ttl),`shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=${ttl}`]);
+  } catch { return invalid(); }
 }

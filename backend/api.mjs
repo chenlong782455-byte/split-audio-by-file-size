@@ -1,6 +1,6 @@
 import { catalog, openPortal, startPayment, refreshPayment, currentPlan } from "./stripe.mjs";
 import { webhook } from "./stripe.mjs";
-import { handleAuth, sha256hex } from "./auth.mjs";
+import { handleAuth, readSession } from "./auth.mjs";
 import { handleEvents, recordCheckoutCompleted } from "./events.mjs";
 
 export { recordCheckoutCompleted };
@@ -28,10 +28,8 @@ export async function handleApi(request, env) {
   if (portal && request.method !== "GET") return new Response(null, {status:405, headers:{Allow:"GET"}});
   if (portal || ["/api/pay/checkout", "/api/pay/return", "/api/pay/plan", "/api/batch/authorize"].includes(path)) {
     const {status,prices} = catalog(env);
-    const token = request.headers.get('cookie')?.match(/(?:^|;\s*)shipsite_session=([A-Za-z0-9_-]{16,128})(?:;|$)/)?.[1];
-    const row = token && await env.DB.prepare('SELECT user_sub,user_email,expires_at FROM shipsite_sessions WHERE token_hash=?').bind(await sha256hex(token)).first();
-    const expiry = Number(row?.expires_at) || Date.parse(row?.expires_at);
-    if (!row || !((expiry < 1e12 ? expiry*1000 : expiry)>Date.now())) {
+    const row = await readSession(request, env);
+    if (!row) {
       if(portal || path==='/api/pay/checkout' || path==='/api/pay/return') return Response.redirect(url.origin+'/api/auth/google/start?returnTo='+encodeURIComponent(path+url.search),303);
       return path==='/api/pay/plan' ? json({plan:'free'}) : json({allowed:false,reason:'batch_requires_plan'},402);
     }

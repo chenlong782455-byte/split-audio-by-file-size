@@ -39,7 +39,7 @@ export default function ContactPage(p: NativeRouteProps) {
     <>
       <SiteHeader {...p} />
       <main id="main">
-        <Section id="contact" title={p.content.h1}>
+        <Section id="contact" level={1} title={p.content.h1}>
           <p>{p.content.heroText}</p>
           <form className="contact" data-shipsite-contact onSubmit={onSubmit}>
             <label>Name <input name="name" type="text" autoComplete="name" /></label>
